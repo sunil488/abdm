@@ -1,0 +1,646 @@
+
+<body>
+  <div class="container">
+
+    <!-- Bootstrap Nav Tabs -->
+    <ul class="nav nav-tabs" id="formTabs" role="tablist">
+      <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#bundle">Bundle Info</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#patient">Patient Info</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#practitioners">Practitioners</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#organisation">Organisation</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#encounter">Encounter</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#diagnostics">Diagnostics</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#documents">Documents</a></li>
+    </ul>
+
+    <!-- Form -->
+    <form id="abdmForm" class="tab-content mt-3" novalidate>
+
+      <!-- Bundle Info Tab -->
+      <div class="tab-pane fade show active" id="bundle">
+        <div class="card mb-3">
+          <div class="card-header font-weight-bold">Bundle Info</div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Bundle Type (mandatory)</label>
+              <input type="text" name="bundleType" class="form-control" value="DiagnosticReportRecord" required readonly>
+            </div>
+            <div class="form-group">
+              <label>Care Context Reference (mandatory)</label>
+              <input type="text" name="careContextReference" class="form-control" required value="<%= visit %>" readonly>
+            </div>
+            <div class="form-group">
+              <label>Authored On (mandatory)</label>
+              <input type="date" name="authoredOn" class="form-control" required readonly>
+            </div>
+            <button type="button" onclick="goToTab('#patient')" class="btn btn-primary">
+              Next &raquo;
+            </button>
+    
+          </div>
+        </div>
+      </div>
+
+      <!-- Patient Info -->
+      <div class="tab-pane fade" id="patient">
+        <div class="card mb-3">
+          <div class="card-header font-weight-bold">Patient Info</div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Name (mandatory)</label>
+              <input type="text" name="patient_name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Patient Reference (mandatory)</label>
+              <input type="text" name="patient_reference" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Gender</label>
+              <select name="patient_gender" class="form-control">
+                <option value="">--Select--</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+                <option value="unknown">Unknown</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Birth Date</label>
+              <input type="date" name="patient_birthDate" class="form-control">
+            </div>
+            <button type="button" onclick="goToTab('#bundle')" class="btn btn-secondary">
+              &laquo; Previous
+            </button>
+    
+            <button type="button" onclick="goToTab('#practitioners')" class="btn btn-primary">
+              Next &raquo;
+            </button>
+    
+          </div>
+        </div>
+      </div>
+
+      <!-- Practitioners -->
+      <div class="tab-pane fade" id="practitioners">
+        <div class="card mb-3">
+          <div class="card-header font-weight-bold d-flex justify-content-between align-items-center">
+            Practitioners
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addPractitioner()">Add Practitioner</button>
+          </div>
+          <div class="card-body" >
+            <div id="practitionersContainer"></div>
+            <button type="button" onclick="goToTab('#patient')" class="btn btn-secondary">
+              &laquo; Previous
+            </button>
+    
+            <button type="button" onclick="goToTab('#organisation')" class="btn btn-primary">
+              Next &raquo;
+            </button>
+    
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- Organisation -->
+      <div class="tab-pane fade" id="organisation">
+        <div class="card mb-3">
+          <div class="card-header font-weight-bold">Organisation</div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Facility Name (mandatory)</label>
+              <input type="text" name="facilityName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Facility ID (mandatory)</label>
+              <input type="text" name="facilityId" class="form-control" required>
+            </div>
+            <button type="button" onclick="goToTab('#practitioners')" class="btn btn-secondary">
+              &laquo; Previous
+            </button>
+    
+            <button type="button" onclick="goToTab('#encounter')" class="btn btn-primary">
+              Next &raquo;
+            </button>
+    
+          </div>
+        </div>
+      </div>
+
+      <!-- Encounter -->
+      <div class="tab-pane fade" id="encounter">
+        <div class="card mb-3">
+          <div class="card-header font-weight-bold">Encounter</div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Encounter Reference</label>
+              <input type="text" name="encounter" class="form-control">
+            </div>
+            <button type="button" onclick="goToTab('#organisation')" class="btn btn-secondary">
+              &laquo; Previous
+            </button>
+    
+            <button type="button" onclick="goToTab('#diagnostics')" class="btn btn-primary">
+              Next &raquo;
+            </button>
+    
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagnostics -->
+      <div class="tab-pane fade" id="diagnostics">
+        <div class="card mb-3">
+          <div class="card-header font-weight-bold d-flex justify-content-between align-items-center">
+            Diagnostics
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addDiagnostic()">Add Diagnostic</button>
+          </div>
+          <div class="card-body" >
+            <div id="diagnosticsContainer"></div>
+            <button type="button" onclick="goToTab('#encounter')" class="btn btn-secondary">
+              &laquo; Previous
+            </button>
+    
+            <button type="button" onclick="goToTab('#documents')" class="btn btn-primary">
+              Next &raquo;
+            </button>
+    
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <div class="tab-pane fade" id="documents">
+        <div class="card mb-3">
+          <div class="card-header font-weight-bold d-flex justify-content-between align-items-center">
+            Documents
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addDocument()">Add Document</button>
+          </div>
+          <div class="card-body" >
+            <div id="documentsContainer"></div>
+            <button type="button" onclick="goToTab('#diagnostics')" class="btn btn-secondary">
+              &laquo; Previous
+            </button>    
+          </div>
+        </div>
+        <div class="text-center mt-4" id="submit_button"></div>
+        <!-- <div class="text-center mt-4">
+          <button type="button" onclick="submitAbdmForm()" class="btn btn-success">
+            Submit
+          </button>
+        </div> -->
+        
+      </div>
+
+      <!-- Submit -->
+      
+    </form>
+
+   
+  </div>
+  <div id="formLoader" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  z-index: 9999;
+  text-align: center;
+  padding-top: 20%;
+">
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="sr-only">Loading...</span>
+  </div>
+  <div class="mt-3 font-weight-bold">Submitting your report...</div>
+</div>
+<div id="formMessage" class="alert d-none" role="alert"></div>
+<script>
+  var today = new Date().toISOString().split('T')[0];
+  var authoredOnInput = document.querySelector('input[name="authoredOn"]');
+  if (authoredOnInput && !authoredOnInput.value) {
+    authoredOnInput.value = today;
+  }
+</script>  
+<script>
+
+  function showFieldError(input, message) {
+      input.classList.add('is-invalid');
+
+      let feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.className = 'invalid-feedback';
+        input.parentElement.appendChild(feedback);
+      }
+      feedback.textContent = message;
+    }
+
+    function clearFieldError(input) {
+      input.classList.remove('is-invalid');
+      const feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (feedback) feedback.remove();
+    }
+    function validateForm() {
+  const form = document.getElementById('abdmForm');
+  let valid = true;
+
+  form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+  const requiredInputs = form.querySelectorAll('[required]');
+  requiredInputs.forEach(input => {
+    if (!input.value.trim()) {
+      showFieldError(input, 'This field is required');
+      valid = false;
+    }
+  });
+
+  return valid;
+}
+
+
+  function goToTab(targetId) {
+  const tabTrigger = document.querySelector(`[href="${targetId}"]`);
+  if (tabTrigger) {
+    $(tabTrigger).tab('show'); // Bootstrap 4 jQuery tab show
+  }
+}
+  function openTab(evt, tabId) {
+  const tabContents = document.querySelectorAll('.tab-content');
+  const tabButtons = document.querySelectorAll('.tab-button');
+
+  tabContents.forEach(c => c.classList.remove('active'));
+  tabButtons.forEach(b => b.classList.remove('active'));
+
+  document.getElementById(tabId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+
+// Helper to create inputs
+function createInput(name, placeholder = '', required = false, type = 'text') {
+  const input = document.createElement('input');
+  input.name = name;
+  input.placeholder = placeholder;
+  input.type = type;
+  if (required) input.required = true;
+  return input;
+}
+
+function createTextArea(name, placeholder = '', required = false) {
+  const ta = document.createElement('textarea');
+  ta.name = name;
+  ta.placeholder = placeholder;
+  if (required) ta.required = true;
+  return ta;
+}
+
+function createLabel(text, element) {
+  const label = document.createElement('label');
+  label.textContent = text;
+  label.style.display = 'block';
+  label.style.marginTop = '0.5rem';
+  label.appendChild(element);
+  return label;
+}
+
+// Practitioners
+function addPractitioner() {
+  const container = document.getElementById('practitionersContainer');
+  const div = document.createElement('div');
+  div.style.border = '1px solid #ddd';
+  div.style.padding = '10px';
+  div.style.marginTop = '10px';
+  div.style.position = 'relative';
+  div.className='form-group'
+
+  const nameInput = createInput('practitioner_name', 'Name (mandatory)', true);
+  nameInput.className='form-control'
+  const idInput = createInput('practitioner_id', 'Practitioner ID');
+  idInput.className='form-control'
+
+  div.appendChild(createLabel('Name (mandatory)', nameInput));
+  div.appendChild(createLabel('Practitioner ID', idInput));
+
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.textContent = 'Remove Practitioner';
+  removeBtn.style.position = 'absolute';
+  removeBtn.style.top = '2.5px';
+  removeBtn.style.right = '12px';
+  removeBtn.className='btn btn-danger'
+  removeBtn.onclick = () => div.remove();
+
+  div.appendChild(removeBtn);
+
+  container.appendChild(div);
+}
+
+// Diagnostics
+function addDiagnostic() {
+  const container = document.getElementById('diagnosticsContainer');
+  const div = document.createElement('div');
+  div.style.border = '1px solid #ddd';
+  div.style.padding = '10px';
+  div.style.marginTop = '10px';
+  div.style.position = 'relative';
+  div.className='form-group'
+
+  const serviceName = createInput('diagnostic_serviceName', 'Service Name (mandatory)', true);
+  const serviceCategory = createInput('diagnostic_serviceCategory', 'Service Category (mandatory)', true);
+  const conclusion = createInput('diagnostic_conclusion', 'Conclusion (mandatory)', true);
+  serviceCategory.className='form-control'
+  serviceName.className='form-control'
+  conclusion.className='form-control'
+  
+  // Observation inputs
+  const obsName = createInput('diagnostic_obs_name', 'Observation (mandatory)', true);
+  const obsResult = createInput('diagnostic_obs_result', 'Result (e.g. Normal)');
+  const obsValue = createInput('diagnostic_obs_value', 'Value (number)', false, 'number');
+  const obsUnit = createInput('diagnostic_obs_unit', 'Unit (e.g. CM)');
+  obsName.className='form-control'
+  obsResult.className='form-control'
+  obsValue.className='form-control'
+  obsUnit.className='form-control'
+  
+  const obsContainer = document.createElement('div');
+  obsContainer.style.border = '1px solid #ccc';
+  obsContainer.style.padding = '5px';
+  obsContainer.style.marginTop = '10px';
+
+  obsContainer.appendChild(createLabel('Observation (mandatory)', obsName));
+  obsContainer.appendChild(createLabel('Result', obsResult));
+  obsContainer.appendChild(createLabel('Value (number)', obsValue));
+  obsContainer.appendChild(createLabel('Unit', obsUnit));
+
+  // PDF Upload input for presentedForm
+  const pdfInput = document.createElement('input');
+  pdfInput.type = 'file';
+  pdfInput.accept = 'application/pdf';
+  pdfInput.className='form-control-file'
+  pdfInput.style='position:relative !important;opacity:unset !important'
+  div.appendChild(createLabel('Service Name (mandatory)', serviceName));
+  div.appendChild(createLabel('Service Category (mandatory)', serviceCategory));
+  div.appendChild(obsContainer);
+  div.appendChild(createLabel('Conclusion (mandatory)', conclusion));
+  div.appendChild(createLabel('Presented Form PDF (optional)', pdfInput));
+
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.textContent = 'Remove Diagnostic';
+  removeBtn.style.position = 'absolute';
+  removeBtn.style.top = '5px';
+  removeBtn.style.right = '10px';
+  removeBtn.onclick = () => div.remove();
+  removeBtn.className='btn btn-danger'
+  div.appendChild(removeBtn);
+
+  container.appendChild(div);
+}
+
+// Documents
+function addDocument() {
+  const container = document.getElementById('documentsContainer');
+  const div = document.createElement('div');
+  div.style.border = '1px solid #ddd';
+  div.style.padding = '10px';
+  div.style.marginTop = '10px';
+  div.style.position = 'relative';
+  div.className='form-group'
+
+  const typeInput = createInput('document_type', 'Document Type (mandatory)', true);
+  const contentTypeInput = createInput('document_contentType', 'Content Type (mandatory)', true, 'text');
+  contentTypeInput.value='application/pdf';
+  contentTypeInput.disabled=true;
+  const pdfInput = document.createElement('input');
+  pdfInput.type = 'file';
+  pdfInput.accept = 'application/pdf';
+  typeInput.className='form-control'
+  contentTypeInput.className='form-control'
+  pdfInput.className='form-control'
+  pdfInput.required=true;
+  pdfInput.style='position:relative !important;opacity:unset !important'
+
+  div.appendChild(createLabel('Document Type (mandatory)', typeInput));
+  div.appendChild(createLabel('Content Type (mandatory)', contentTypeInput));
+  div.appendChild(createLabel('PDF File (mandatory)', pdfInput));
+
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.textContent = 'Remove Document';
+  removeBtn.style.position = 'absolute';
+  removeBtn.style.top = '5px';
+  removeBtn.style.right = '12px';
+  removeBtn.className='btn btn-danger'
+
+  removeBtn.onclick = () => div.remove();
+
+  div.appendChild(removeBtn);
+
+  container.appendChild(div);
+  document.getElementById('submit_button').innerHTML='<button type="submit" class="btn btn-success">Submit</button>'
+}
+
+// Utility to read file as base64 promise
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) resolve(null);
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = () => reject(new Error('File read error'));
+    reader.readAsDataURL(file);
+  });
+}
+function showMessage(type, message) {
+  const alertDiv = document.getElementById('formMessage');
+  alertDiv.className = `alert alert-${type}`;
+  alertDiv.textContent = message;
+  alertDiv.classList.remove('d-none');
+
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    alertDiv.classList.add('d-none');
+  }, 5000);
+}
+document.getElementById('abdmForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+  let valid = true;
+  form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+
+  const requiredFields = form.querySelectorAll('[required]');
+  requiredFields.forEach(field => {
+    if (!field.value.trim()) {
+      showFieldError(field, 'This field is required');
+      valid = false;
+    }
+  });
+
+  const documentFileInputs = document.querySelectorAll('#documentsContainer input[type="file"]');
+  documentFileInputs.forEach(input => {
+    clearFieldError(input); // Your custom error-clearing function
+    if (!input.files || input.files.length === 0) {
+      console.log('file', input)
+      showFieldError(input, 'PDF file is required');
+      valid = false;
+    }
+  });
+
+  if (!valid) {
+    const firstInvalid = form.querySelector('.is-invalid');
+    if (firstInvalid) {
+      const tabPane = firstInvalid.closest('.tab-pane');
+      if (tabPane && tabPane.id) {
+        goToTab(`#${tabPane.id}`);
+      }
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return; // 🛑 Stop submission
+  }
+  // Gather Bundle info
+  const bundleType = form.bundleType.value.trim();
+  const careContextReference = form.careContextReference.value.trim();
+  const authoredOn = form.authoredOn.value;
+
+  // Patient info
+  const patient = {
+    name: form.patient_name.value.trim(),
+    patientReference: form.patient_reference.value.trim(),
+    gender: form.patient_gender.value || null,
+    birthDate: form.patient_birthDate.value || null
+  };
+
+  // Practitioners
+  const practitioners = [];
+  for (const div of document.querySelectorAll('#practitionersContainer > div')) {
+    const name = div.querySelector('input[name="practitioner_name"]').value.trim();
+    const id = div.querySelector('input[name="practitioner_id"]').value.trim();
+    if (name) practitioners.push({ name, practitionerId: id || null });
+  }
+
+  // Organisation
+  const organisation = {
+    facilityName: form.facilityName.value.trim(),
+    facilityId: form.facilityId.value.trim()
+  };
+
+  const encounter = form.encounter.value.trim() || null;
+
+  // Diagnostics
+  const diagnostics = [];
+  for (const div of document.querySelectorAll('#diagnosticsContainer > div')) {
+    const serviceName = div.querySelector('input[name="diagnostic_serviceName"]').value.trim();
+    const serviceCategory = div.querySelector('input[name="diagnostic_serviceCategory"]').value.trim();
+    const conclusion = div.querySelector('input[name="diagnostic_conclusion"]').value.trim();
+
+    const observationName = div.querySelector('input[name="diagnostic_obs_name"]').value.trim();
+    const observationResult = div.querySelector('input[name="diagnostic_obs_result"]').value.trim();
+    const observationValue = div.querySelector('input[name="diagnostic_obs_value"]').value.trim();
+    const observationUnit = div.querySelector('input[name="diagnostic_obs_unit"]').value.trim();
+
+    const pdfFile = div.querySelector('input[type="file"]').files[0];
+    const presentedFormBase64 = await fileToBase64(pdfFile);
+
+    const result = [];
+
+    if (observationName) {
+      const resObj = { observation: observationName };
+      if (observationResult) resObj.result = observationResult;
+      if (observationValue) {
+        const valNum = Number(observationValue);
+        if (!isNaN(valNum)) {
+          resObj.valueQuantity = {
+            value: valNum,
+            unit: observationUnit || ''
+          };
+        }
+      }
+      result.push(resObj);
+    }
+
+    diagnostics.push({
+      serviceName,
+      serviceCategory,
+      conclusion,
+      result,
+      presentedForm: presentedFormBase64 ? {
+        contentType: 'application/pdf',
+        data: presentedFormBase64
+      } : null
+    });
+  }
+
+  // Documents
+  const documents = [];
+  for (const div of document.querySelectorAll('#documentsContainer > div')) {
+    const docType = div.querySelector('input[name="document_type"]').value.trim();
+    const contentType = div.querySelector('input[name="document_contentType"]').value.trim();
+    const pdfFile = div.querySelector('input[type="file"]').files[0];
+    const data = await fileToBase64(pdfFile);
+
+    if (docType && contentType && data) {
+      documents.push({
+        type: docType,
+        contentType,
+        data
+      });
+    }
+  }
+
+  const report = {
+    bundleType,
+    careContextReference,
+    authoredOn,
+    patient,
+    practitioners,
+    organisation,
+    encounter,
+    diagnostics,
+    documents
+  };
+  // console.log('amit', JSON.stringify(report, null, 2))
+  // document.getElementById('jsonOutput').textContent = JSON.stringify(report, null, 2);
+  const loader = document.getElementById('formLoader');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  loader.style.display = 'block';
+  if (submitBtn) submitBtn.disabled = true;
+  $.ajax({
+          url: '/save-diagnostic-report',
+          type: 'POST',
+          dataType: "json",
+          contentType: 'application/json',
+          data: JSON.stringify({
+              "health_id": '<%= ABHANumber %>',
+              "abha_id": '<%= hid %>',
+              "diagnosticData": report,
+          }), 
+          success: function(sucessResp){
+              if(sucessResp){
+                // alert(sucessResp.message)
+                showMessage('success', sucessResp.message || 'Submitted successfully');
+                document.getElementById('abdmForm').reset();
+              }
+              console.log(sucessResp, 'filteredRecords')
+          },
+          error: function(err){
+              console.log(err)
+              // alert(sucessResp.error)
+              showMessage('danger', 'Something went wrong. Please try again.');
+          },
+          complete: function() {
+            loader.style.display = 'none';
+            if (submitBtn) submitBtn.disabled = false;
+          }
+      });
+});
+
+// Initialize with one practitioner, diagnostic, and document
+addPractitioner();
+addDiagnostic();
+addDocument();
+
+</script>
+
+</body>
+

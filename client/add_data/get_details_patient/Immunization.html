@@ -1,0 +1,378 @@
+<head>
+  <style>
+    body {
+      background: #f8f9fa;
+    }
+    .card {
+      border-radius: 12px;
+    }
+    .nav-tabs .nav-link.active {
+      background-color: #17a2b8;
+      color: #fff;
+    }
+    .nav-tabs .nav-link {
+      color: #17a2b8;
+    }
+    .btn-primary {
+      background-color: #17a2b8;
+      border-color: #17a2b8;
+    }
+    pre {
+      background: #f1f1f1;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs" id="recordTabs" role="tablist">
+        <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#patient">Patient</a></li>
+        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#practitioner">Practitioners</a></li>
+        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#org">Organization</a></li>
+        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#immunization">Immunizations</a></li>
+        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#document">Document</a></li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content mt-4" id="form_validation">
+        <!-- Patient -->
+        <div class="tab-pane fade show active" id="patient">
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label>Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Enter Patient Name" required>
+            </div>
+            <div class="form-group col-md-3">
+              <label>Gender</label>
+              <select id="gender" class="form-control" required>
+                <option>male</option>
+                <option>female</option>
+                <option>other</option>
+              </select>
+            </div>
+            <div class="form-group col-md-3">
+              <label>Birth Date</label>
+              <input type="date" id="birthDate" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ABHA ID</label>
+            <input id="abhaId" class="form-control" placeholder="ajitesh6x" value="<%= hid %>" readonly required>
+          </div>
+        </div>
+
+        <!-- Practitioners -->
+        <div class="tab-pane fade" id="practitioner">
+          <div id="practitionerList">
+            <div class="form-row practitioner-item">
+              <div class="form-group col-md-6">
+                <label>Practitioner Name</label>
+                <input type="text" class="form-control practitioner-name" placeholder="Enter Practitioner Name" required>
+              </div>
+              <div class="form-group col-md-5">
+                <label>Practitioner ID</label>
+                <input type="text" class="form-control practitioner-id" placeholder="Enter Predator id" required>
+              </div>
+              <div class="form-group col-md-1 d-flex align-items-end">
+                <button class="btn btn-danger btn-sm remove-practitioner">&times;</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-outline-info" onclick="addPractitioner()">+ Add Practitioner</button>
+        </div>
+
+        <!-- Organization -->
+        <div class="tab-pane fade" id="org">
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label>Facility Name</label>
+              <input id="facilityName" class="form-control" placeholder="Enter Facility Name" required>
+            </div>
+            <div class="form-group col-md-6">
+              <label>Facility ID</label>
+              <input id="facilityId" class="form-control" placeholder="Enter Facility ID" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Immunizations -->
+        <div class="tab-pane fade" id="immunization">
+          <div id="immunizationList">
+            <div class="form-row immunization-item">
+              <div class="form-group col-md-4">
+                <label>Date</label>
+                <input type="date" class="form-control immunization-date" value="2024-06-15">
+              </div>
+              <div class="form-group col-md-4">
+                <label>Vaccine Name</label>
+                <input class="form-control immunization-name" placeholder="Covaxin" required>
+              </div>
+              <div class="form-group col-md-4">
+                <label>Lot Number</label>
+                <input class="form-control immunization-lot" placeholder="IN00004" required>
+              </div>
+              <div class="form-group col-md-6">
+                <label>Manufacturer</label>
+                <input class="form-control immunization-mfr" placeholder="NHA" required>
+              </div>
+              <div class="form-group col-md-5">
+                <label>Dose Number</label>
+                <input class="form-control immunization-dose" placeholder="3" required>
+              </div>
+              <div class="form-group col-md-1 d-flex align-items-end">
+                <button class="btn btn-danger btn-sm remove-immunization">&times;</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-outline-info" onclick="addImmunization()">+ Add Immunization</button>
+        </div>
+
+        <!-- Document -->
+        <div class="tab-pane fade" id="document">
+          <div class="form-group">
+            <label>Upload Immunization PDF</label>
+            <input type="file" class="form-control" accept="application/pdf" style="opacity: unset;position: relative;" onchange="handlePDF(event)">
+            <small id="pdfPreview" class="form-text text-muted mt-2"></small>
+          </div>
+          <div class="text-center mt-4">
+            <button class="btn btn-primary px-5" id="submitButton" >Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      
+
+     
+
+    </div>
+  </div>
+</div>
+<div id="formLoader" style="
+display: none;
+position: fixed;
+top: 0; left: 0;
+width: 100%;
+height: 100%;
+background: rgba(255,255,255,0.8);
+z-index: 9999;
+text-align: center;
+padding-top: 20%;
+">
+<div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+  <span class="sr-only">Loading...</span>
+</div>
+<div class="mt-3 font-weight-bold">Submitting your report...</div>
+</div>
+<div id="formMessage" class="alert d-none" role="alert"></div>
+<!-- Scripts -->
+<script>
+  // (function() {
+  
+  var base64PDFimmounity = ""; // Declare only once globally
+
+function handlePDF(event) {
+  const file = event.target.files[0];
+  const preview = document.getElementById('pdfPreview');
+  if (file && file.type === 'application/pdf') {
+    const reader = new FileReader();
+    reader.onload = () => {
+      base64PDFimmounity = reader.result.split(',')[1]; // remove "data:application/pdf;base64,"
+      preview.innerText = `Selected: ${file.name}`;
+    };
+    reader.readAsDataURL(file);
+  } else {
+    preview.innerText = 'Please upload a valid PDF.';
+  }
+}
+  function addPractitioner() {
+    const html = document.querySelector('.practitioner-item').outerHTML;
+    document.getElementById('practitionerList').insertAdjacentHTML('beforeend', html);
+  }
+
+  function addImmunization() {
+    const html = document.querySelector('.immunization-item').outerHTML;
+    document.getElementById('immunizationList').insertAdjacentHTML('beforeend', html);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('remove-practitioner')) {
+      e.target.closest('.practitioner-item').remove();
+    }
+    if (e.target.classList.contains('remove-immunization')) {
+      e.target.closest('.immunization-item').remove();
+    }
+  });
+  function showFieldError(input, message) {
+      input.classList.add('is-invalid');
+
+      let feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.className = 'invalid-feedback';
+        input.parentElement.appendChild(feedback);
+      }
+      feedback.textContent = message;
+    }
+
+    function clearFieldError(input) {
+      input.classList.remove('is-invalid');
+      const feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (feedback) feedback.remove();
+    }
+    function validateForm() {
+  const form = document.getElementById('healthDocForm');
+  let valid = true;
+
+  form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+  const requiredInputs = form.querySelectorAll('[required]');
+  requiredInputs.forEach(input => {
+    if (!input.value.trim()) {
+      showFieldError(input, 'This field is required');
+      valid = false;
+    }
+  });
+
+  return valid;
+}
+
+function showMessage(type, message) {
+  const alertDiv = document.getElementById('formMessage');
+  alertDiv.className = `alert alert-${type}`;
+  alertDiv.textContent = message;
+  alertDiv.classList.remove('d-none');
+
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    alertDiv.classList.add('d-none');
+  }, 5000);
+}
+document.getElementById('submitButton').addEventListener('click', function () {
+  console.log('ammmm')
+  let valid = true;
+
+    $('#form_validation').find('input, select').each(function() {
+      console.log($(this).attr('name'), $(this).val());
+      if (!$(this).val()) {
+        // console.log('amit', $(this))
+        showFieldError($(this)[0], 'This field is required');
+        valid = false;
+      }else{
+        $(this)[0].classList.remove('is-invalid')
+      }
+    });
+    if (!valid) {
+  const firstInvalid = $('#form_validation .is-invalid').first();
+
+  if (firstInvalid.length) {
+    const tabPane = firstInvalid.closest('.tab-pane');
+
+    if (tabPane.length && tabPane.attr('id')) {
+      const tabId = `#${tabPane.attr('id')}`;
+
+      // Switch to the correct tab
+      goToTab(tabId);
+
+      // Wait for the tab to be visible, then scroll to the invalid field
+      setTimeout(() => {
+        firstInvalid.get(0).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid.focus(); // optional
+      }, 150);
+    } else {
+      // Not inside a tab
+      firstInvalid.get(0).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  return; // Prevent submission
+}
+
+    const json = {
+      bundleType: "ImmunizationRecord",
+      careContextReference: "<%= visit %>",
+      authoredOn: new Date().toISOString().split('T')[0],
+      patient: {
+        name: document.getElementById('name').value,
+        patientReference: document.getElementById('abhaId').value,
+        gender: document.getElementById('gender').value,
+        birthDate: document.getElementById('birthDate').value
+      },
+      practitioners: Array.from(document.querySelectorAll('.practitioner-item')).map(row => ({
+        name: row.querySelector('.practitioner-name').value,
+        practitionerId: row.querySelector('.practitioner-id').value
+      })),
+      organisation: {
+        facilityName: document.getElementById('facilityName').value,
+        facilityId: document.getElementById('facilityId').value
+      },
+      immunizations: Array.from(document.querySelectorAll('.immunization-item')).map(row => ({
+        date: row.querySelector('.immunization-date').value,
+        vaccineName: row.querySelector('.immunization-name').value,
+        lotNumber: row.querySelector('.immunization-lot').value,
+        manufacturer: row.querySelector('.immunization-mfr').value,
+        doseNumber: row.querySelector('.immunization-dose').value
+      })),
+      documents: [{
+        type: "immunization",
+        contentType: "application/pdf",
+        data: base64PDFimmounity
+      }]
+    };
+    const loader = document.getElementById('formLoader');
+        const submitBtn = document.getElementById('submitButton');
+        loader.style.display = 'block';
+        if (submitBtn) submitBtn.disabled = true;
+    // document.getElementById('output').textContent = JSON.stringify(json, null, 2);
+    $.ajax({
+          url: '/save-Immunization',
+          type: 'POST',
+          dataType: "json",
+          contentType: 'application/json',
+          data: JSON.stringify({
+              "health_id": '<%= ABHANumber %>',
+              "abha_id": '<%= hid %>',
+              "diagnosticData": json,
+          }), 
+          success: function(sucessResp){
+              if(sucessResp){
+                // alert(sucessResp.message)
+                showMessage('success', sucessResp.message || 'Submitted successfully');
+                // document.getElementById('form_validation').reset();
+                $('#form_validation').find('input, select, textarea').each(function () {
+    const type = $(this).attr('type');
+
+    if (type === 'checkbox' || type === 'radio') {
+      $(this).prop('checked', false);
+    } else if (type === 'file') {
+      $(this).val('');
+    } else {
+      $(this).val('');
+    }
+  });
+              }
+              console.log(sucessResp, 'filteredRecords')
+          },
+          error: function(err){
+              console.log(err)
+              // alert(err.responseText)
+              showMessage('danger', 'Something went wrong. Please try again.');
+          }, 
+          complete: function() {
+            loader.style.display = 'none';
+            if (submitBtn) submitBtn.disabled = false;
+          }
+      });
+  
+});
+  
+// })
+</script>
+
+</body>

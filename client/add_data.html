@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="/css/telemedicine.css" type="text/css">
+    <link href="./css/style_new.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.icomoon.css" type="text/css">
+    <link rel="stylesheet" href="/css/now-ui-kit-master/assets/css/now-ui-kit.css" type="text/css">
+    <link rel="stylesheet" href="/css/now-ui-kit-master/assets/demo/demo.css" type="text/css">
+    <script src="./js/jquery.min.js"></script>
+</head>
+<style>
+    .heading {
+        color: #0612aa!important;
+    }
+    .textlabel {
+        color: #1f73c7!important;
+        font-size: 0.9em;
+        font-weight: 700;
+    }
+    .form-control1 {
+    background-color: transparent;
+    border: 1px solid #E3E3E3;
+    border: 1px solid #c7c4c4;
+    border-radius: 7px !important;
+    color: #2c2c2c;
+    height: 39px;
+    width: 24%;
+    line-height: normal;
+    font-size: 0.8571em;
+    -webkit-transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    -moz-transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    -o-transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    -ms-transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+li:not(:last-child) { 
+   margin-bottom: 3px;  
+}
+svg:not(:root).svg-inline--fa {
+    overflow: visible;
+}
+.svg-inline--fa.fa-w-14 {
+    width: 0.875em;
+}
+.svg-inline--fa {
+    display: inline-block;
+    font-size: inherit;
+    height: 1em;
+    overflow: visible;
+    vertical-align: -0.125em;
+    font-size: 30px;
+}
+</style>
+<body>
+    <header>
+        <nav class="navbar navbar-light bg-light justify-content-between" style="
+            background-color: #b3cae9 !important;
+            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+            margin: 0;">
+            <div >
+                <a class="navbar-brand" href="#">
+                    <img src="/images/paras.png" class="img-fluid" alt="..."  style="width:60px; height:60px"/>
+                    <span style="color: rgba(0,0,0,.9);
+                    font-size: 28px;">&nbsp;&nbsp;PARAS ABDM</span>
+                </a>
+                
+            </div>
+            <a style="color: yellow;font-weight: bold;" href="/logout">Logout</a>
+        </nav>  
+    </header>
+    <div class="wrapper">
+        <!-- Sidebar  -->
+        <nav id="sidebar">
+            <ul class="list-unstyled components" id="click_sidebar">
+                <!-- <li class="active">
+                    <a href="javascript:registerNewPatient()">Register New Patient</a>
+                </li>
+                <li>
+                    <a href="javascript:renderListofPatient()">List of Registered Patients</a>
+                </li>
+                <li>
+                    <a href="javascript:List_of_consent()">List of consent</a>
+                </li> -->
+            </ul>
+        </nav>
+
+        <!-- Page Content  -->
+        <div id="content">
+            <button style="background-color: #b3cae9 !important;" type="button" id="sidebarCollapse" class="btn btn-info">
+                <svg class="svg-inline--fa fa-align-left fa-w-14" aria-hidden="true" data-prefix="fas" data-icon="align-left" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M288 44v40c0 8.837-7.163 16-16 16H16c-8.837 0-16-7.163-16-16V44c0-8.837 7.163-16 16-16h256c8.837 0 16 7.163 16 16zM0 172v40c0 8.837 7.163 16 16 16h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16zm16 312h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm256-200H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16h256c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16z"></path></svg>
+            </button>
+            <div class="container-fluid" style="padding-top: 10px;">
+                <div id="renderright">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+           $(document).ready(()=>{
+            // $("#renderright").load("./Consent_request/list_consent.html"); 
+
+            // $("#renderright").load("./add_data/newpatient.html"); 
+           })
+        function registerNewPatient(){
+           $(document).ready(()=>{
+            $("#renderright").load("./add_data/newpatient.html"); 
+           })
+        }
+        function List_of_consent(){
+           $(document).ready(()=>{
+            $("#renderright").load("./Consent_request/list_consent.html"); 
+           })
+        }
+        function fn_getDetailedPatient(ev){
+            $(document).ready(()=>{
+               $("#renderright").load("/add_data/get_details_patient.html", {ev}); 
+            })
+        }
+        function renderListofPatient() {
+    $(document).ready(() => {
+        function ageCalculator(dob) {
+            let today = new Date();
+            let birthDate = new Date(dob);
+
+            if (birthDate > today) return "Invalid Date";
+
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                months--;
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            return `${years} years ${months} months ${days} days`;
+        }
+
+
+        let patientListHtml = `
+        <ul class="nav nav-pills flex-column mb-sm-auto mb-0" id="menu">
+    <li>
+        <h5 class="title no-padding heading" style="padding:0">List of Registered Patients</h5>
+        <ul class="list-group" style="height: 460px; overflow: auto;">
+            <input type="hidden" id="firstPatId" name="firstPatId" value="20336">
+            <% patientList.forEach((patient) => { 
+                
+                let dob = patient.data.ABHAProfile.dob;
+               
+
+                // let years = today.getFullYear() - dob.getFullYear();
+                // let months = today.getMonth() - dob.getMonth();
+                // let days = today.getDate() - dob.getDate();
+
+                // if (days < 0) {
+                //     months--;
+                //     days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+                // }
+                // if (months < 0) {
+                //     years--;
+                //     months += 12;
+                // }
+
+                // let caldate = years + " years " + months + " months " + days + " days";
+                // console.log(patient)
+            %>
+
+            <li class="list-group-item list-group-item-action active" 
+                onclick="javascript:fn_getDetailedPatient('<%= decodeURIComponent(JSON.stringify(patient)) %>')" 
+                style="color: black;">
+                <div class="row">
+                    <div class="col-md-9 col-lg-9 col-sm-9 col-9 textcolor" style="display: grid; align-items: center;">
+                        <h6 class="no-margin"><%= patient.data.ABHAProfile.firstName	%> <%= patient.data.ABHAProfile.middleName %> <%= patient.data.ABHAProfile.lastName %></h6>
+                        <h6 class="no-margin"><%= dob %></h6>
+                        <h6 class="no-margin">Gender: &nbsp;<%= patient.data.ABHAProfile.gender %> &nbsp;</h6>
+                        <h6 class="no-margin">Visit Date: &nbsp; <%= patient.data.ABHAProfile.visit_date %></h6>
+                    </div>
+                </div>
+            </li>
+            <% }); %>
+        </ul>
+    </li>
+</ul>
+`;
+
+        $("#renderright").html(patientListHtml);
+        
+    });
+}
+
+        $(document).ready(()=>{
+            $('#click_sidebar').click(ev=>{
+               let all_children=ev.currentTarget.children
+               for(let i=0;i<all_children.length;i++){
+                all_children[i].removeAttribute('class')
+               }
+                ev.target.parentElement.setAttribute('class', 'active')
+            })
+            $('#click_sidebar').empty()
+            if("<%= render_sidebar %>"==='doctor1'){
+                $('#click_sidebar').append(`<li class="active">
+                <a href="javascript:registerNewPatient()">Register New Patient</a>
+            </li>
+            <li>
+                <a href="javascript:renderListofPatient()">List of Registered Patients</a>
+            </li>`)
+            registerNewPatient()
+            }else{
+                $('#click_sidebar').append(`<li class="active">
+                <a href="javascript:List_of_consent()">List of consent</a>
+            </li>`)
+            List_of_consent()
+            }
+            
+        })
+        $(document).ready(function () {
+            $('#sidebarCollapse').on('click', function () {
+                $('#sidebar').toggleClass('active');
+            });
+        });
+
+    </script>
+</body>
+</html>

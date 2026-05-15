@@ -1,0 +1,206 @@
+.image{
+    max-width: 40px;
+    max-height: 40px;
+    /* margin-left: 20px; */
+    margin-top: 20px;
+    /* padding-bottom: 20px; */
+}
+
+body {
+    background: #F6F8FA;
+    width: 100%;
+    height: auto;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .navbar {
+    -webkit-box-shadow: 0px 2px 16px #aaaaaa47;
+            box-shadow: 0px 2px 16px #aaaaaa47;
+  }
+  
+  .navbar-nav .nav-item .btn1 {
+    background-color: #7B002A;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  
+  .navbar-nav .nav-item .btn2 {
+    background-color: white;
+    padding: 8px 20px;
+    color: #5A697B;
+    text-decoration: none;
+    border: 2px solid #5A697B;
+    border-radius: 6px;
+  }
+  
+  .bg {
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#640b34), color-stop(#3C2046), to(#3C2046));
+    background-image: linear-gradient(180deg, #640b34, #3C2046, #3C2046);
+  }
+  
+  .cards {
+    background-color: white;
+    min-height: 600px;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 25px;
+  }
+  
+  .cards .brandcolor {
+    color: #72052F;
+  }
+  
+  .cards .btn1 {
+    background-color: #7B002A;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    padding: 10px 30px;
+  }
+  
+  .navbar-toggler {
+    display: none;
+  }
+  
+  .sidenav {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1030;
+    top: 0;
+    left: 0;
+    background-color: white;
+    overflow-x: hidden;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+    padding-top: 10px;
+  }
+  
+  .sidenav a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 14px;
+    color: black;
+    display: block;
+    -webkit-transition: 0.3s;
+    transition: 0.3s;
+  }
+  
+  .sidenav .Dashboard:hover {
+    color: #f1f1f1;
+    background-color: #640b34;
+  }
+  
+  .Dashboard:hover .icon-dashboard_ac:before {
+    color: #f1f1f1;
+  }
+  
+  .Dashboard:hover .icon-arrow_one:before {
+    color: #f1f1f1;
+  }
+  
+  .sidenav .closebtn {
+    font-size: 36px;
+    cursor: pointer;
+  }
+  
+  .sidenav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1029;
+  }
+  
+  .icon-dashboard_ac {
+    font-size: 14px;
+  }
+  
+  .icon-search-05 {
+    font-size: 30px;
+    padding-top: 7px;
+    padding-right: 20px;
+  }
+  
+  .icon-bell-04 {
+    font-size: 30px;
+    padding-top: 7px;
+    padding-right: 20px;
+  }
+  
+  .contents .icon-dashboard_ac {
+    font-size: 20px;
+  }
+  
+  .btn4 {
+    background-color: white;
+    color: #005987;
+    font-size: 20px;
+    border: none;
+    padding-left: 31px;
+    cursor: pointer;
+  }
+  
+  .cursor {
+    cursor: pointer;
+  }
+  
+  button:focus {
+    border: none;
+    outline: none;
+  }
+  
+  ul li {
+    list-style-type: none;
+  }
+  
+  .cards1 {
+    background-color: white;
+  }
+  
+  .small_cards {
+    background-color: white;
+    min-height: 130px;
+  }
+  
+  .center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    -webkit-transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%);
+  }
+  
+  .details {
+    font-size: 16px;
+  }
+  
+  @media screen and (max-height: 450px) {
+    .sidenav {
+      padding-top: 15px;
+    }
+    .sidenav a {
+      font-size: 18px;
+    }
+  }
+  
+  @media (max-width: 767.98px) {
+    .card_img {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+  }
+  .select{
+    margin-top: 17px;
+    width: 15px;
+    height: 15px;
+    margin-right: 20px;
+  
+   
+  }
+  
+  /*# sourceMappingURL=style.css.map */

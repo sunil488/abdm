@@ -1,0 +1,361 @@
+
+<head>
+ 
+  <style>
+    .remove-btn {
+      cursor: pointer;
+      color: red;
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      font-size: 20px;
+    }
+    .entry-wrapper {
+      position: relative;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container my-4">
+
+    <!-- Bootstrap Nav Tabs -->
+    <ul class="nav nav-tabs" id="healthDocTab" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="patient-tab" data-toggle="tab" href="#patient" role="tab">Patient</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="practitioners-tab" data-toggle="tab" href="#practitioners" role="tab">Practitioners</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="organisation-tab" data-toggle="tab" href="#organisation" role="tab">Organisation</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="encounter-tab" data-toggle="tab" href="#encounter" role="tab">Encounter</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="documents-tab" data-toggle="tab" href="#documents" role="tab">Documents</a>
+      </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <form id="healthDocForm" class="tab-content mt-3" novalidate>
+      <div class="tab-pane fade show active" id="patient" role="tabpanel">
+        <!-- Patient Section -->
+        <div class="form-group">
+          <label for="patientName">Name</label>
+          <input type="text" id="patientName" class="form-control" value="" required />
+        </div>
+        <div class="form-group">
+          <label for="patientRef">Patient Reference</label>
+          <input type="text" id="patientRef" class="form-control" value="<%= hid %>" required readonly />
+        </div>
+        <div class="form-group">
+          <label for="patientGender">Gender</label>
+          <select id="patientGender" class="form-control" required>
+            <option value="male" selected>Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="patientBirthDate">Birth Date</label>
+          <input type="date" id="patientBirthDate" class="form-control"  required />
+        </div>
+        <div class="form-group">
+          <label for="authoredOn">Authored On</label>
+          <input type="date" id="authoredOn" name="authoredOn" class="form-control" required readonly />
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="practitioners" role="tabpanel">
+        <!-- Practitioners Section -->
+        <div id="practitionersContainer"></div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="addPractitioner()">Add Practitioner</button>
+      </div>
+
+      <div class="tab-pane fade" id="organisation" role="tabpanel">
+        <!-- Organisation Section -->
+        <div class="form-group">
+          <label for="facilityName">Facility Name</label>
+          <input type="text" id="facilityName" class="form-control" value="" required />
+        </div>
+        <div class="form-group">
+          <label for="facilityId">Facility ID</label>
+          <input type="text" id="facilityId" class="form-control" value="" required />
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="encounter" role="tabpanel">
+        <!-- Encounter Section -->
+        <div class="form-group">
+          <label for="encounters">Encounter</label>
+          <input type="text" id="encounters" class="form-control" placeholder="Encounter info" required />
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="documents" role="tabpanel">
+        <!-- Documents Section -->
+        <div id="documentsContainer"></div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="addDocument()">Add Document</button>
+      </div>
+
+      <button type="submit" class="btn btn-success mt-4">Submit Health Document</button>
+    </form>
+  </div>
+  <div id="formLoader" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  z-index: 9999;
+  text-align: center;
+  padding-top: 20%;
+">
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="sr-only">Loading...</span>
+  </div>
+  <div class="mt-3 font-weight-bold">Submitting your report...</div>
+</div>
+<div id="formMessage" class="alert d-none" role="alert"></div>
+
+  <!-- JavaScript: jQuery full version (not slim), Popper, Bootstrap -->
+  <script>
+    (function setTodayDate() {
+      const input = document.querySelector('input[name="authoredOn"]');
+      if (input) input.value = new Date().toISOString().split('T')[0];
+    })();
+  
+  </script> 
+  <script>
+    function addPractitioner(name = "", id = "") {
+      const container = document.getElementById("practitionersContainer");
+      const div = document.createElement("div");
+      div.className = "entry-wrapper";
+      div.innerHTML = `
+        <span class="remove-btn" title="Remove Practitioner">&times;</span>
+        <div class="form-group">
+          <label>Practitioner Name</label>
+          <input type="text" class="form-control practitioner-name" placeholder="Name" value="${name}" required />
+        </div>
+        <div class="form-group">
+          <label>Practitioner ID</label>
+          <input type="text" class="form-control practitioner-id" placeholder="ID" value="${id}" required />
+        </div>
+      `;
+      div.querySelector(".remove-btn").onclick = () => container.removeChild(div);
+      container.appendChild(div);
+    }
+
+    function addDocument(type = "", contentType = "", data = "") {
+      const container = document.getElementById("documentsContainer");
+      const div = document.createElement("div");
+      div.className = "entry-wrapper";
+      div.innerHTML = `
+        <span class="remove-btn" title="Remove Document">&times;</span>
+        <div class="form-group">
+          <label>Document Type</label>
+          <input type="text" class="form-control doc-type" placeholder="health-document" value="${type}" required />
+        </div>
+        <div class="form-group">
+          <label>Content Type</label>
+          <input type="text" class="form-control content-type" placeholder="application/pdf" value="application/pdf" required readonly/>
+        </div>
+        <div class="form-group">
+          <label>Upload Document (PDF)</label>
+          <input type="file" class="form-control doc-file" style='opacity:unset;position:relative' accept="application/pdf" />
+          <small class="form-text text-muted">Upload a PDF document to encode as base64.</small>
+        </div>
+      `;
+      div.querySelector(".remove-btn").onclick = () => container.removeChild(div);
+      container.appendChild(div);
+    }
+
+   
+    addPractitioner("", "");
+    addDocument("health-document", "application/pdf", "");
+
+    function showFieldError(input, message) {
+      input.classList.add('is-invalid');
+
+      let feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.className = 'invalid-feedback';
+        input.parentElement.appendChild(feedback);
+      }
+      feedback.textContent = message;
+    }
+
+    function clearFieldError(input) {
+      input.classList.remove('is-invalid');
+      const feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (feedback) feedback.remove();
+    }
+    function validateForm() {
+  const form = document.getElementById('healthDocForm');
+  let valid = true;
+
+  form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+  const requiredInputs = form.querySelectorAll('[required]');
+  requiredInputs.forEach(input => {
+    if (!input.value.trim()) {
+      showFieldError(input, 'This field is required');
+      valid = false;
+    }
+  });
+
+  return valid;
+}
+
+function showMessage(type, message) {
+  const alertDiv = document.getElementById('formMessage');
+  alertDiv.className = `alert alert-${type}`;
+  alertDiv.textContent = message;
+  alertDiv.classList.remove('d-none');
+
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    alertDiv.classList.add('d-none');
+  }, 5000);
+}
+
+    document.getElementById("healthDocForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+    let valid = true;
+    form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+    const requiredFields = form.querySelectorAll('[required]');
+  requiredFields.forEach(field => {
+    if (!field.value.trim()) {
+      showFieldError(field, 'This field is required');
+      valid = false;
+    }
+  });
+  // documentsContainer
+  const documentFileInputs = document.querySelectorAll('#documentsContainer input[type="file"]');
+  documentFileInputs.forEach(input => {
+    clearFieldError(input); // Your custom error-clearing function
+    if (!input.files || input.files.length === 0) {
+      console.log('file', input)
+      showFieldError(input, 'PDF file is required');
+      valid = false;
+    }
+  });
+  if (!valid) {
+    const firstInvalid = form.querySelector('.is-invalid');
+    if (firstInvalid) {
+      const tabPane = firstInvalid.closest('.tab-pane');
+      if (tabPane && tabPane.id) {
+        goToTab(`#${tabPane.id}`);
+      }
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return; // 🛑 Stop submission
+  }
+      const patient = {
+        name: document.getElementById("patientName").value.trim(),
+        patientReference: document.getElementById("patientRef").value.trim(),
+        gender: document.getElementById("patientGender").value,
+        birthDate: document.getElementById("patientBirthDate").value,
+      };
+
+      const authoredOn = document.getElementById("authoredOn").value;
+      const practitioners = [];
+      document.querySelectorAll("#practitionersContainer .entry-wrapper").forEach((div) => {
+        const name = div.querySelector(".practitioner-name").value.trim();
+        const id = div.querySelector(".practitioner-id").value.trim();
+        if (name && id) practitioners.push({ name, practitionerId: id });
+      });
+
+      const organisation = {
+        facilityName: document.getElementById("facilityName").value.trim(),
+        facilityId: document.getElementById("facilityId").value.trim(),
+      };
+
+      const encounter = document.getElementById("encounters").value.trim();
+      const documents = [];
+      const promises = [];
+
+      document.querySelectorAll("#documentsContainer .entry-wrapper").forEach((div) => {
+        const type = div.querySelector(".doc-type").value.trim();
+        const contentType = div.querySelector(".content-type").value.trim();
+        const fileInput = div.querySelector(".doc-file");
+        const file = fileInput.files[0];
+
+        if (type && contentType) {
+          if (file) {
+            const promise = new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = function () {
+                const base64data = reader.result.split(",")[1];
+                documents.push({ type, contentType, data: base64data });
+                resolve();
+              };
+              reader.readAsDataURL(file);
+            });
+            promises.push(promise);
+          } else {
+            documents.push({ type, contentType, data: "" });
+          }
+        }
+      });
+
+      Promise.all(promises).then(() => {
+        const result = {
+          bundleType: "HealthDocumentRecord",
+          careContextReference: "<%= visit %>",
+          patient,
+          authoredOn,
+          practitioners,
+          organisation,
+          encounter,
+          documents,
+        };
+        const loader = document.getElementById('formLoader');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        loader.style.display = 'block';
+        if (submitBtn) submitBtn.disabled = true;
+
+        $.ajax({
+          url: '/save-health-document',
+          type: 'POST',
+          dataType: "json",
+          contentType: 'application/json',
+          data: JSON.stringify({
+              "health_id": '<%= ABHANumber %>',
+              "abha_id": '<%= hid %>',
+              "diagnosticData": result,
+          }), 
+          success: function(sucessResp){
+              if(sucessResp){
+                // alert(sucessResp.message)
+                showMessage('success', sucessResp.message || 'Submitted successfully');
+                document.getElementById('healthDocForm').reset();
+
+              }
+              console.log(sucessResp, 'filteredRecords')
+          },
+          error: function(err){
+              console.log(err)
+              // alert(err.responseText)
+              showMessage('danger', 'Something went wrong. Please try again.');
+          }, 
+          complete: function() {
+            loader.style.display = 'none';
+            if (submitBtn) submitBtn.disabled = false;
+          }
+      });
+        // console.log("HealthDocumentRecord JSON:", result);
+      });
+    });
+  </script>
+</body>

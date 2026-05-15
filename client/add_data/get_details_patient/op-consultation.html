@@ -1,0 +1,530 @@
+
+<head>
+ 
+  <style>
+    .remove-btn {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: red;
+    }
+    .remove-btn:hover {
+      color: darkred;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-4 mb-5">
+    <form id="opForm" enctype="multipart/form-data" novalidate>
+      <!-- Basic Info -->
+      <div class="form-group">
+        <label>Bundle Type</label>
+        <input type="text" class="form-control" name="bundleType" value="OPConsultRecord" readonly required />
+      </div>
+      <div class="form-group">
+        <label>Care Context Reference *</label>
+        <input type="text" class="form-control" name="careContextReference" required value="<%= visit %>" readonly />
+      </div>
+      <div class="form-group">
+        <label>Visit Date *</label>
+        <input type="date" class="form-control" name="visitDate" required />
+      </div>
+
+      <!-- Patient Info -->
+      <h4>Patient Info</h4>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>Patient Name *</label>
+          <input type="text" class="form-control" name="patientName" required />
+        </div>
+        <div class="form-group col-md-3">
+          <label>Gender</label>
+          <select class="form-control" name="patientGender" required>
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group col-md-3">
+          <label>Birth Date</label>
+          <input type="date" class="form-control" name="patientBirthDate" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Patient Reference *</label>
+        <input type="text" class="form-control" name="patientReference" required />
+      </div>
+
+      <!-- Practitioner Info -->
+      <h4>Practitioner Info</h4>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>Practitioner Name *</label>
+          <input type="text" class="form-control" name="practitionerName" required />
+        </div>
+        <div class="form-group col-md-6">
+          <label>Practitioner ID</label>
+          <input type="text" class="form-control" name="practitionerId" required/>
+        </div>
+      </div>
+
+      <!-- Organisation Info -->
+      <h4>Organisation Info</h4>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>Facility Name *</label>
+          <input type="text" class="form-control" name="facilityName" required />
+        </div>
+        <div class="form-group col-md-6">
+          <label>Facility ID</label>
+          <input type="text" class="form-control" name="facilityId" required/>
+        </div>
+      </div>
+
+      <!-- Tabs for Clinical Sections -->
+      <h4>Clinical Sections</h4>
+      <ul class="nav nav-pills mb-3" id="clinicalTabs" role="tablist">
+        <li class="nav-item"><a class="nav-link active" id="chiefComplaints-tab" data-toggle="pill" href="#chiefComplaints" role="tab">Chief Complaints</a></li>
+        <li class="nav-item"><a class="nav-link" id="physicalExaminations-tab" data-toggle="pill" href="#physicalExaminations" role="tab">Physical Examinations</a></li>
+        <li class="nav-item"><a class="nav-link" id="medicalHistories-tab" data-toggle="pill" href="#medicalHistories" role="tab">Medical Histories</a></li>
+        <li class="nav-item"><a class="nav-link" id="familyHistories-tab" data-toggle="pill" href="#familyHistories" role="tab">Family Histories</a></li>
+        <li class="nav-item"><a class="nav-link" id="serviceRequests-tab" data-toggle="pill" href="#serviceRequests" role="tab">Service Requests</a></li>
+        <li class="nav-item"><a class="nav-link" id="medications-tab" data-toggle="pill" href="#medications" role="tab">Medications</a></li>
+        <li class="nav-item"><a class="nav-link" id="followups-tab" data-toggle="pill" href="#followups" role="tab">Followups</a></li>
+        <li class="nav-item"><a class="nav-link" id="procedures-tab" data-toggle="pill" href="#procedures" role="tab">Procedures</a></li>
+        <li class="nav-item"><a class="nav-link" id="referrals-tab" data-toggle="pill" href="#referrals" role="tab">Referrals</a></li>
+        <li class="nav-item"><a class="nav-link" id="otherObservations-tab" data-toggle="pill" href="#otherObservations" role="tab">Other Observations</a></li>
+      </ul>
+
+      <div class="tab-content" id="clinicalTabsContent">
+        <!-- Chief Complaints -->
+        <div class="tab-pane fade show active" id="chiefComplaints" role="tabpanel">
+          <div id="chiefComplaintsContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('chiefComplaintsContainer', ['complaint', 'recordedDate', 'from', 'to'])">Add Chief Complaint</button>
+        </div>
+
+        <!-- Physical Examinations -->
+        <div class="tab-pane fade" id="physicalExaminations" role="tabpanel">
+          <div id="physicalExaminationsContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('physicalExaminationsContainer', ['observation', 'result', 'unit', 'value'])">Add Physical Examination</button>
+        </div>
+
+        <!-- Medical Histories -->
+        <div class="tab-pane fade" id="medicalHistories" role="tabpanel">
+          <div id="medicalHistoriesContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('medicalHistoriesContainer', ['complaint', 'recordedDate', 'from', 'to'])">Add Medical History</button>
+        </div>
+
+        <!-- Family Histories -->
+        <div class="tab-pane fade" id="familyHistories" role="tabpanel">
+          <div id="familyHistoriesContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('familyHistoriesContainer', ['relationship', 'observation'])">Add Family History</button>
+        </div>
+
+        <!-- Service Requests -->
+        <div class="tab-pane fade" id="serviceRequests" role="tabpanel">
+          <div id="serviceRequestsContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('serviceRequestsContainer', ['status', 'details', 'specimen'])">Add Service Request</button>
+        </div>
+
+        <!-- Medications -->
+        <div class="tab-pane fade" id="medications" role="tabpanel">
+          <div id="medicationsContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('medicationsContainer', ['medicine', 'dosage', 'timing', 'route', 'method', 'instructions', 'reason'])">Add Medication</button>
+        </div>
+
+        <!-- Followups -->
+        <div class="tab-pane fade" id="followups" role="tabpanel">
+          <div id="followupsContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('followupsContainer', ['serviceType', 'appointmentTime', 'reason'])">Add Followup</button>
+        </div>
+
+        <!-- Procedures -->
+        <div class="tab-pane fade" id="procedures" role="tabpanel">
+          <div id="proceduresContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addProcedureSection()">Add Procedure</button>
+        </div>
+
+        <!-- Referrals -->
+        <div class="tab-pane fade" id="referrals" role="tabpanel">
+          <div id="referralsContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('referralsContainer', ['status', 'details', 'specimen'])">Add Referral</button>
+        </div>
+
+        <!-- Other Observations -->
+        <div class="tab-pane fade" id="otherObservations" role="tabpanel">
+          <div id="otherObservationsContainer"></div>
+          <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSection('otherObservationsContainer', ['observation', 'result', 'unit', 'value'])">Add Other Observation</button>
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <h4 class="mt-4">Documents</h4>
+      <div class="form-group" id="documentsContainer">
+        <label>Upload PDF Document</label>
+        <input type="file" accept="application/pdf" style="opacity: unset;position: relative;" class="form-control" name="document" required />
+      </div>
+
+      <button type="submit" class="btn btn-success mt-3">Submit</button>
+    </form>
+
+    <!-- <pre id="resultJson" style="background:#f8f9fa; padding:1rem; border:1px solid #ddd;"></pre> -->
+  </div>
+  <div id="formLoader" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  z-index: 9999;
+  text-align: center;
+  padding-top: 20%;
+">
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="sr-only">Loading...</span>
+  </div>
+  <div class="mt-3 font-weight-bold">Submitting your report...</div>
+</div>
+<div id="formMessage" class="alert d-none" role="alert"></div>
+  <!-- Bootstrap 4 and dependencies -->
+
+  <script>
+    var dropdownOptions = {
+    status: [
+      "DRAFT",
+      "ACTIVE",
+      "ON-HOLD",
+      "REVOKED",
+      "COMPLETED",
+      "ENTERED-IN-ERROR",
+      "UNKNOWN"
+    ],
+    gender: ['male', 'female', 'other'],
+    route: ['Oral', 'Syrup', 'Injection'],
+    method: ['swallow', 'drink', 'inject'],
+    serviceType: ['OPConsultation', 'IPAdmission'],
+  };
+
+  var dateFields = ['date', 'from', 'to', 'recordedDate', 'birthDate', 'appointmentTime'];
+  var numberFields = ['value'];
+      function addSection(containerId, fields) {
+    const container = document.getElementById(containerId);
+    const div = document.createElement('div');
+    div.className = 'border p-3 mb-2';
+    div.innerHTML = `<span class="remove-btn float-right" onclick="this.parentElement.remove()">×</span><div class="form-row"></div>`;
+    const row = div.querySelector('.form-row');
+
+    fields.forEach(field => {
+      const col = document.createElement('div');
+      col.className = 'form-group col-md-3';
+      const nameAttr = `${containerId}.${field}[]`;
+
+      if (dropdownOptions[field]) {
+        const options = dropdownOptions[field].map(opt => `<option value="${opt}">${opt}</option>`).join('');
+        col.innerHTML = `<label>${field}</label><select class="form-control" name="${nameAttr}">${options}</select>`;
+      } else if (dateFields.includes(field)) {
+        col.innerHTML = `<label>${field}</label><input type="date" class="form-control" name="${nameAttr}" required>`;
+      } else if (numberFields.includes(field)) {
+        col.innerHTML = `<label>${field}</label><input type="number" class="form-control" name="${nameAttr}" required>`;
+      } else {
+        col.innerHTML = `<label>${field}</label><input type="text" class="form-control" name="${nameAttr}" required>`;
+      }
+
+      row.appendChild(col);
+    });
+
+    container.appendChild(div);
+  }
+    
+  function addProcedureSection() {
+    const container = document.getElementById('proceduresContainer');
+    const div = document.createElement('div');
+    div.className = 'border p-3 mb-2';
+    div.innerHTML = `
+      <span class="remove-btn float-right" onclick="this.parentElement.remove()">×</span>
+      <div class="form-row">
+        <div class="form-group col-md-3">
+          <label>date</label>
+          <input type="date" class="form-control" name="proceduresContainer.date[]" required>
+        </div>
+        <div class="form-group col-md-3">
+          <label>status</label>
+          <select class="form-control" name="proceduresContainer.status[]" required>
+            <option value="INPROGRESS">INPROGRESS</option>
+            <option value="COMPLETED">COMPLETED</option>
+          </select>
+        </div>
+        <div class="form-group col-md-3">
+          <label>procedureReason</label>
+          <input type="text" class="form-control" name="proceduresContainer.procedureReason[]" required>
+        </div>
+        <div class="form-group col-md-3">
+          <label>outcome</label>
+          <input type="text" class="form-control" name="proceduresContainer.outcome[]" required>
+        </div>
+        <div class="form-group col-md-3">
+          <label>procedureName</label>
+          <input type="text" class="form-control" name="proceduresContainer.procedureName[]" required>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  }
+
+  addSection('otherObservationsContainer', ['observation', 'result', 'unit', 'value'])
+addSection('referralsContainer', ['status', 'details', 'specimen'])
+addProcedureSection()
+addSection('followupsContainer', ['serviceType', 'appointmentTime', 'reason'])
+addSection('medicationsContainer', ['medicine', 'dosage', 'timing', 'route', 'method', 'instructions', 'reason'])
+addSection('serviceRequestsContainer', ['status', 'details', 'specimen'])
+addSection('familyHistoriesContainer', ['relationship', 'observation'])
+addSection('medicalHistoriesContainer', ['complaint', 'recordedDate', 'from', 'to'])
+addSection('physicalExaminationsContainer', ['observation', 'result', 'unit', 'value'])
+addSection('chiefComplaintsContainer', ['complaint', 'recordedDate', 'from', 'to'])
+  function showFieldError(input, message) {
+      input.classList.add('is-invalid');
+
+      let feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.className = 'invalid-feedback';
+        input.parentElement.appendChild(feedback);
+      }
+      feedback.textContent = message;
+    }
+
+    function clearFieldError(input) {
+      input.classList.remove('is-invalid');
+      const feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (feedback) feedback.remove();
+    }
+    function validateForm() {
+  const form = document.getElementById('opForm');
+  let valid = true;
+
+  form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+  const requiredInputs = form.querySelectorAll('[required]');
+  requiredInputs.forEach(input => {
+    if (!input.value.trim()) {
+      showFieldError(input, 'This field is required');
+      valid = false;
+    }
+  });
+
+  return valid;
+}
+
+function showMessage(type, message) {
+  const alertDiv = document.getElementById('formMessage');
+  alertDiv.className = `alert alert-${type}`;
+  alertDiv.textContent = message;
+  alertDiv.classList.remove('d-none');
+
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    alertDiv.classList.add('d-none');
+  }, 5000);
+}
+    document.getElementById('opForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+
+      const form_1 = e.target;
+    let valid = true;
+    form_1.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+    const requiredFields = form_1.querySelectorAll('[required]');
+  requiredFields.forEach(field => {
+    if (!field.value.trim()) {
+      showFieldError(field, 'This field is required');
+      valid = false;
+    }
+  });
+  // documentsContainer
+  const documentFileInputs = document.querySelectorAll('#documentsContainer input[type="file"]');
+  documentFileInputs.forEach(input => {
+    clearFieldError(input); // Your custom error-clearing function
+    if (!input.files || input.files.length === 0) {
+      console.log('file', input)
+      showFieldError(input, 'PDF file is required');
+      valid = false;
+    }
+  });
+  if (!valid) {
+    const firstInvalid = form_1.querySelector('.is-invalid');
+    if (firstInvalid) {
+      const tabPane = firstInvalid.closest('.tab-pane');
+      if (tabPane && tabPane.id) {
+        goToTab(`#${tabPane.id}`);
+      }
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return; // 🛑 Stop submission
+  }
+
+      const form = new FormData(this);
+
+      function extractSections(containerId, fieldNames) {
+        const container = document.getElementById(containerId);
+        const blocks = container.querySelectorAll('.border.p-3.mb-2');
+        const arr = [];
+        blocks.forEach(block => {
+          const obj = {};
+          fieldNames.forEach(field => {
+            const input = block.querySelector(`[name="${containerId}.${field}[]"]`);
+            obj[field] = input ? input.value.trim() : "";
+          });
+          arr.push(obj);
+        });
+        return arr;
+      }
+
+      const json = {
+        bundleType: "OPConsultRecord",
+        careContextReference: form.get('careContextReference') || "",
+        visitDate: form.get('visitDate') || "",
+        patient: {
+          name: form.get('patientName') || "",
+          gender: form.get('patientGender') || "",
+          birthDate: form.get('patientBirthDate') || "",
+          patientReference: form.get('patientReference') || ""
+        },
+        practitioners: [
+          {
+            name: form.get('practitionerName') || "",
+            practitionerId: form.get('practitionerId') || ""
+          }
+        ],
+        organisation: {
+          facilityName: form.get('facilityName') || "",
+          facilityId: form.get('facilityId') || ""
+        },
+        chiefComplaints: extractSections('chiefComplaintsContainer', ['complaint', 'recordedDate', 'from', 'to']).map(c => ({
+          complaint: c.complaint,
+          recordedDate: c.recordedDate,
+          from: c.from,
+          to: c.to
+        })),
+        physicalExaminations: extractSections('physicalExaminationsContainer', ['observation', 'result', 'unit', 'value']).map(p => ({
+          observation: p.observation,
+          result: p.result,
+          unit: p.unit,
+          value: p.value
+        })),
+        medicalHistories: extractSections('medicalHistoriesContainer', ['complaint', 'recordedDate', 'from', 'to']).map(m => ({
+          complaint: m.complaint,
+          recordedDate: m.recordedDate,
+          from: m.from,
+          to: m.to
+        })),
+        familyHistories: extractSections('familyHistoriesContainer', ['relationship', 'observation']).map(f => ({
+          relationship: f.relationship,
+          observation: f.observation
+        })),
+        serviceRequests: extractSections('serviceRequestsContainer', ['status', 'details', 'specimen']).map(s => ({
+          status: s.status,
+          details: s.details,
+          specimen: s.specimen
+        })),
+        medications: extractSections('medicationsContainer', ['medicine', 'dosage', 'timing', 'route', 'method', 'instructions', 'reason']).map(med => ({
+          medicine: med.medicine,
+          dosage: med.dosage,
+          timing: med.timing,
+          route: med.route,
+          method: med.method,
+          instructions: med.instructions,
+          reason: med.reason
+        })),
+        followups: extractSections('followupsContainer', ['serviceType', 'appointmentTime', 'reason']).map(fu => ({
+          serviceType: fu.serviceType,
+          appointmentTime: fu.appointmentTime,
+          reason: fu.reason
+        })),
+        procedures: extractSections('proceduresContainer', ['date', 'status', 'procedureReason', 'outcome', 'procedureName']).map(proc => ({
+          date: proc.date,
+          status: proc.status,
+          procedureReason: proc.procedureReason,
+          outcome: proc.outcome,
+          procedureName: proc.procedureName
+        })),
+        referrals: extractSections('referralsContainer', ['status', 'details', 'specimen']).map(r => ({
+          status: r.status,
+          details: r.details,
+          specimen: r.specimen
+        })),
+        otherObservations: extractSections('otherObservationsContainer', ['observation', 'result', 'unit', 'value']).map(o => ({
+          observation: o.observation,
+          result: o.result,
+          unit: o.unit,
+          value: o.value
+        })),
+        document: null
+      };
+
+      // Handle PDF upload file to base64 string
+      const fileInput = this.querySelector('input[type="file"][name="document"]');
+      if (fileInput && fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const base64 = await toBase64(file);
+        json.document = {
+          fileName: file.name,
+          fileType: file.type,
+          base64: base64
+        };
+      }
+      const loader = document.getElementById('formLoader');
+        const submitBtn = form_1.querySelector('button[type="submit"]');
+        loader.style.display = 'block';
+        if (submitBtn) submitBtn.disabled = true;
+
+      $.ajax({
+          url: '/save-consultation',
+          type: 'POST',
+          dataType: "json",
+          contentType: 'application/json',
+          data: JSON.stringify({
+              "health_id": '<%= ABHANumber %>',
+              "abha_id": '<%= hid %>',
+              "diagnosticData": json,
+          }), 
+          success: function(sucessResp){
+              if(sucessResp){
+                // alert(sucessResp.message)
+                showMessage('success', sucessResp.message || 'Submitted successfully');
+                document.getElementById('opForm').reset();
+              }
+              console.log(sucessResp, 'filteredRecords')
+          },
+          error: function(err){
+              console.log(err)
+              // alert(err.responseText)
+              showMessage('danger', 'Something went wrong. Please try again.');
+          }, 
+          complete: function() {
+            loader.style.display = 'none';
+            if (submitBtn) submitBtn.disabled = false;
+          }
+      });
+
+      // document.getElementById('resultJson').textContent=JSON.stringify(json, null, 2)
+      // Output JSON in console or do anything you want with it
+      // console.log("Generated JSON:", json);
+      // alert("JSON generated! See console.");
+
+      // You can also display it on the page or send it to your server...
+    });
+
+    // Helper function to convert file to base64
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = error => reject(error);
+      });
+    }
+  </script>
+</body>

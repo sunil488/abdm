@@ -1,0 +1,145 @@
+const https = require('https');
+const path=require('path')
+const fs = require('fs');
+const { exec } = require("child_process");
+let {encryptData} =require('./abdm_encryption');
+const {AbdmSession} =require('./LoginWithMobile/sessions')
+let {cm_request_init}=require('./consent_data_push_reqest/cm_request_init')
+let {concent_request_init}=require('./consent_data_push_reqest/concent_request_init')
+let {on_discover}=require('./consent_data_push_reqest/on_discover')
+let {data_sent}=require('./consent_data_push_reqest/data_sent')
+let {hip_on_notify}=require('./consent_data_push_reqest/hip_on_notify')
+let index=0,hindex=0,dindex=0, hip_index=0;
+let sendernonce='N1O/Ffi9aIiPiYsSDSXKjptiuYt3mEpZOao8T0YUn10='
+let senderprivatekey='B2uj5Dt+ioLQeposnwROE7G7K5DcalaFZJVprdl2tBI='
+let keywhen_hip_send_data='MIIBMTCB6gYHKoZIzj0CATCB3gIBATArBgcqhkjOPQEBAiB/////////////////////////////////////////7TBEBCAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqYSRShRAQge0Je0Je0Je0Je0Je0Je0Je0Je0Je0Je0JgtenHcQyGQEQQQqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq0kWiCuGaG4oIa04B7dLHdI0UySPU1+bXxhsinpxaJ+ztPZAiAQAAAAAAAAAAAAAAAAAAAAFN753qL3nNZYEmMaXPXT7QIBCANCAAQL5XguvGnUWvzfUY+GZ7XKhio9djauJn9SenjlxOIcF1Yq5HFiIyXQOhT0MpYzh5iQ67DqWdaTDdhyrxz7e8eu'
+let hid_on_notify_id='amitsharma@sbx'
+let careContextReference=''
+let {auth_on_initHandlerData} =require('./add_data/newPatient/auth_init')
+let {auth_on_confirmHandlerData}=require('./add_data/newPatient/auth_confirm')
+//const multer  = require('multer')
+//const upload = multer({ dest: 'uploads/' })
+module.exports=(app)=>{
+    app.all('/callback*', (req, res)=>{
+	//console.log(new Buffer.from(req.body.file).toString('base64'))
+	console.log(req.files.file.toString('base64'))
+        fs.readFile('logfile', function (err, data) {
+            data+=new Date().toISOString()+'<---url---->'+req.url+'<-------new data------->'+JSON.stringify(req.body)+'\n'
+            fs.writeFile("logfile", data,function(err, result) {
+                if(err) console.log('error', err);
+              });
+        })
+        if(req.url==="/callback/v0.5/users/auth/on-init"){
+            auth_on_initHandlerData(req.body).then(auth_on_initHandlerData_res=>{
+                console.log(auth_on_initHandlerData_res)
+            })
+        }
+        if(req.url==="/callback/v0.5/users/auth/on-confirm"){
+            auth_on_confirmHandlerData(req.body).then(auth_on_confirmHandlerData_res=>{
+                console.log(auth_on_confirmHandlerData_res)
+            })
+        }
+        AbdmSession().then(async acesstoken=>{
+            
+            if(req.url==="/callback/v0.5/consents/hip/notify"){
+                if(hindex===0){
+                    hid_on_notify_id=req.body.notification.consentDetail.patient.id,
+                    careContextReference=req.body.notification.consentDetail.careContexts[0].careContextReference
+			console.log('hip_notify',JSON.stringify(req.body))
+            hip_on_notify(acesstoken, req.body.notification.consentDetail.consentId,req.body.requestId ).then((hip_on_notify_res)=>{
+                    console.log('hip_on_notify_res', hip_on_notify_res)
+			}) 
+                    hindex++
+                }
+            }
+            if(req.url==="/callback/v0.5/care-contexts/discover"){
+                console.time('bunch-of-stuff');
+		on_discover(acesstoken, req.body.transactionId, req.body.requestId, req.body.timestamp).then(on_discover_res=>{
+                    console.log('on_discover_res', on_discover_res)
+			console.timeEnd('bunch-of-stuff');
+                })
+            }
+            if(req.url==="/callback/v0.5/health-information/hip/request"){
+             	hindex=0   
+                //  const { stdout, stderr } = await exec('cat'+' '+path.dirname(require.main.filename)+'/router/data_abdm/data_to_share.json');
+                //  console.log('sdsdsd',stderr, stderr)
+			console.log('hip_req',JSON.stringify(req.body), careContextReference)
+               
+                fs.readFile(path.dirname(require.main.filename)+'/router/data_abdm/data_to_share.json', 'utf-8', (err, fres)=>{
+                    if(fres){
+                        let data=JSON.parse(fres)
+                        let st=JSON.stringify(data[hid_on_notify_id])
+                        fs.writeFile(path.dirname(require.main.filename)+'/generateRendomKey/fidelius-cli/examples/fidelius-cli-1.2.0/bin/params.text', '', function(){
+                            console.log('done')
+                            let writeParams_text_data='encrypt'+'\n'+st+'\n'+sendernonce+'\n'+req.body.hiRequest.keyMaterial.nonce+'\n'+senderprivatekey+'\n'+req.body.hiRequest.keyMaterial.dhPublicKey.keyValue
+                            fs.writeFile(path.dirname(require.main.filename)+'/generateRendomKey/fidelius-cli/examples/fidelius-cli-1.2.0/bin/params.text', writeParams_text_data, function(){
+                                console.log('done')
+                                exec("cd "+path.dirname(require.main.filename)+'/generateRendomKey/fidelius-cli/examples/fidelius-cli-1.2.0/bin && ./fidelius-cli -f params.text', (error, stdout, stderr) => {
+                                    if (error) {
+                                        console.log(`error: ${error.message}`);
+                                        return;
+                                    }
+                                    if (stderr) {
+                                        console.log(`stderr: ${stderr}`);
+                                        return;
+                                    }
+                                    data_sent(
+                                        acesstoken, 
+                                        req.body.transactionId, 
+                                        sendernonce, 
+                                        keywhen_hip_send_data,
+                                        JSON.parse(stdout).encryptedData,
+                                        careContextReference
+                                        ).then((data_sent_resp)=>{
+                                            console.log(data_sent_resp, 'data_sent_resp')
+                                        }) 
+                                    // console.log(`stdout: ${stdout}`);
+                                });
+                            })
+                        })
+                    }
+                })
+            }
+        })
+
+        res.end('sucess')
+        
+        // logger.add(new winston.transports.Console({
+        //     format: winston.format.simple(),
+        //   }));
+        
+        // logger.error(JSON.stringify({path:req.url, body:req.body}))
+        // AbdmSession().then(acesstoken=>{
+        //     if(index===0){
+        //         concent_request_init(acesstoken).then((concent_request_resp)=>{
+        //             logger.error(JSON.stringify({'concent_request_resp':concent_request_resp}))
+        //             index++
+        //         }) 
+        //     }
+        //     // if(req.url==="/callback/v0.5/consents/hiu/notify"){
+        //     //     cm_request_init(acesstoken, req.body.consentArtefacts[0].id).then((cm_request_resp)=>{
+        //     //         logger.error(JSON.stringify({'cm_request_resp':cm_request_resp}))
+        //     //     }) 
+        //     // }
+        //     if(req.url==="/callback/v0.5/consents/hip/notify"){
+        //         if(hindex===0){
+        //             hip_on_notify(acesstoken, req.body.notification.consentDetail.consentId,req.body.requestId ).then((hip_on_notify)=>{
+        //                 logger.error(JSON.stringify({'hip_on_notify':hip_on_notify}))
+        //             }) 
+        //             hindex++
+        //         }
+        //     }
+        //     if(req.url==="/callback/v0.5/health-information/hiu/on-request"){
+        //         if(dindex===0){
+        //             data_sent(acesstoken, req.body.hiRequest.transactionId).then((data_sent_resp)=>{
+        //                 logger.error(JSON.stringify({'data_sent_resp':data_sent_resp}))
+        //                 res.end('sucess')
+        //                 dindex++
+        //             }) 
+        //         }
+        //     }
+        // })
+    })
+}
+
+// transactionId

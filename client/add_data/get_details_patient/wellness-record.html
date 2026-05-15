@@ -1,0 +1,394 @@
+<head>
+  <style>
+    .tab-content > .tab-pane {
+      padding: 20px 0;
+    }
+    .remove-btn {
+      cursor: pointer;
+      color: red;
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      font-size: 20px;
+    }
+    .border-box {
+      position: relative;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+    #jsonOutput {
+      white-space: pre-wrap;
+      background: #f8f9fa;
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-top: 30px;
+      border-radius: 5px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-4">
+
+    <h3>Patient Details</h3>
+    <div id="patientDetails" class="mb-4">
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="patientName">Name <small class="text-danger">*</small></label>
+          <input type="text" class="form-control" id="patientName" placeholder="Full Name" value="<%= fullname %>" required readonly />
+        </div>
+        <div class="form-group col-md-6">
+          <label for="patientReference">Patient Reference <small class="text-danger">*</small></label>
+          <input type="text" class="form-control" value="<%= hid %>" id="patientReference" placeholder="Patient Reference" required readonly/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="patientGender">Gender</label>
+          <select class="form-control" id="patientGender" value="<%= gender %>" disabled required>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </div>
+        <div class="form-group col-md-4">
+          <label for="patientBirthDate">Birth Date</label>
+          <input type="date" class="form-control" value="<%= dob %>" id="patientBirthDate" required readonly/>
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav nav-tabs" role="tablist" id="wellnessTab">
+      <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#vitalSigns">Vital Signs</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#bodyMeasurements">Body Measurements</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#physicalActivities">Physical Activities</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#generalAssessments">General Assessments</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#womanHealths">Woman Healths</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#lifeStyles">Life Styles</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#otherObservations">Other Observations</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#documents">Documents</a></li>
+    </ul>
+
+    <form id="wellnessForm" class="tab-content mt-3" novalidate>
+      <!-- Observation Tabs -->
+      <div id="vitalSigns" class="tab-pane fade show active">
+        <div id="vitalSignsContainer"></div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addObservation('vitalSignsContainer')">Add Vital Sign</button>
+      </div>
+
+      <div id="bodyMeasurements" class="tab-pane fade">
+        <div id="bodyMeasurementsContainer"></div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addObservation('bodyMeasurementsContainer')">Add Body Measurement</button>
+      </div>
+
+      <div id="physicalActivities" class="tab-pane fade">
+        <div id="physicalActivitiesContainer"></div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addObservation('physicalActivitiesContainer')">Add Physical Activity</button>
+      </div>
+
+      <div id="generalAssessments" class="tab-pane fade">
+        <div id="generalAssessmentsContainer"></div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addObservation('generalAssessmentsContainer')">Add General Assessment</button>
+      </div>
+
+      <div id="womanHealths" class="tab-pane fade">
+        <div id="womanHealthsContainer"></div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addObservation('womanHealthsContainer')">Add Woman Health</button>
+      </div>
+
+      <div id="lifeStyles" class="tab-pane fade">
+        <div id="lifeStylesContainer"></div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addObservation('lifeStylesContainer')">Add Life Style</button>
+      </div>
+
+      <div id="otherObservations" class="tab-pane fade">
+        <div id="otherObservationsContainer"></div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addObservation('otherObservationsContainer')">Add Other Observation</button>
+      </div>
+
+      <!-- Documents -->
+      <div id="documents" class="tab-pane fade">
+        <div class="form-group">
+          <label>Document Type</label>
+          <input type="text" class="form-control" id="documentType" placeholder="e.g. Wellness record" required/>
+        </div>
+        <div class="form-group" id="documentsContainer">
+          <label>Upload PDF</label>
+          <input type="file" class="form-control" id="documentFile" style="opacity: unset;position: relative;" accept="application/pdf" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success mt-4" id="submitButton">Submit Wellness Record</button>
+    </form>
+
+    <!-- <h4 class="mt-5">Generated JSON Output</h4>
+    <pre id="jsonOutput">Fill the form and submit to see the JSON output here.</pre> -->
+  </div>
+  <div id="formLoader" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  z-index: 9999;
+  text-align: center;
+  padding-top: 20%;
+">
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="sr-only">Loading...</span>
+  </div>
+  <div class="mt-3 font-weight-bold">Submitting your report...</div>
+</div>
+<div id="formMessage" class="alert d-none" role="alert"></div>
+  <!-- <pre class="mt-4"><code id="jsonOutput"></code></pre> -->
+</div>
+  <!-- JS Dependencies -->
+<script>
+  (function() {
+  let gender = '<%= gender %>'; // Incoming dirty value
+let options = ['male', 'female', 'other', 'unknown'];
+let cleanedGender = gender.trim().toLowerCase().replace(/[^a-z]/g, ''); // e.g., 'm'
+let matchedOption = options.find(opt => opt.startsWith(cleanedGender));
+if (!matchedOption) {
+  matchedOption = 'unknown';
+}
+$('#patientGender').val(matchedOption);
+})
+</script>
+  <script>
+
+    function addObservation(containerId) {
+      const container = document.getElementById(containerId);
+      const wrapper = document.createElement("div");
+      wrapper.className = "border-box";
+
+      wrapper.innerHTML = `
+        <span class="remove-btn" onclick="this.parentElement.remove()">&times;</span>
+        <div class="form-group">
+          <label>Observation</label>
+          <input type="text" class="form-control observation" required />
+        </div>
+        <div class="form-group">
+          <label>Result</label>
+          <input type="text" class="form-control result" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>Value (optional)</label>
+            <input type="number" class="form-control value" />
+          </div>
+          <div class="form-group col-md-6">
+            <label>Unit (optional)</label>
+            <input type="text" class="form-control unit" />
+          </div>
+        </div>
+      `;
+      container.appendChild(wrapper);
+    }
+
+    function extractObservations(containerId) {
+      const container = document.getElementById(containerId);
+      const entries = [];
+      container.querySelectorAll(".border-box").forEach(box => {
+        const observation = box.querySelector(".observation").value.trim();
+        const result = box.querySelector(".result").value.trim();
+        const value = box.querySelector(".value").value.trim();
+        const unit = box.querySelector(".unit").value.trim();
+
+        if (observation) {
+          const entry = { observation };
+          if (value) {
+            entry.valueQuantity = { value: parseFloat(value), unit: unit || "" };
+          } else if (result) {
+            entry.result = result;
+          }
+          entries.push(entry);
+        }
+      });
+      return entries;
+    }
+
+
+    var sections = [
+        "vitalSignsContainer",
+        "bodyMeasurementsContainer",
+        "physicalActivitiesContainer",
+        "generalAssessmentsContainer",
+        "womanHealthsContainer",
+        "lifeStylesContainer",
+        "otherObservationsContainer"
+      ];
+      sections.forEach(id => addObservation(id));
+      function showFieldError(input, message) {
+      input.classList.add('is-invalid');
+
+      let feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.className = 'invalid-feedback';
+        input.parentElement.appendChild(feedback);
+      }
+      feedback.textContent = message;
+    }
+
+    function clearFieldError(input) {
+      input.classList.remove('is-invalid');
+      const feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (feedback) feedback.remove();
+    }
+    function validateForm() {
+  const form = document.getElementById('wellnessForm');
+  let valid = true;
+
+  form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+  const requiredInputs = form.querySelectorAll('[required]');
+  requiredInputs.forEach(input => {
+    if (!input.value.trim()) {
+      showFieldError(input, 'This field is required');
+      valid = false;
+    }
+  });
+
+  return valid;
+}
+
+function showMessage(type, message) {
+  const alertDiv = document.getElementById('formMessage');
+  alertDiv.className = `alert alert-${type}`;
+  alertDiv.textContent = message;
+  alertDiv.classList.remove('d-none');
+
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    alertDiv.classList.add('d-none');
+  }, 5000);
+}
+      document.getElementById("wellnessForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const form = e.target;
+    let valid = true;
+    form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+    const requiredFields = form.querySelectorAll('[required]');
+  requiredFields.forEach(field => {
+    if (!field.value.trim()) {
+      showFieldError(field, 'This field is required');
+      valid = false;
+    }
+  });
+  // documentsContainer
+  const documentFileInputs = document.querySelectorAll('#documentsContainer input[type="file"]');
+  documentFileInputs.forEach(input => {
+    clearFieldError(input); // Your custom error-clearing function
+    if (!input.files || input.files.length === 0) {
+      console.log('file', input)
+      showFieldError(input, 'PDF file is required');
+      valid = false;
+    }
+  });
+  if (!valid) {
+    const firstInvalid = form.querySelector('.is-invalid');
+    if (firstInvalid) {
+      const tabPane = firstInvalid.closest('.tab-pane');
+      if (tabPane && tabPane.id) {
+        goToTab(`#${tabPane.id}`);
+      }
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return; // 🛑 Stop submission
+  }
+        // Validate patient mandatory fields
+        const patientName = document.getElementById("patientName").value.trim();
+        const patientReference = document.getElementById("patientReference").value.trim();
+        if (!patientName || !patientReference) {
+          alert("Please fill in patient name and patient reference.");
+          return;
+        }
+
+        const wellnessRecord = {
+          bundleType: "WellnessRecord",
+          careContextReference: "<%= visit %>",
+          authoredOn: new Date().toISOString().split('T')[0],
+          patient: {
+            name: patientName,
+            patientReference: patientReference,
+            gender: document.getElementById("patientGender").value,
+            birthDate: document.getElementById("patientBirthDate").value || undefined
+          },
+          practitioners: [{ name: "Dr.Venu Ajitesh", practitionerId: "Predator" }],
+          organisation: { facilityName: "Predator_HIP", facilityId: "Predator_HIP" },
+          vitalSigns: extractObservations("vitalSignsContainer"),
+          bodyMeasurements: extractObservations("bodyMeasurementsContainer"),
+          physicalActivities: extractObservations("physicalActivitiesContainer"),
+          generalAssessments: extractObservations("generalAssessmentsContainer"),
+          womanHealths: extractObservations("womanHealthsContainer"),
+          lifeStyles: extractObservations("lifeStylesContainer"),
+          otherObservations: extractObservations("otherObservationsContainer"),
+          documents: []
+        };
+
+        const docType = document.getElementById("documentType").value.trim();
+        const docFile = document.getElementById("documentFile").files[0];
+
+        if (docType && docFile) {
+          const reader = new FileReader();
+          reader.onload = function () {
+            wellnessRecord.documents.push({
+              type: docType,
+              contentType: docFile.type,
+              data: reader.result.split(",")[1]
+            });
+            displayJSON(wellnessRecord);
+          };
+          reader.readAsDataURL(docFile);
+        } else {
+          displayJSON(wellnessRecord);
+        }
+      });
+
+      function displayJSON(jsonObj) {
+        const loader = document.getElementById('formLoader');
+        const submitBtn = document.getElementById('submitButton');
+        loader.style.display = 'block';
+        if (submitBtn) submitBtn.disabled = true;
+
+        $.ajax({
+          url: '/save-wellness-record',
+          type: 'POST',
+          dataType: "json",
+          contentType: 'application/json',
+          data: JSON.stringify({
+              "health_id": '<%= ABHANumber %>',
+              "abha_id": '<%= hid %>',
+              "diagnosticData": jsonObj,
+          }), 
+          success: function(sucessResp){
+              if(sucessResp){
+                // alert(sucessResp.message)
+                showMessage('success', sucessResp.message || 'Submitted successfully');
+                document.getElementById('wellnessForm').reset();
+              }
+              console.log(sucessResp, 'filteredRecords')
+          },
+          error: function(err){
+              console.log(err)
+              // alert(err.responseText)
+              showMessage('danger', 'Something went wrong. Please try again.');
+          }, 
+          complete: function() {
+            loader.style.display = 'none';
+            if (submitBtn) submitBtn.disabled = false;
+          }
+      });
+        // const output = document.getElementById("jsonOutput");
+        // output.textContent = JSON.stringify(jsonObj, null, 2);
+      }
+
+  </script>

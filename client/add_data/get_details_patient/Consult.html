@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<style>
+  .spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    -webkit-animation: spin .75s linear infinite;
+    animation: spin .75s linear infinite;
+}
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+select.form-control:not([size]):not([multiple]) {
+    height: auto !important;
+}
+</style>
+<body>
+    <div class="row justify-content-between">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 mt-4" style="background-color: #ddd;">
+            <p>
+                <h5 class="text-capitalize textlabel">Test Result</h5>
+            </p>
+            <p>
+                <div id="accordion">
+                    <div class="card">
+                      <div class="card-header" id="headingOne">
+                        <h5 class="mb-0">
+                          <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            Systemic Investigation
+                          </button>
+                        </h5>
+                      </div>
+                  
+                      <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                        <div class="card-body" id="Systemic_Investigation_added_data">
+                          No Data...
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card">
+                      <div class="card-header" id="headingTwo">
+                        <h5 class="mb-0">
+                          <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Diagnosis
+                          </button>
+                        </h5>
+                      </div>
+                      <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                        <div class="card-body" id="Diagnosis_added_data">
+                          No Data ....
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header" id="headingthree">
+                          <h5 class="mb-0">
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                              Lab Investigations
+                            </button>
+                          </h5>
+                        </div>
+                        <div id="collapseThree" class="collapse" aria-labelledby="headingthree" data-parent="#accordion">
+                          <div class="card-body" id="Lab_Investigations_added_data">
+                            No Data ....
+                          </div>
+                        </div>
+                      </div>
+                      <div class="card">
+                        <div class="card-header" id="headingfour">
+                          <h5 class="mb-0">
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                              Medication orders
+                            </button>
+                          </h5>
+                        </div>
+                        <div id="collapseFour" class="collapse" aria-labelledby="headingfour" data-parent="#accordion">
+                          <div class="card-body" id="Medication_orders_added_data">
+                            No Data ....
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 mt-4" style="background-color: #ddd;" id="render_modules_consult">
+          
+        </div>
+    </div>
+    <div class="modal fade" id="loadMe" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel" data-backdrop="static" data-keyboard="false">
+      <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+          <div class="modal-body text-center">
+            <div class="spinner-border" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+     
+      $(document).ready(()=>{
+        $('#render_modules_consult').empty()
+        $('#render_modules_consult').append(` <p>
+                  <h5 class="text-capitalize textlabel">Modules</h5>
+              </p>
+              <p>
+                  <div>
+                      <button type="button" id='Systemic_Examinations' class="btn btn-warning">Systemic-Examinations</button>
+                      <button type="button" id="Diagnoses" class="btn btn-warning">Diagnoses</button>
+                      <button type="button" id="Lab_Investigations" class="btn btn-warning">Lab-Investigations</button>
+                      <button type="button" id="Medicationorder" class="btn btn-warning">Medicationorder</button>
+                  </div>
+              </p>`)
+        $('#Systemic_Examinations').click(()=>{
+          $('#render_modules_consult').empty()
+           $('#render_modules_consult').append(`<p>
+            <h5 class="text-capitalize textlabel">Create Systemic Examinations</h5>
+          </p>
+          <p>
+              <form class='needs-validation' novalidate  style="background: #FFF;padding:5px;border-radius: 10px;" id="create_Systemic_Examinations" name="create_Systemic_Examinations" action="/create_Systemic_Examinations" method="POST" autocomplete="off">
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="test">Test*</label>
+                    <input type="text" class="form-control" name="test" id="test" required placeholder="Enter Test">
+                    <div class="invalid-feedback">
+                      Please Enter Test Name.
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Analyte">Analyte</label>
+                    <input type="text" class="form-control" name="analyte" id="Analyte"  placeholder="Enter analyte">
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="Result">Result*</label>
+                    <div class="row" id="Result">
+                      <div class="col">
+                        <input type="text" class="form-control" name="Qty" placeholder="Qty" required>
+                        <div class="invalid-feedback">
+                          Please Enter Qty.
+                        </div>
+                      </div>
+                      <div class="col">
+                        <input type="text" class="form-control" name="units" placeholder="Enter Units" required>
+                        <div class="invalid-feedback">
+                          Please Enter Units.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Conclusion">Conclusion</label>
+                    <textarea  class="form-control" name="conclusion" id="Conclusion" required  placeholder="Enter Conclusion"></textarea>
+                    <div class="invalid-feedback">
+                      Please Enter Conclusion.
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="TestTime">Test Time</label>
+                    <input type="date" class="form-control" name="TestTime" id="TestTime"  placeholder="Pick Date">
+                  </div>
+                  <div class="col">
+                    <label for="Result_Time">Result Time</label>
+                    <input type="date" class="form-control" name="Result_Time" id="Result_Time"  placeholder="pick Date">
+                    <input type="hidden" value='<%= hid %>' name="hid" id="Result_Time">
+                    
+                  </div>
+                </div>
+                <a id='submit_id' href="javascript:savecreate_Systemic_Examinations();" class="btn btn-primary btn-round ml-2 mr-2" role="button">Submit</a>
+              </form>
+          </p>`)
+        })
+      })
+      function savecreate_Systemic_Examinations(ev){
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+          .forEach(function (form) {
+            if (form.checkValidity()===false) {
+              console.log('pp',form.checkValidity())
+            }else{
+              $("#loadMe").modal("show")
+                var formData = new FormData(document.getElementById('create_Systemic_Examinations'));
+                $.ajax({
+                  type: "POST",
+                  url: "create_Systemic_Examinations",
+                  data: formData,
+                  enctype: 'multipart/form-data',
+                  processData: false,
+                  contentType: false,
+                  cache: false,
+                  success: function (response) {
+                    $('#create_Systemic_Examinations').trigger("reset");
+                    // getCreateLabInvestigation()
+                  if(response !=null && response !="")
+                    {
+                      setTimeout(function() {
+                        $("#loadMe").modal("hide")
+                      }, 1000);
+                    }
+                  },
+                  error: function (result) {
+                      
+                  }
+                });
+            }
+            form.classList.add('was-validated')
+            // document.getElementById('submit_id').addEventListener('click', function (event) {
+            // }, false)
+          })
+       
+      }
+      function getcreate_Systemic_Examinations(){
+        $("#loadMe").modal("show")
+        $('#Lab_Investigation_added_data').empty()
+        $.ajax({
+          type: "POST",
+          url: "getcreate_Systemic_Examinations",
+          data: JSON.stringify({
+            'sbx_id':'<%= hid %>'
+          }),
+          processData: false,
+          contentType:'application/json',
+          success: function (response) {
+            // $('#create_Systemic_Examinations').trigger("reset");
+            setTimeout(() => {
+              $("#loadMe").modal("hide")
+            }, 1000);
+            console.log('dsmdksdm')
+            if(Array.isArray(response)){
+              if(response.length!==0){
+                response.forEach(key=>{
+                  let label_var='Test - '
+                 label_var+=key.test_name+', Result- '+key.resultVal+' '+key.resultUnit+', Conclusion- '+key.conclusion
+                 $('#Lab_Investigation_added_data').append(`<ul>
+                    <li style='list-style-type: disc;'>${label_var}</li>
+                  </ul>`)
+                })
+              }else{
+                $('#Lab_Investigation_added_data').html('No Data ...')
+              }
+            }
+          if(response !=null && response !=""){}
+          },
+          error: function (result) {}
+        });
+      }
+    //   getcreate_Systemic_Examinations()
+      
+    </script>
+    <script>
+        $(document).ready(()=>{
+            $('#Diagnoses').click(()=>{
+          $('#render_modules_consult').empty()
+           $('#render_modules_consult').append(`<p>
+            <h5 class="text-capitalize textlabel">Create Systemic Examinations</h5>
+          </p>
+          <p>
+              <form class='needs-validation' novalidate  style="background: #FFF;padding:5px;border-radius: 10px;" id="create_Diagnosis" name="create_Diagnosis" action="/create_Diagnosis" method="POST" autocomplete="off">
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="Diagnosis_form">Diagnosis*</label>
+                    <input type="text" class="form-control" name="Diagnosis_form" id="Diagnosis_form" required placeholder="Enter Diagnosis">
+                    <div class="invalid-feedback">
+                      Please Enter Diagnosis.
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Severity">Severity</label>
+                    <select  class="form-control" name="Severity" id="Severity" required>
+                        <option key='-1' value=''>Select Severity</option>
+                        <option key='Mild' value='Mild'>Mild</option>
+                        <option key='Moderate' value='Moderate'>Moderate</option>
+                        <option key='Severe' value='Severe'>Severe</option>
+                    </select>
+                    <div class="invalid-feedback">
+                      Please Select Severity.
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="Certainty">Certainty*</label>
+                    <select  class="form-control" name="Certainty" id="Certainty" required>
+                        <option key='-1' value=''>Select Certainty</option>
+                        <option key='Suspected' value='Suspected'>Suspected</option>
+                        <option key='Probable' value='Probable'>Probable</option>
+                        <option key='Confirmed' value='Confirmed'>Confirmed</option>
+
+                    </select>
+                    <div class="invalid-feedback">
+                      Please Select Certainty.
+                    </div>
+                    </div>
+                    <div class="col">
+                    <label for="Category">Category</label>
+                    <select  class="form-control" name="Category" id="Category" required>
+                        <option key='-1' value=''>Select Category</option>
+                        <option key='0' value='Principle diagnosis'>Principle diagnosis</option>
+                        <option key='1' value='Secondary diagnosis'>Secondary diagnosis</option>
+                        <option key='2' value='Complication'>Complication</option>
+
+                    </select>
+                    <div class="invalid-feedback">
+                      Please Select Category.
+                    </div>
+                  </div>
+                  </div>
+                  
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="onsetbefore">onset Before</label>
+                    <div id='onsetbefore' class="row">
+                        <div class="col">
+                            <input type="number" class="form-control" name="onsetbefor_val" id="onsetbefor_val" required>
+                            <div class="invalid-feedback">
+                                Please Enter.
+                            </div>
+                        </div>
+                        <div class="col">
+                            <select  class="form-control" name="onsetbefor_unit" id="onsetbefor_unit" required>
+                                <option key='-1' value=''></option>
+                                <option key='Days' value='Days'>Days</option>
+                                <option key='Weeks' value='Weeks'>Weeks</option>
+                                <option key='Months' value='Months'>Months</option>
+                                <option key='Years' value='Years'>Years</option>
+
+                            </select>
+                            <div class="invalid-feedback">
+                                Please select.
+                            </div>
+                        </div>
+                        
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Resolution_phase">Resolution phase</label>
+                    <select  class="form-control" name="Resolution_phase" id="Resolution_phase" required>
+                            <option key='-1' value=''>Select Resolution phase</option>
+                            <option key='Resolved' value='Resolved'>Resolved</option>
+                            <option key='Resolving' value='Resolving'>Resolving</option>
+                            <option key='Not Resolving' value='Not Resolving'>Not Resolving</option>
+                            <option key='Indeterminate' value='Indeterminate'>Indeterminate</option>
+                            <option key='Relapsed' value='Relapsed'>Relapsed</option>
+
+                    </select>
+                    <div class="invalid-feedback">
+                      Please select Resolution phase.
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col">
+                        <label for="Description">Description</label>
+                        <textarea type="text" class="form-control" name="Description" id="Description"/>
+                    </div>
+                    <div class="col"></div>
+                  </div>
+                <a id='submit_id' href="javascript:savecreate_Diagnosis();" class="btn btn-primary btn-round ml-2 mr-2" role="button">Submit</a>
+              </form>
+          </p>`)
+        })
+        savecreate_Diagnosis=(ev)=>{
+            var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+          .forEach(function (form) {
+            if (form.checkValidity()===false) {
+              console.log('pp',form.checkValidity())
+            }else{
+              $("#loadMe").modal("show")
+                var formData = new FormData(document.getElementById('create_Diagnosis'));
+                $.ajax({
+                  type: "POST",
+                  url: "create_Diagnosis",
+                  data: formData,
+                  enctype: 'multipart/form-data',
+                  processData: false,
+                  contentType: false,
+                  cache: false,
+                  success: function (response) {
+                    $('#create_Diagnosis').trigger("reset");
+                    // getCreateLabInvestigation()
+                  if(response !=null && response !="")
+                    {
+                      setTimeout(function() {
+                        $("#loadMe").modal("hide")
+                      }, 1000);
+                    }
+                  },
+                  error: function (result) {
+                      
+                  }
+                });
+            }
+            form.classList.add('was-validated')
+            // document.getElementById('submit_id').addEventListener('click', function (event) {
+            // }, false)
+          })
+        }
+        })
+    </script>
+    <script>
+        $(document).ready(()=>{
+            $('#Systemic_Examinations').click(()=>{
+          $('#render_modules_consult').empty()
+           $('#render_modules_consult').append(`<p>
+            <h5 class="text-capitalize textlabel">Create Systemic Examinations</h5>
+          </p>
+          <p>
+              <form class='needs-validation' novalidate  style="background: #FFF;padding:5px;border-radius: 10px;" id="create_Systemic_Examinations" name="create_Systemic_Examinations" action="/create_Systemic_Examinations" method="POST" autocomplete="off">
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="System_of_structure_examined">System of structure examined*</label>
+                    <input type="text" class="form-control" name="System_of_structure_examined" id="System_of_structure_examined" required placeholder="Enter 3 charactors to search">
+                    <div class="invalid-feedback">
+                      Please Enter System of structure examined.
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Body_site">Body site*</label>
+                    <input type="text" class="form-control" name="Body_site" id="Body_site" required placeholder="Enter 3 charactors to search">
+
+                    <div class="invalid-feedback">
+                      Please Select Body site.
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col">
+                        <span style="font-weight: bold;
+    font-size: smaller;
+    display: flex;
+    justify-content: space-around;">
+                            <input type="checkbox"   name="no_body_abnormal_detect" id="no_body_abnormal_detect"/> No abnormally detected ?
+                        </span>
+                    </div>
+                    <div class="col">
+                    <label for="Clinical_description">Clinical description</label>
+                    <textarea required class="form-control" name="Clinical_description" id="Clinical_description"/>
+                     
+                    <div class="invalid-feedback">
+                      Please enter clinical description.
+                    </div>
+                  </div>
+                  </div>
+                  
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="Examination_time">Examination time</label>
+                    <input required class="form-control" name="Examination_time" id="Examination_time"/>
+                    <div class="invalid-feedback">
+                      Please enter examination time.
+                    </div>
+                    </div>
+                  <div class="col">
+                    <label for="clinical_Interpretation">Clinical Interpretation</label>
+                    <textarea required class="form-control" name="clinical_Interpretation" id="clinical_Interpretation"/>
+                    <div class="invalid-feedback">
+                      Please select clinical interpretation.
+                    </div>
+                  </div>
+                </div>
+                <a id='submit_id' href="javascript:saveystemic_Examinations();" class="btn btn-primary btn-round ml-2 mr-2" role="button">Submit</a>
+              </form>
+          </p>`)
+          saveystemic_Examinations=(ev)=>{
+            var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+          .forEach(function (form) {
+            if (form.checkValidity()===false) {
+              console.log('pp',form.checkValidity())
+            }else{
+              $("#loadMe").modal("show")
+                var formData = new FormData(document.getElementById('create_Systemic_Examinations'));
+                $.ajax({
+                  type: "POST",
+                  url: "create_Systemic_Examinations",
+                  data: formData,
+                  enctype: 'multipart/form-data',
+                  processData: false,
+                  contentType: false,
+                  cache: false,
+                  success: function (response) {
+                    $('#create_Systemic_Examinations').trigger("reset");
+                    // getCreateLabInvestigation()
+                  if(response !=null && response !="")
+                    {
+                      setTimeout(function() {
+                        $("#loadMe").modal("hide")
+                      }, 1000);
+                    }
+                  },
+                  error: function (result) {
+                      
+                  }
+                });
+            }
+            form.classList.add('was-validated')
+            // document.getElementById('submit_id').addEventListener('click', function (event) {
+            // }, false)
+          })
+          }
+        })
+    })
+    </script>
+</body>
+</html>

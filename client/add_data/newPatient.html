@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <script src="../../js/jquery-3.2.1.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="../../js/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="../../js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="/js/newPatient.js"></script>
+    <script src="/js/newPatient_1.js"></script>
+
+</head>
+<body>
+    <form id="patientForm" name="patientForm" action="/hipinitiatelinking" method="POST" autocomplete="off">
+        <h5 class="title no-padding heading">Initiate Linking</h5>
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-4 col-md-4 col-lg-4  idClass">
+                        <div class="form-group">
+                            <label class="text-capitalize textlabel">Abha Number</label>
+                            <input id="abhaNumber" placeholder="Enter Your Abha Number" name="abhaNumber" type="text" class="form-control" value="">
+                        </div>
+                        
+                        <span id="noDataSpan_abhaNumber" style="color: red; font-size: 10px; display: none;">Invalid
+                            Abha Number</span>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4  idClass">
+                        <div class="form-group">
+                            <label class="text-capitalize textlabel">Abha Address</label>
+                            <input id="abhaAddress" placeholder="Enter Your Abha Address" name="abhaAddress" type="text" class="form-control" value="">
+                        </div>
+                        
+                        <span id="noDataSpan_abhaAddress" style="color: red; font-size: 10px; display: none;">Invalid
+                            Abha Address</span>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4  idClass">
+                        <div class="form-group">
+                            <label class="text-capitalize textlabel">Name</label>
+                            <input id="name" name="name" placeholder="Enter Name" type="text" class="form-control" value="">
+                        </div>
+                        
+                        <span id="noDataSpan_name" style="color: red; font-size: 10px; display: none;">Invalid
+                            Name</span>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4  idClass">
+                        <div class="form-group">
+                            <label class="text-capitalize textlabel">Gender</label>
+                            <select class="form-control select2-single select2-hidden-accessible" name="gender" id="gender">
+                                <option selected value="">Select Gender</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        
+                        <span id="noDataSpan_gender" style="color: red; font-size: 10px; display: none;">Please Select
+                            Gender</span>
+                    </div>
+                    <div class="col-sm-4 col-md-4 col-lg-4  idClass">
+                        <div class="form-group">
+                            <label class="text-capitalize textlabel">Year Of Birth</label>
+                            <input id="yearOfBirth" name="yearOfBirth" type="date" class="form-control" value="">
+                        </div>
+                        
+                        <span id="noDataSpan_year_of_birth" style="color: red; font-size: 10px; display: none;">Invalid
+                            Year Of Birth</span>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass" style="padding-top: 2px;">
+                        <a href="javascript:GenerateToken();" class="btn btn-primary btn-round mt-4" role="button">Generate Token</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <form>
+        <div class="card" id="hi_types" style="display: none;">
+            <div class="card-body">
+                <h6 id="PLease Select Any one hi types to continue"></h6>
+                <div class="row">
+
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass">
+                        <input  type="checkbox" id="Diagnostic_Report_Record" name="Diagnostic_Report_Record" value="DiagnosticReport">
+                        <label  for="Diagnostic_Report_Record"> Diagnostic Report Record</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass">
+                        <input  type="checkbox" id="Discharge_Summary_Record" name="Discharge_Summary_Record" value="DischargeSummary">
+                        <label  for="Discharge_Summary_Record"> Discharge Summary Record</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass">
+                        <input  type="checkbox" id="Health_Document_Record" name="Health_Document_Record" value="HealthDocumentRecord">
+                        <label  for="Health_Document_Record"> Health Document Record</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass">
+                        <input  type="checkbox" id="Immunization_Record" name="Immunization_Record" value="ImmunizationRecord">
+                        <label  for="Immunization_Record"> Immunization Record</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass">
+                        <input  type="checkbox" id="OP_Consult_Record" name="OP_Consult_Record" value="OPConsultation">
+                        <label  for="OP_Consult_Record"> OP Consult Record</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass">
+                        <input  type="checkbox" id="Prescription_Record" name="Prescription_Record" value="Prescription">
+                        <label  for="Prescription_Record"> Prescription Record</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass">
+                        <input  type="checkbox" id="Wellness_Record" name="Wellness_Record" value="WellnessRecord">
+                        <label   for="Wellness_Record"> Wellness Record</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass">
+                        <input  type="checkbox" id="Invoice_Record" name="Invoice_Record" value="Invoice">
+                        <label  for="Invoice_Record"> Invoice Record</label>
+                    </div>
+                    <br><br>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass" style="padding-top: 2px;">
+                        <a href="javascript:AddCareContext();" class="btn btn-primary btn-round mt-4" role="button">Add Care Context</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div id="formLoader" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  z-index: 9999;
+  text-align: center;
+  padding-top: 20%;
+">
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="sr-only">Loading...</span>
+  </div>
+</div>
+</body>
+</html>

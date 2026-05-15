@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<style>
+  .spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    -webkit-animation: spin .75s linear infinite;
+    animation: spin .75s linear infinite;
+}
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.option{
+   display:none;
+   border-bottom: 2px solid #fff;
+}
+#suggestions {
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    position: absolute;
+    background-color: #fff;
+    z-index: 1;
+}
+#append_suggetion{
+  max-height: 150px;
+    overflow: auto;
+    max-width: 160px;
+    background: #ddd;
+}
+</style>
+<body>
+    <div class="row justify-content-between">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 mt-4" style="background-color: #ddd;">
+            <p>
+                <h5 class="text-capitalize textlabel">Test Result</h5>
+            </p>
+            <p>
+                <div id="accordion">
+                    <div class="card">
+                      <div class="card-header" id="headingOne">
+                        <h5 class="mb-0">
+                          <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne_medication" aria-expanded="false" aria-controls="collapseOne_medication">
+                           Medication orders
+                          </button>
+                        </h5>
+                      </div>
+                      <div id="collapseOne_medication" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                        <div class="card-body" id="madication_order_added_data">
+                          No Data...
+                        </div>
+                      </div>
+                    </div>
+                    <!-- <div class="card">
+                      <div class="card-header" id="headingTow">
+                        <h5 class="mb-0">
+                          <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne_treatment" aria-expanded="false" aria-controls="collapseOne_treatment">
+                           Treatment orders
+                          </button>
+                        </h5>
+                      </div>
+                      <div id="collapseOne_treatment" class="collapse" aria-labelledby="headingTow" data-parent="#accordion">
+                        <div class="card-body" id="treatment_order_added_data">
+                          No Data...
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 mt-4" style="background-color: #ddd;" id="render_modules_prescription">
+          
+        </div>
+    </div>
+    <div class="modal fade" id="loadMe" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel" data-backdrop="static" data-keyboard="false">
+      <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+          <div class="modal-body text-center">
+            <div class="spinner-border" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <script>
+     
+      $(document).ready(()=>{
+        load_Service_Name=()=>{
+        $.ajax({
+            type:'get',
+            url:'/getloinctable',
+            cache:false,
+            dataType:'json',
+            success:(res)=>{
+              if(res){
+                  console.log('hello', res)
+                if(Array.isArray(res)){
+                  $('#service_name :gt(0)').remove();
+                  res.forEach((element, i)=>{
+                    $('#service_name').append(
+                      `
+                      <option key=${i} value=${JSON.parse(element['"LONG_COMMON_NAME"'])}>${JSON.parse(element['"SHORTNAME"'])}</option>
+                      `
+                    )
+                  })
+                }
+              }
+            }
+          })}
+
+
+        showOptions = function (){
+            $('.option').show();
+        }
+
+        hideOptions = function (){
+            $('.option').hide();
+        }
+        // ValueSet_ndhm_medicine_codes
+        getValueSet_ndhm_medicine_codes=(ev)=>{
+          console.log('getValueSet_ndhm_medicine_codes', ev)
+        }
+        giveSuggestion=(ev)=>{
+          // append_suggetion
+          $.ajax({
+            type:'get',
+            url:'/ValueSet_ndhm_medicine_codes?value='+ev.value,
+            cache:false,
+            dataType:'json',
+            success:(res)=>{
+              if(res){
+                $('#append_suggetion').empty()
+                res.forEach(element => {
+                  $('#append_suggetion').append(
+                    `                    
+                    <option class="option"  onmousedown = "searchAddress(this)" >${element.display}</option>
+                    `
+                  )
+                });
+                showOptions()
+              }
+            }
+          })
+          console.log(ev.value)
+        }
+        searchAddress = function(text){
+          // console.log('text', text, text.text)
+            $('#Medication_Item').val(text.text);
+            
+            $('.option').hide();
+        }
+        $('#render_modules_prescription').empty()
+        $('#render_modules_prescription').append(` <p>
+                  <h5 class="text-capitalize textlabel">Modules</h5>
+              </p>
+              <p>
+                  <div>
+                      <button type="button" id='Medication_Order' class="btn btn-warning">Medication Order</button>
+
+                  </div>
+              </p>`)
+              $('#Treatment_Order').click(()=>{
+          $('#render_modules_prescription').empty()
+           $('#render_modules_prescription').append(`<p>
+            <h5 class="text-capitalize textlabel">Create Treatmetn Plan</h5>
+          </p>
+          <p>
+              <form class='needs-validation_treatment' novalidate  style="background: #FFF;padding:5px;border-radius: 10px;" id="saveTreatmentOrder" name="CreateLabInvestigation" action="/CreateLabInvestigation" method="POST" autocomplete="off">
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="service_name">Service Name*</label>
+                    <select class="form-control" name="service_name" id="service_name" required placeholder="Enter Service Name">
+                      <option key='-1' value=''>Select Service Name</option>
+                    </select>
+                    <div class="invalid-feedback">
+                      Please Enter Medication Item.
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="count">Count</label>
+                    <input type='number' class="form-control" name="count" id="count" required  placeholder="Enter count"/>
+                    <div class="invalid-feedback">
+                      Please Enter Daily Timing Description.
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="Start_Date">Start Date*</label>
+                    <input type='date' class="form-control" name="Start_Date" id="Start_Date" required  placeholder="Select Start Date"/>
+                    
+                  </div>
+                  <div class="col">
+                    
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="directions_description">Directions description</label>
+                    <textarea  class="form-control" name="directions_description" id="directions_description" required  placeholder="Enter directions description"></textarea>
+                    <div class="invalid-feedback">
+                      Please Enter directions description.
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Clinical_Indiction">Clinical Indiction</label>
+                    <textarea  class="form-control" name="Clinical_Indiction" id="Clinical_Indiction" required  placeholder="Enter Clinical Indiction"></textarea>
+                    <div class="invalid-feedback">
+                      Please Enter clinical indiction.
+                    </div>  
+                  </div>
+                </div>
+                <a id='submit_id' href="javascript:saveTreatmentOrder();" class="btn btn-primary btn-round ml-2 mr-2" role="button">Submit</a>
+              </form>
+          </p>`)
+          load_Service_Name()
+        })
+        $('#Medication_Order').click(()=>{
+          $('#render_modules_prescription').empty()
+           $('#render_modules_prescription').append(`<p>
+            <h5 class="text-capitalize textlabel">Create Lab Investigation</h5>
+          </p>
+          <p>
+              <form class='needs-validation' novalidate  style="background: #FFF;padding:5px;border-radius: 10px;" id="saveMedicationOrder" name="CreateLabInvestigation" action="/CreateLabInvestigation" method="POST" autocomplete="off">
+                <div class="row mt-2">
+                  <div class="col" onfocusout='hideOptions()'>
+                    <div id='suggestions'>
+                    <label for="Medication_Item">Medication Item*</label>
+                    <input onchange="getValueSet_ndhm_medicine_codes(this)" type="text" class="form-control" 
+                    onkeyup = "if (event.keyCode == 13) {SearchAddress(option1.text)} else {giveSuggestion(this)}" onfocus='showOptions()'
+                    name="Medication_Item" id="Medication_Item" required placeholder="Enter Medication Item">
+                    <div id='append_suggetion'>
+                    </div>
+                    <div class="invalid-feedback">
+                      Please Enter Medication Item.
+                    </div>
+                  </div>
+                  </div>
+                  <div class="col">
+                    <label for="Daily_Timing_Description">Daily Timing Description</label>
+                    <textarea  class="form-control" name="Daily_Timing_Description" id="Daily_Timing_Description" required  placeholder="Enter Daily Timing Description"/>
+                    <div class="invalid-feedback">
+                      Please Enter Daily Timing Description.
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="Direction_Duration">Direction Duration*</label>
+                    <div class="row" id="Direction_Duration">
+                      <div class="col" style='text-align: center;'>
+                        <label for="M">M</label>
+                        <input type="text" id='M' class="form-control" name="M" placeholder="M" required>
+                        <div class="invalid-feedback">
+                          Please Enter M
+                        </div>
+                      </div>
+                      <div class="col" style='text-align: center;'>
+                        <label for="W">W</label>
+                        <input type="text" id='W' class="form-control" name="W" placeholder="W" required>
+                        <div class="invalid-feedback">
+                          Please Enter W.
+                        </div>
+                      </div>
+                      <div class="col" style='text-align: center;'>
+                        <label for="D">D</label>
+                        <input type="text" id='D' class="form-control" name="D" placeholder="D" required>
+                        <div class="invalid-feedback">
+                          Please Enter D.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Specific_directions_description">Specific directions description</label>
+                    <textarea  class="form-control" name="Specific_directions_description" id="Specific_directions_description" required  placeholder="Enter Specific directions description"></textarea>
+                    <div class="invalid-feedback">
+                      Please Enter Specific directions description.
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="Overall_directions_description">Overall directions description</label>
+                    <textarea  class="form-control" name="Overall_directions_description" id="Overall_directions_description" required  placeholder="Enter Overall directions description"></textarea>
+                    <div class="invalid-feedback">
+                      Please Enter Overall directions description.
+                    </div>
+                  </div>
+                  <div class="col"></div>
+                </div>
+                <a id='submit_id' href="javascript:saveMedicationOrder();" class="btn btn-primary btn-round ml-2 mr-2" role="button">Submit</a>
+              </form>
+          </p>`)
+        })
+      })
+      
+      function saveTreatmentOrder(ev){
+        console.log(ev)
+        var forms = document.querySelectorAll('.needs-validation_treatment')
+        Array.prototype.slice.call(forms)
+          .forEach(function (form) {
+            if (form.checkValidity()===false) {
+              console.log('pp',form.checkValidity())
+            }else{
+              var formData = new FormData(document.getElementById('saveTreatmentOrder'));
+              console.log(formData, 'saveTreatmentOrder')
+            }
+            form.classList.add('was-validated')
+          })
+      }
+      function saveMedicationOrder(ev){
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+          .forEach(function (form) {
+            if (form.checkValidity()===false) {
+              console.log('pp',form.checkValidity())
+            }else{
+              $("#loadMe").modal("show")
+                var formData = new FormData(document.getElementById('saveMedicationOrder'));
+                $.ajax({
+                  type: "POST",
+                  url: "saveMedicationOrder",
+                  data: formData,
+                  enctype: 'multipart/form-data',
+                  processData: false,
+                  contentType: false,
+                  cache: false,
+                  success: function (response) {
+                    $('#saveMedicationOrder').trigger("reset");
+                    getsaveMedicationOrder()
+                  if(response !=null && response !="")
+                    {
+                      setTimeout(function() {
+                        $("#loadMe").modal("hide")
+                      }, 1000);
+                      // CreateLabInvestigation
+                    }
+                  },
+                  error: function (result) {
+                      
+                  }
+                });
+            }
+            form.classList.add('was-validated')
+            // document.getElementById('submit_id').addEventListener('click', function (event) {
+            // }, false)
+          })
+       
+      }
+      function getsaveMedicationOrder(){
+        $("#loadMe").modal("show")
+        $('#madication_order_added_data').empty()
+        $.ajax({
+          type: "POST",
+          url: "getsaveMedicationOrder",
+          data: JSON.stringify({
+            'sbx_id':'<%= hid %>'
+          }),
+          dataType:'json',
+          processData: false,
+          contentType:'application/json',
+          success: function (response) {
+            // $('#CreateLabInvestigation').trigger("reset");
+            setTimeout(() => {
+              $("#loadMe").modal("hide")
+            }, 1000);
+            console.log('dsmdksdm', response)
+            if(Array.isArray(response)){
+              if(response.length!==0){
+                response.forEach(key=>{
+                  let label_var='MED - '
+                 label_var+=key.Medication_Item+', Des- '+key.Daily_Timing_Description+' '+key.M+','+key.W+','+key.D+', SDes- '+key.Specific_directions_description+' Overall directions descriptio- '+key.Overall_directions_description
+                 $('#madication_order_added_data').append(`<ul>
+                    <li style='list-style-type: disc;'>${label_var}</li>
+                  </ul>`)
+                })
+              }else{
+                $('#madication_order_added_data').html('No Data ...')
+              }
+            }
+          if(response !=null && response !=""){}
+          },
+          error: function (result) {}
+        });
+      }
+      getsaveMedicationOrder()
+      
+    </script>
+</body>
+</html>

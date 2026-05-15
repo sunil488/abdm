@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<style>
+  .spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    -webkit-animation: spin .75s linear infinite;
+    animation: spin .75s linear infinite;
+}
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+<body>
+    <div class="row justify-content-between">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 mt-4" style="background-color: #ddd;">
+            <p>
+                <h5 class="text-capitalize textlabel">Timeline</h5>
+            </p>
+            <p>
+                <div id="accordion">
+                    <div class="card">
+                     
+                    </div>
+                  </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 mt-4" style="background-color: #ddd;" id="render_modules">
+          
+        </div>
+    </div>
+    <div class="modal fade" id="loadMe" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel" data-backdrop="static" data-keyboard="false">
+      <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+          <div class="modal-body text-center">
+            <div class="spinner-border" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+     
+      $(document).ready(()=>{
+            $('#render_modules').empty()
+           $('#render_modules').append(`<p>
+            <h5 class="text-capitalize textlabel">Create Lab Investigation</h5>
+          </p>
+          <p>
+              <form class='needs-validation' novalidate  style="background: #FFF;padding:5px;border-radius: 10px;" id="saveVisit" name="saveVisit" action="/saveVisit" method="POST" autocomplete="off">
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="date">Date*</label>
+                    <input readonly type="text" class="form-control" style="color: #000;
+    font-weight: 500;" name="date" id="date" required placeholder="Enter date">
+                    <div class="invalid-feedback">
+                      Please Enter Test Name.
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Reason">Reason</label>
+                    <textarea class="form-control" name="Reason" id="Reason" required placeholder="Enter Reason"/>
+                    <div class="invalid-feedback">
+                      Please Enter Reason.
+                    </div>
+                </div>
+                </div>
+                <a id='submit_id' href="javascript:saveVisit();" class="btn btn-primary btn-round ml-2 mr-2" role="button">Submit</a>
+              </form>
+          </p>`)
+          load_currentDate=()=>{
+            let date=new Date()
+          let day = date.getDate();
+            let month = date.getMonth() + 1;
+            let year = date.getFullYear();
+            let currentDate = `${day}-${month}-${year}`
+            $('#date').val(currentDate)
+          }
+          load_currentDate()
+        saveVisit=(ev)=>{
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    if (form.checkValidity()===false) {
+                    console.log('pp',form.checkValidity())
+                    }else{
+                    $("#loadMe").modal("show")
+                        var formData = new FormData(document.getElementById('saveVisit'));
+                        $.ajax({
+                        type: "POST",
+                        url: "saveVisit",
+                        data: formData,
+                        enctype: 'multipart/form-data',
+                        processData: false,
+                        contentType: false,
+                        cache: false,
+                        success: function (response) {
+                            $('#saveVisit').trigger("reset");
+                            load_currentDate()
+                            // getCreateLabInvestigation()
+                        if(response !=null && response !="")
+                            {
+                            setTimeout(function() {
+                                $("#loadMe").modal("hide")
+                                alert(response)
+                            }, 1000);
+                            }
+                        },
+                        error: function (result) {
+                            setTimeout(function() {
+                                $("#loadMe").modal("hide")
+                                alert(result.responseText)
+                            }, 1000);
+                        }
+                        });
+                    }
+                    form.classList.add('was-validated')
+                    // document.getElementById('submit_id').addEventListener('click', function (event) {
+                    // }, false)
+                })
+           }
+      })
+      
+    </script>
+</body>
+</html>

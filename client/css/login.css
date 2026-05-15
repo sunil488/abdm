@@ -1,0 +1,104 @@
+body {
+  background: white;
+  width: 100%;
+  height: auto;
+}
+*{
+  font-size: 18px;
+}
+.navbar-nav .nav-item .btn1 {
+  background-color: #7B002A;
+  padding: 10px 20px;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.navbar-nav .nav-item .btn2 {
+  background-color: white;
+  padding: 8px 20px;
+  color: #5A697B;
+  text-decoration: none;
+  border: 2px solid #5A697B;
+  border-radius: 6px;
+}
+
+.bg {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#640b34), color-stop(#3C2046), to(#3C2046));
+  background-image: linear-gradient(180deg, #640b34, #3C2046, #3C2046);
+}
+
+.bg1 {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#081852), color-stop(#062655), to(#062655));
+  background-image: linear-gradient(180deg, #081852, #062655, #062655);
+}
+
+.cards {
+  background-color: white;
+  min-height: 600px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 25px;
+}
+
+.cards .brandcolor {
+  color: #72052F;
+}
+
+.cards .btn1 {
+  background-color: #7B002A;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 10px 30px;
+}
+
+.icon-user-06, .icon-lock-07 {
+  font-size: 18px;
+  position: absolute;
+  left: 26px;
+  bottom: 10px;
+  z-index: 99;
+}
+
+.otpbtn {
+  background-color: white;
+  border: 1px solid #071B53;
+  text-decoration: none;
+  color: #081B53;
+  padding: 8px 14px;
+  border-radius: 9px;
+}
+
+.otpbtn:hover {
+  color: #081B53;
+  text-decoration: none;
+}
+
+.btnlog {
+  background-color: #0076B2;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 14px 80px;
+}
+
+.btnlog:hover {
+  text-decoration: none;
+  color: white;
+}
+
+.cardsshort {
+  background-color: white;
+  min-height: 450px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 25px;
+}
+
+@media (max-width: 575.98px) {
+  .forgetrember {
+    font-size: 14px;
+  }
+}
+/*# sourceMappingURL=style_1.css.map */

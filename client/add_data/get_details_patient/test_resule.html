@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<style>
+  .spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    -webkit-animation: spin .75s linear infinite;
+    animation: spin .75s linear infinite;
+}
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+<body>
+    <div class="row justify-content-between">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 mt-4" style="background-color: #ddd;">
+            <p>
+                <h5 class="text-capitalize textlabel">Test Result</h5>
+            </p>
+            <p>
+                <div id="accordion">
+                    <div class="card">
+                      <div class="card-header" id="headingOne">
+                        <h5 class="mb-0">
+                          <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            Lab Investigation
+                          </button>
+                        </h5>
+                      </div>
+                  
+                      <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                        <div class="card-body" id="Lab_Investigation_added_data">
+                          No Data...
+                        </div>
+                      </div>
+                    </div>
+                    <!-- <div class="card">
+                      <div class="card-header" id="headingTwo">
+                        <h5 class="mb-0">
+                          <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Procedure history
+                          </button>
+                        </h5>
+                      </div>
+                      <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                        <div class="card-body">
+                          No Data ....
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5 mt-4" style="background-color: #ddd;" id="render_modules_testresult">
+          
+        </div>
+    </div>
+    <div class="modal fade" id="loadMe" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel" data-backdrop="static" data-keyboard="false">
+      <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+          <div class="modal-body text-center">
+            <div class="spinner-border" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+     
+      $(document).ready(()=>{
+        $('#render_modules_testresult').empty()
+        $('#render_modules_testresult').append(` <p>
+                  <h5 class="text-capitalize textlabel">Modules</h5>
+              </p>
+              <p>
+                  <div>
+                      <button type="button" id='renderLabInvestigation' class="btn btn-warning">Lab Investigation</button>
+                  </div>
+              </p>`)
+              load_Service_Name=()=>{
+              $.ajax({
+                  type:'get',
+                  url:'/getloinctable',
+                  cache:false,
+                  dataType:'json',
+                  success:(res)=>{
+                    if(res){
+                        console.log('hello', res)
+                      if(Array.isArray(res)){
+                        $('#test :gt(0)').remove();
+                        res.forEach((element, i)=>{
+                          $('#test').append(
+                            `
+                            <option key=${i} value=${element['"LONG_COMMON_NAME"']}>${JSON.parse(element['"SHORTNAME"'])}</option>
+                            `
+                          )
+                        })
+                      }
+                    }
+                  }
+          })}
+        $('#renderLabInvestigation').click(()=>{
+          $('#render_modules_testresult').empty()
+           $('#render_modules_testresult').append(`<p>
+            <h5 class="text-capitalize textlabel">Create Lab Investigation</h5>
+          </p>
+          <p>
+              <form class='needs-validation' novalidate  style="background: #FFF;padding:5px;border-radius: 10px;" id="CreateLabInvestigation" name="CreateLabInvestigation" action="/CreateLabInvestigation" method="POST" autocomplete="off">
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="test">Test*</label>
+                    <select class="form-control" name="test" id="test" required placeholder="Select Test">
+                      <option key='-1' value=''>Select Test</option>
+                    </select>
+                    <div class="invalid-feedback">
+                      Please Select Test Name.
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Analyte">Analyte</label>
+                    <input type="text" class="form-control" name="analyte" id="Analyte"  placeholder="Enter analyte">
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="Result">Result*</label>
+                    <div class="row" id="Result">
+                      <div class="col">
+                        <input type="text" class="form-control" name="Qty" placeholder="Qty" required>
+                        <div class="invalid-feedback">
+                          Please Enter Qty.
+                        </div>
+                      </div>
+                      <div class="col">
+                        <input type="text" class="form-control" name="units" placeholder="Enter Units" required>
+                        <div class="invalid-feedback">
+                          Please Enter Units.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="Conclusion">Conclusion</label>
+                    <textarea  class="form-control" name="conclusion" id="Conclusion" required  placeholder="Enter Conclusion"></textarea>
+                    <div class="invalid-feedback">
+                      Please Enter Conclusion.
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col">
+                    <label for="TestTime">Test Time</label>
+                    <input type="date" class="form-control" name="TestTime" id="TestTime"  placeholder="Pick Date">
+                  </div>
+                  <div class="col">
+                    <label for="Result_Time">Result Time</label>
+                    <input type="date" class="form-control" name="Result_Time" id="Result_Time"  placeholder="pick Date">
+                    <input type="hidden" value='<%= hid %>' name="hid" id="Result_Time">
+                    
+                  </div>
+                </div>
+                <a id='submit_id' href="javascript:saveCreateLabInvestigation();" class="btn btn-primary btn-round ml-2 mr-2" role="button">Submit</a>
+              </form>
+          </p>`)
+          load_Service_Name()
+        })
+      })
+      function saveCreateLabInvestigation(ev){
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+          .forEach(function (form) {
+            if (form.checkValidity()===false) {
+              console.log('pp',form.checkValidity())
+            }else{
+              $("#loadMe").modal("show")
+                var formData = new FormData(document.getElementById('CreateLabInvestigation'));
+                $.ajax({
+                  type: "POST",
+                  url: "CreateLabInvestigation",
+                  data: formData,
+                  enctype: 'multipart/form-data',
+                  processData: false,
+                  contentType: false,
+                  cache: false,
+                  success: function (response) {
+                    $('#CreateLabInvestigation').trigger("reset");
+                    getCreateLabInvestigation()
+                  if(response !=null && response !="")
+                    {
+                      setTimeout(function() {
+                        $("#loadMe").modal("hide")
+                      }, 1000);
+                      // CreateLabInvestigation
+                    }
+                  },
+                  error: function (result) {
+                      
+                  }
+                });
+            }
+            form.classList.add('was-validated')
+            // document.getElementById('submit_id').addEventListener('click', function (event) {
+            // }, false)
+          })
+       
+      }
+      function getCreateLabInvestigation(){
+        $("#loadMe").modal("show")
+        $('#Lab_Investigation_added_data').empty()
+        $.ajax({
+          type: "POST",
+          url: "getCreateLabInvestigation",
+          data: JSON.stringify({
+            'sbx_id':'<%= hid %>'
+          }),
+          processData: false,
+          contentType:'application/json',
+          success: function (response) {
+            // $('#CreateLabInvestigation').trigger("reset");
+            setTimeout(() => {
+              $("#loadMe").modal("hide")
+            }, 1000);
+            console.log('dsmdksdm')
+            if(Array.isArray(response)){
+              if(response.length!==0){
+                response.forEach(key=>{
+                  let label_var='Test - '
+                 label_var+=key.test_name+', Result- '+key.resultVal+' '+key.resultUnit+', Conclusion- '+key.conclusion
+                 $('#Lab_Investigation_added_data').append(`<ul>
+                    <li style='list-style-type: disc;'>${label_var}</li>
+                  </ul>`)
+                })
+              }else{
+                $('#Lab_Investigation_added_data').html('No Data ...')
+              }
+            }
+          if(response !=null && response !=""){}
+          },
+          error: function (result) {}
+        });
+      }
+      getCreateLabInvestigation()
+      
+    </script>
+</body>
+</html>

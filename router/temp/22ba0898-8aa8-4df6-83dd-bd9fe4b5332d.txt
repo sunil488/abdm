@@ -1,0 +1,123 @@
+e
+{
+  "resourceType": "Bundle",
+  "id": "3739707e-1123-46fe-918f-b52d880e4e7f",
+  "meta": {
+    "lastUpdated": "2016-08-07T00:00:00.000+05:30"
+  },
+  "identifier": {
+    "system": "https://www.max.in/bundle",
+    "value": "3739707e-1123-46fe-918f-b52d880e4e7f"
+  },
+  "type": "document",
+  "timestamp": "2016-08-07T00:00:00.000+05:30",
+  "entry": [
+    {},
+    {
+      "fullUrl": "Practitioner/MAX5001",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "MAX5001",
+        "identifier": [
+          {
+            "system": "https://www.mciindia.in/doctor",
+            "value": "MAX5001"
+          }
+        ],
+        "name": [
+          {
+            "text": "Laxmikanth J",
+            "prefix": [
+              "Dr"
+            ],
+            "suffix": [
+              "MD"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "Patient/RVH9999",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "RVH9999",
+        "name": [
+          {
+            "text": "Keith David"
+          }
+        ],
+        "gender": "male"
+      }
+    },
+    {
+      "fullUrl": "Encounter/dab7fd2b-6a05-4adb-af35-bcffd6c85b81",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "dab7fd2b-6a05-4adb-af35-bcffd6c85b81",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "Outpatient visit"
+        },
+        "subject": {
+          "reference": "Patient/RVH9999"
+        },
+        "period": {
+          "start": "2016-08-07T00:00:00+05:30"
+        }
+      }
+    },
+    {
+      "fullUrl": "Medication/54ab5657-5e79-4461-a823-20e522eb337d",
+      "resource": {
+        "resourceType": "Medication",
+        "id": "54ab5657-5e79-4461-a823-20e522eb337d",
+        "code": {
+          "coding": [
+            {
+              "system": "https://projecteka.in/act",
+              "code": "R05CB02",
+              "display": "bromhexine 24 mg"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "MedicationRequest/68d9667c-00c3-455f-b75d-d580950498a0",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "68d9667c-00c3-455f-b75d-d580950498a0",
+        "status": "active",
+        "intent": "order",
+        "medicationReference": {
+          "reference": "Medication/54ab5657-5e79-4461-a823-20e522eb337d"
+        },
+        "subject": {
+          "reference": "Patient/RVH9999"
+        },
+        "authoredOn": "2016-08-07T00:00:00+05:30",
+        "requester": {
+          "reference": "Practitioner/MAX5001"
+        },
+        "dosageInstruction": [
+          {
+            "text": "1 capsule 2 times a day"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+
+
+
+
+
+UGZnJu5+dqwNoJGSwkMaDS62E5v5Ey41iwr3eLj5Sn8=
+bYPRJJFs0G024oLN1NbWmTDoBrlB+CtlI0r56eOFvfQ=
+DImYKaOnqs+Qmk9RXtUaCHoQCkMeOm1pnVEJaRpFxvE=
+BEf0g0hGgFgT42Snee9p2jkRWHFv8bqEbigx2forPdUSNOB1ehCFn/I3+eil9iHZvbG4vQ97r6SvxIgwhE6tiWc=

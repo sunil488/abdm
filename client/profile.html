@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="./css/telemedicine.css" type="text/css">
+    <link rel="stylesheet" href="./css/style.icomoon.css" type="text/css">
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-light bg-light justify-content-between" style="background-color: #fff !important;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+       <div >
+           <a class="navbar-brand" href="#">
+               <img src="./images/paras.png" class="img-fluid" alt="..."  style="width:60px; height:60px"/>
+               <span>&nbsp;&nbsp;PARAS ABDM</span>
+           </a>
+           
+       </div>
+     </nav>  
+   </header>
+       <div style="height: 30px;"></div>
+        <div class="container" style="padding-bottom: 40px;">
+            <div class="cards" style="
+            background-color: #029688;
+        min-height: 18rem;margin: auto;border-radius: 10px;border: 0;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+                <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
+                  <div class="col-6 col-sm-6 col-md-6 col-lg-6">
+                    <h4 style="
+                    padding-top: 10px;
+                    color: #fff;
+                    padding-bottom: 10px;font-weight: 800;color: #fff;">Profile Details</h4>
+                  </div>
+                  <div class="col-6 col-sm-6 col-md-6 col-lg-6" style="text-align: right;">
+                    <form method="post" action="/logout">
+                      <button type="submit" class="btn btn-warning">Logout</button>
+                    </form>
+                 </div>
+              </div>
+              <div style="background-color: #fff; border-radius: 0px 0px 10px 10px;" class="p-4">
+                <div class="col-12 col-sm-12 col-md-4  col-lg-4">
+                  <% if (data) { %>
+                      <img src="data:image/png;base64,<%- data.kycPhoto %>" class="img-fluid card_img" alt="Responsive image" >
+                  <% } %>
+                 </div>
+                <form>
+                    <div class="row mt-4">
+                      <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                        <label for="exampleInputPassword1" class="form-label brandcolor"> HealthIdNumber </label>
+                        
+                        <% if (data) { %>
+                          <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                          readonly value="<%- data.healthIdNumber %>">
+                          <% } %>
+                        
+                          
+                          
+                    </div>  
+                      <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                            <label for="exampleInputPassword1" class="form-label brandcolor">HealthId </label>
+                                <% if (data) { %>
+                                <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                readonly value="<%- data.healthId %>">
+                                <% } %>
+                             
+                               
+                            
+
+                        </div>
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                            <label for="exampleInputPassword1" class="form-label brandcolor">Mobile</label>
+                                <% if (data) { %>
+                                  <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                  readonly value="<%- data.mobile %>">
+                                  <% } %>
+                                
+                              
+                              
+                             
+                                
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor"> FirstName </label>
+                              <% if (data) { %>
+                                <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                readonly value="<%- data.firstName %>">
+                                <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">MiddleName </label>
+                                  <% if (data) { %>
+                                    <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                    readonly value="<%- data.middleName %>">
+                                    <% } %>
+                               
+                                 
+                              
+  
+                          </div>
+                          <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">LastName</label>
+                              <% if (data) { %>
+                                <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                readonly value="<%- data.lastName %>">
+                                <% } %>
+                                  
+                                
+                                
+                               
+                                  
+                          </div>
+                      </div>
+                      <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor"> Name </label>
+                          <% if (data) { %>
+                            <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                            readonly value="<%- data.name %>">
+                            <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">yearOfBirth </label>
+                              <% if (data) { %>
+                                <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                readonly value="<%- data.yearOfBirth %>">
+                                <% } %>
+                               
+                                 
+                              
+  
+                          </div>
+                          <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">dayOfBirth</label>
+                              <% if (data) { %>
+                                <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                readonly value="<%- data.dayOfBirth %>">
+                                <% } %>
+                                
+                                
+                               
+                                  
+                          </div>
+                      </div>
+                      <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor"> monthOfBirth </label>
+                          <% if (data) { %>
+                            <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                            readonly value="<%- data.monthOfBirth %>">
+                            <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                      <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                        <label for="exampleInputPassword1" class="form-label brandcolor">gender</label>
+                        <% if (data) { %>
+                          <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                          readonly value="<%- data.gender %>">
+                          <% } %>
+                            
+                          
+                          
+                         
+                            
+                    </div>
+                       
+                          <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">email</label>
+                              <% if (data) { %>
+                                <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                readonly value="<%- data.email %>">
+                                <% } %>
+                                  
+                                
+                                
+                               
+                                  
+                          </div>
+                      </div>
+                      <!--status code-->
+                      <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor"> StateCode </label>
+                          <% if (data) { %>
+                            <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                            readonly value="<%- data.stateCode %>">
+                            <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                      <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                        <label for="exampleInputPassword1" class="form-label brandcolor">DistrictCode</label>
+                        <% if (data) { %>
+                          <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                          readonly value="<%- data.districtCode %>">
+                          <% } %>
+                            
+                          
+                          
+                         
+                            
+                    </div>
+                       
+                          <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">SubDistrictCode</label>
+                              <% if (data) { %>
+                                <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                readonly value="<%- data.subDistrictCode %>">
+                                <% } %>
+                            </div>
+                      </div>
+                      <!--villagecode-->
+                      <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor"> VillageCode </label>
+                          <% if (data) { %>
+                            <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                            readonly value="<%- data.villageCode %>">
+                            <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                      <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                        <label for="exampleInputPassword1" class="form-label brandcolor">TownCode</label>
+                        <% if (data) { %>
+                          <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                          readonly value="<%- data.townCode %>">
+                          <% } %>
+                            
+                          
+                          
+                         
+                            
+                    </div>
+                       
+                          <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">WardCode</label>
+                              <% if (data) { %>
+                                <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                readonly value="<%- data.wardCode %>">
+                                <% } %>
+                            </div>
+                      </div>
+                      <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor"> pincode </label>
+                          <% if (data) { %>
+                            <input type="" class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                            readonly value="<%- data.pincode %>">
+                            <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                      <div class="col-12 col-md-6  col-sm-12 col-lg-6 mt-2">
+                        <label for="textarea_add" class="form-label brandcolor">Address</label>
+                        <% if (data) { %>
+                          <textarea class="form-control" readonly rows="2" id="textarea_add" cols="40"><%- data.address %></textarea>
+                          <% } %>
+                          </div>
+                    </div>
+
+                    <!--state code-->
+                    <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor"> StateName </label>
+                          <% if (data) { %>
+                            <input type="" readonly class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                value="<%- data.stateName %>">
+                            <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                      <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                        <label for="exampleInputPassword1" class="form-label brandcolor">DistrictName</label>
+                        <% if (data) { %>
+                          <input type="" readonly class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                              value="<%- data.districtName %>">
+                          <% } %>
+                            
+                          
+                          
+                         
+                            
+                    </div>
+                       
+                          <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">SubdistrictName</label>
+                              <% if (data) { %>
+                                <input type="" readonly class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                    value="<%- data.subdistrictName %>">
+                                <% } %>
+                            </div>
+                      </div>
+                    
+                      <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor"> VillageName </label>
+                          <% if (data) { %>
+                            <input type="" readonly class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                 value="<%- data.villageName %>">
+                            <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                      <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                        <label for="exampleInputPassword1" class="form-label brandcolor">TownName</label>
+                        <% if (data) { %>
+                          <input type="" readonly class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                              value="<%- data.townName %>">
+                          <% } %>
+                            
+                          
+                          
+                         
+                            
+                    </div>
+                       
+                          <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                              <label for="exampleInputPassword1" class="form-label brandcolor">WardName</label>
+                              <% if (data) { %>
+                                <input type="" readonly class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                    value="<%- data.wardName %>">
+                                <% } %>
+                            </div>
+                      </div>
+                      <div class="row mt-4">
+                        <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                          <label for="exampleInputPassword1" class="form-label brandcolor">kycVerified </label>
+                          <% if (data) { %>
+                            <input type="" readonly class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                                value="<%- data.kycVerified %>">
+                            <% } %>
+                             
+                          
+                            
+                            
+                      </div>  
+                      <div class="col-12 col-md-4  col-sm-12 col-lg-4 mt-2">
+                        <label for="exampleInputPassword1" class="form-label brandcolor">PhrAddress</label>
+                        <% if (data) { %>
+                          <% data.phrAddress.map(function(val, i) { %>
+                            <input type="" readonly class="form-control" style="background-color:#0000001F;" id="inputGroup-sizing-sm"
+                              placeholder="Issan Kumar Subuddhi " value="<%- val %>">
+                          <% }); %>
+                        <% } %>
+                         
+                            
+                    </div>
+                    </div>
+        </div>
+      </div>
+       </div>
+         
+            <script>
+               if ( window.history.replaceState ) {
+                window.history.replaceState( null, null, window.location.href );
+              }
+            </script>
+             
+                 </body>
+      </html>

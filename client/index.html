@@ -1,0 +1,169 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Paras ABDM</title>
+
+      <link rel="stylesheet" href="./css/bootstrap.min.css" type="text/css">
+      <link rel="stylesheet" href="./css/index.css" type="text/css">
+      <link rel="stylesheet" href=
+      "https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" 
+                integrity=
+      "sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+                crossorigin="anonymous" />
+        
+          <link rel="stylesheet" type="text/css" href=
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+          <link rel="stylesheet" href=
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+     
+   </head>
+	<!-- below we are including the jQuery and jQuery plugin .js files -->
+   
+<script src="./js/ejs.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
+<style>
+html, body, .container-table {
+    height: 90%;
+    background-color: #f8f9fa !important;
+    font-family: "Source Sans Pro", "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-weight: 600;
+    /* font-size: 1.5rem; */
+    /* line-height: 1.375; */
+}
+.container-table {
+    display: table;
+}
+.vertical-center-row {
+    display: table-cell;
+    vertical-align: middle;
+}
+.error{
+    color: red;
+}
+</style>
+  
+</head>
+    <body>
+        <header>
+         <nav class="navbar navbar-light bg-light justify-content-between" style="background-color: #fff !important;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+            <div >
+                <a class="navbar-brand" href="#">
+                    <img src="./images/paras.png" class="img-fluid" alt="..."  style="width:60px; height:60px"/>
+                    <span>&nbsp;&nbsp;PARAS ABDM</span>
+                </a>
+                
+            </div>
+          </nav>  
+        </header>
+        <div class="container container-table">
+            <div class="row vertical-center-row">
+                <div class="card" style="
+                        background-color: #029688;
+                    min-height: 18rem;min-width: 400px;max-width: 500px;margin: auto;border-radius: 10px;border: 0;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+                    <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                        <h4 style="
+                        padding-top: 10px;
+                        color: #fff;
+                        padding-bottom: 10px;font-weight: 800;color: #fff;">LOGIN</h4>
+                    </div>
+                    <form id="Login_initial" method="POST" action="/" autocomplete="off" style="background-color: #fff;">
+                        <div style="
+                        padding-left: 10px;
+                        padding-top: 25px;
+                        padding-bottom: 0px;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="Login_With" style="accent-color:#029688" id="Login_With_Mobile" checked>
+                                <label class="form-check-label" for="Login_With_Mobile">
+                                Login With Mobile
+                                </label>
+                            </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Login_With" id="Login_With_Aadhaar" style="accent-color:#029688">
+                            <label class="form-check-label" for="Login_With_Aadhaar">
+                              Login With Aabha
+                            </label>
+                          </div>
+                        </div>
+                      <div style="padding-top: 15px;padding-left: 10px;padding-right: 10px;" id="Input_type_method">
+                        <div class="row">
+                            <div class="col-12 col-md-12  col-sm-12 col-lg-12">
+                              <label for="mobile_number" class="form-label brandcolor"> Enter Mobile Number </label>
+                              <input class="form-control" placeholder="Enter Mobile Number" style="background-color:#0000001F;" type="text" name="mobile_number" id="mobile_number">
+                            </div>  
+                            <input class="form-control" type="text" style='display:none' name="mobile_with_mobile" value='true'>
+                        </div>
+                      </div>
+                      <div style="padding-top: 30px;padding-left: 10px;padding-right: 10px;">
+                            <button type="submit" class="btn btn-primary">Next</button>
+                      </div>
+                    </form>
+                    <div  style="padding-bottom: 25px;padding-left: 10px;padding-right: 10px;padding-top: 25px; background-color: #fff;border-radius: 0px 0px 10px 10px;">
+                        <a href="/createAbhaId.html">Create ABHA Id</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            $().ready(function(){
+                $("#Login_initial").validate({
+                // in 'rules' user have to specify all the constraints for respective fields
+                rules : {
+                    mobile_number : {
+                    required : true,
+                    minlength: 10,
+                    maxlength: 10 
+                    },
+                    mobile_aadhaar:{
+                        required : true,
+                        minlength: 4,
+                    }
+                },
+
+                    // in 'messages' user have to specify message as per rules
+                messages : {
+                    mobile_number:{required:('<span style="color:red;">Enter Valid Mobile Number</span>')},
+                    mobile_aadhaar:{required:('<span style="color:red;">Enter Valid Aadhaar</span>')},
+                    }
+                });
+                $("#Login_initial").change(ev=>{
+                    if(ev.target.id==='Login_With_Mobile'){
+                        $('#Input_type_method').empty()
+                        $('#Input_type_method').append(`
+                        <div class="row">
+                            <div class="col-12 col-md-12  col-sm-12 col-lg-12">
+                              <label for="mobile_number"  class="form-label brandcolor"> Enter Mobile Number </label>
+                              <input class="form-control" style="background-color:#0000001F;" placeholder="Enter Mobile Number" type="text" name="mobile_number" id="mobile_number">
+                            </div>  
+                            <input class="form-control" type="text" style='display:none' name="mobile_with_mobile" value='true'>
+                        </div>
+                        <input class="form-control" type="text" style='display:none' name="mobile_with_mobile" value='true'>
+                        `)
+                    }
+                    if(ev.target.id==='Login_With_Aadhaar'){
+                        $('#Input_type_method').empty()
+                        $('#Input_type_method').append(`
+                        <div class="row">
+                            <div class="col-12 col-md-12  col-sm-12 col-lg-12">
+                              <label for="mobile_aadhaar" class="form-label brandcolor">Enter Health Id</label>
+                              <input class="form-control" style="background-color:#0000001F;" placeholder="Enter Health Id" type="text" name="mobile_aadhaar" id="mobile_aadhaar">
+                            </div>  
+                            <input class="form-control" type="text" style='display:none' name="mobile_with_aadhaar" value='true'>
+                        </div>
+                        `) 
+                    }
+                })
+            });
+            // $('#Input_type_method').append('<label id="mobile_number-error" class="error" for="mobile_number"><span style="color:red;">Enter Valid Mobile Number</span></label>')
+            if("<%- err %>"){
+                alert("<%- err %>")
+            }
+            if ( window.history.replaceState ) {
+  window.history.replaceState( null, null, window.location.href );
+}
+        </script>
+    </body>
+</html>
+

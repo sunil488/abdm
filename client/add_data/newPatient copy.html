@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <script src="../../js/jquery-3.2.1.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="../../js/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="../../js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="/js/newPatient.js"></script>
+</head>
+<body>
+    <form id="patientForm" name="patientForm" action="/registerPatient" method="POST" autocomplete="off">
+        <h5 class="title no-padding heading">Patient Registration</h5>
+        <div class="card" id="regDiv">
+            <div class="card-body">
+                <div class="row">
+    
+                    <div class="col-sm-4 col-md-4 col-lg-4  idClass">
+                        <div class="form-group">
+                            <label class="text-capitalize textlabel">Health ID</label>
+                            <input id="swasthyaId" name="swasthyaId" type="text" class="form-control" value="">
+                        </div>
+                        
+                        <span id="noDataSpan" style="color: red; font-size: 10px; display: none;">Invalid
+                            Health Id</span>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass" style="padding-top: 2px;">
+                        <label class="text-capitalize textlabel">Auth Mode</label>
+                        <select class="form-control select2-single select2-hidden-accessible" name="auth_mode_type"id="auth_mode_type">
+                            <option selected value="MOBILE_OTP">MOBILE OTP</option>
+                            <option value="AADHAAR_OTP">AADHAAR OTP</option>
+                            <option value="DEMOGRAPHICS">DEMOGRAPHICS</option>
+                            <option value="DIRECT">DIRECT</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-lg-3 idBtnClass" style="padding-top: 2px;">
+                        <a href="javascript:fn_validate();" class="btn btn-primary btn-round mt-4" role="button">Verify</a>
+                    </div>
+    
+                    <div class="col-sm-2 col-md-2 col-lg-2 verifiedClass" style="display: none">
+    
+                        <!-- <br> <img src="./assets/img/success.png" style="padding-top: 10px;"> -->
+                    </div>
+    
+                    <div class="col-sm-6 col-md-6 col-lg-6 justify-content-center" id="validateDiv" style="display: none">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="patDtlsDiv" style="">
+            <div class="col-md-12 col-lg-12">
+                <h6 class="heading">Patient Details</h6>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-4 col-md-4 col-lg-4">
+                                <div class="form-group">
+                                    <label class="text-capitalize textlabel">First Name<span class="text-danger mandatory"> *</span></label>
+                                    <input id="fName" name="fName" onkeyup="fn_name();" type="text" class="form-control" onchange="fn_namevalidation('fName',this);" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4 col-lg-4">
+                                <div class="form-group">
+                                    <label class="text-capitalize textlabel">Middle Name</label>
+                                    <input id="mName" name="mName" onkeyup="fn_name();" type="text" class="form-control" onchange="fn_namevalidation('mName',this);" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4 col-lg-4">
+                                <div class="form-group">
+                                    <label class="text-capitalize textlabel">Last Name</label>
+                                    <input id="lName" name="lName" onkeyup="fn_name();" type="text" class="form-control" onchange="fn_namevalidation('lName',this);" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <div class="form-group">
+                                    <label class="text-capitalize textlabel">Full Name</label>
+                                    <input id="name" name="name" type="text" class="form-control" onchange="fn_namevalidation('name',this);" disabled="disabled" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4 col-lg-4">
+                                <div class="form-group">
+                                    <label class="text-capitalize textlabel" id="gender1">Gender<span class="text-danger mandatory"> *</span></label><br>
+                                    <div class="form-check form-check-radio form-check-inline ">
+                                        <label class="form-check-label"> <input id="gender" name="gender" class="form-check-input " type="radio" value="M">Male
+                                            <span class="form-check-sign"></span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-radio form-check-inline ">
+                                        <label class="form-check-label"> <input id="gender" name="gender" class="form-check-input" type="radio" value="F">Female
+                                            <span class="form-check-sign"></span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-radio form-check-inline ">
+                                        <label class="form-check-label"> <input id="gender" name="gender" class="form-check-input" type="radio" value="others">Others <span class="form-check-sign"></span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-radio form-check-inline ">
+                                        <label class="form-check-label"> <input id="gender" name="gender" class="form-check-input" type="radio" value="nodisclose">Do not
+                                            want to disclose <span class="form-check-sign"></span>
+                                        </label>
+                                    </div>
+                                    <span class="form-check-sign error" id="error"></span>
+    
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4 col-lg-4">
+                                <div class="form-group">
+                                    <label class="text-capitalize textlabel">Date of Birth</label>
+                                    <div class="input-group">
+                                        <input id="dob" name="dob" onkeydown="validateDateNew(this)" data-target="#dob" placeholder="dd/mm/yyyy" type="text" class="form-control datetimepicker-input border-right-0" onchange="fn_age();" value="">
+                                        <div class="input-group-append" data-target="#dob" data-toggle="datetimepicker">
+                                            <div class="input-group-text border-left-0">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4 col-lg-4">
+                                
+    
+                                <div class="form-group">
+                                    <label class="text-capitalize textlabel">Age</label> <br>
+                                    <input id="year" name="year" type="text" class="form-control1" readonly="readonly" value="0 year ">
+    
+    
+                                    
+    
+                                    <input id="month" name="month" type="text" class="form-control1" readonly="readonly" value="0 month ">
+                                    <input id="day" name="day" type="text" class="form-control1" readonly="readonly" value="0 day" maxlength="4">
+                                </div>
+    
+                            </div>
+    
+    
+    
+    
+                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                <div class="form-group">
+                                    <label class="text-capitalize textlabel">Mobile</label>
+                                    <div class="row ">
+                                        <div class="col-sm-3 col-md-3 col-lg-3 col-3">
+                                            <input type="text" class="form-control" id="facContactPerCountryCode" name="facContactPerCountryCode" value="+91" readonly="true" width="10px">
+                                        </div>
+                                        <div class="col-sm-9 col-md-9 col-lg-9 col-9">
+                                            <span class="text-danger mandatory"></span>
+                                            <div class="form-group ">
+                                                <input id="phoneNo" name="phoneNo" type="text" class="form-control" onchange="checkContactNo(this)" value="" maxlength="10" autocomplete="off">
+                                            </div>
+                                        </div>
+    
+                                    </div>
+                                </div>
+    
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-12">
+                    <h6 class="heading">Residence Details</h6>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="text-capitalize textlabel">State<span class="text-danger mandatory"> *</span></label>
+                                        <select id="state" name="state" data-allow-clear="1" data-placeholder="Select" class="form-control select2-single select2-hidden-accessible" onchange="fn_getDistrict(state)" tabindex="-1" aria-hidden="true">
+                                            <option value="">Select</option>
+                                            
+                                                
+                                                    <option value="35">ANDAMAN AND NICOBAR ISLANDS</option>
+                                                
+                                                    <option value="28">ANDHRA PRADESH</option>
+                                                
+                                                    <option value="12">ARUNACHAL PRADESH</option>
+                                                
+                                                    <option value="18">ASSAM</option>
+                                                
+                                                    <option value="10">BIHAR</option>
+                                                
+                                                    <option value="4">CHANDIGARH</option>
+                                                
+                                                    <option value="22">CHHATTISGARH</option>
+                                                
+                                                    <option value="7">DELHI</option>
+                                                
+                                                    <option value="30">GOA</option>
+                                                
+                                                    <option value="24">GUJARAT</option>
+                                                
+                                                    <option value="6">HARYANA</option>
+                                                
+                                                    <option value="2">HIMACHAL PRADESH</option>
+                                                
+                                                    <option value="1">JAMMU AND KASHMIR</option>
+                                                
+                                                    <option value="20">JHARKHAND</option>
+                                                
+                                                    <option value="29">KARNATAKA</option>
+                                                
+                                                    <option value="32">KERALA</option>
+                                                
+                                                    <option value="37">LADAKH</option>
+                                                
+                                                    <option value="31">LAKSHADWEEP</option>
+                                                
+                                                    <option value="23">MADHYA PRADESH</option>
+                                                
+                                                    <option value="27">MAHARASHTRA</option>
+                                                
+                                                    <option value="14">MANIPUR</option>
+                                                
+                                                    <option value="17">MEGHALAYA</option>
+                                                
+                                                    <option value="15">MIZORAM</option>
+                                                
+                                                    <option value="13">NAGALAND</option>
+                                                
+                                                    <option value="21">ODISHA</option>
+                                                
+                                                    <option value="34">PUDUCHERRY</option>
+                                                
+                                                    <option value="3">PUNJAB</option>
+                                                
+                                                    <option value="8">RAJASTHAN</option>
+                                                
+                                                    <option value="11">SIKKIM</option>
+                                                
+                                                    <option value="33">TAMIL NADU</option>
+                                                
+                                                    <option value="36">TELANGANA</option>
+                                                
+                                                    <option value="38">THE DADRA AND NAGAR HAVELI AND DAMAN AND DIU</option>
+                                                
+                                                    <option value="16">TRIPURA</option>
+                                                
+                                                    <option value="5">UTTARAKHAND</option>
+                                                
+                                                    <option value="9">UTTAR PRADESH</option>
+                                                
+                                                    <option value="19">WEST BENGAL</option>
+                                                
+                                            
+                                        </select><span class="select2 select2-container select2-container--bootstrap4" dir="ltr"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-state-container"><span class="select2-selection__rendered" id="select2-state-container"><span class="select2-selection__placeholder">Select</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="text-capitalize textlabel">District<span class="text-danger mandatory"> *</span></label>
+                                        <select id="district" name="district" data-allow-clear="1" data-placeholder="Select" class="form-control select2-single select2-hidden-accessible" onchange="fn_getSubDistrict(district)" tabindex="-1" aria-hidden="true">
+                                            <option value="">Select</option>
+                                            
+                                        </select><span class="select2 select2-container select2-container--bootstrap4" dir="ltr"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-district-container"><span class="select2-selection__rendered" id="select2-district-container"><span class="select2-selection__placeholder">Select</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="text-capitalize textlabel">Sub District<span class="text-danger mandatory"> </span></label>
+                                        <select id="subDistrict" name="subDistrict" data-allow-clear="1" data-placeholder="Select" class="form-control select2-single select2-hidden-accessible" onchange="getVillageTownList();" tabindex="-1" aria-hidden="true">
+                                            <option value="">Select</option>
+                                            
+                                        </select><span class="select2 select2-container select2-container--bootstrap4" dir="ltr"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-subDistrict-container"><span class="select2-selection__rendered" id="select2-subDistrict-container"><span class="select2-selection__placeholder">Select</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="text-capitalize textlabel">Town/ Village<span class="text-danger mandatory"> </span></label>
+                                        <select id="town" name="town" data-allow-clear="1" data-placeholder="Select" class="form-control select2-single select2-hidden-accessible" tabindex="-1" aria-hidden="true">
+                                            <option value="">Select</option>
+                                            
+                                        </select><span class="select2 select2-container select2-container--bootstrap4" dir="ltr"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-town-container"><span class="select2-selection__rendered" id="select2-town-container"><span class="select2-selection__placeholder">Select</span></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="text-capitalize textlabel">Pin Code<span class="text-danger mandatory"> </span></label>
+                                        <input id="pincode" name="pincode" type="text" class="form-control" onchange="fn_numbervalidation1('pincode',this);" value="" maxlength="6">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-12">
+                    <h6 class="heading">Visit Details (Adding Care Context)</h6>
+                    <div class="card">
+    
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="text-capitalize textlabel">Visit Type<span class="text-danger mandatory"> *</span></label>
+                                        <select id="visitType" name="visitType" data-allow-clear="1" data-placeholder="Select" class="form-control select2-single select2-hidden-accessible" tabindex="-1" aria-hidden="true">
+                                            <option value="">Select</option>
+                                            <option value="OP">Out Patient</option>
+                                            <option value="IP">In Patient</option>
+                                            <option value="ER">Emergency</option>
+                                            <option value="DC">Day Care</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-12 col-lg-12" id="linkDiv" style="display: block">
+    
+                                    <div class="form-group">
+                                        <label class="text-capitalize textlabel">Do you want to link your health
+                                            record with your health id<span class="text-danger mandatory"> *</span>
+                                        </label>
+                                        <div class="form-check form-check-radio form-check-inline ">
+                                            <label class="form-check-label"> <input id="linkFlag" name="linkFlag" onclick="javascript:fn_openVerify('Y')" class="form-check-input reportType" type="radio" value="Y"> Yes <span class="form-check-sign"></span>
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-check-radio form-check-inline ">
+                                            <label class="form-check-label"> <input id="linkFlag" name="linkFlag" onclick="javascript:fn_openVerify('N')" class="form-check-input reportType" type="radio" value="N"> No <span class="form-check-sign"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+    
+                                <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+    
+                                    <!-- <a href="javascript:verifyToLink('MOBILE_OTP');" id="verifyButton" style="display:none;"
+                        class="btn btn-primary btn-round mt-4" role="button">Verify</a>
+    -->
+    
+                                    <a href="javascript:fn_submitPatient();" id="submitBUtton" class="btn btn-primary btn-round mt-4 btn1" role="button">Submit</a>
+    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" id="accessToken" name="accessToken" value="">
+            </div>
+    
+            <input type="hidden" id="state_Id" name="state_Id" value="">
+            <input id="flag" name="flag" type="hidden" value="">
+        </div>
+    </form>
+    <div class="modal fade" id="verifyOtp" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel" data-backdrop="static" data-keyboard="true">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+				<div class="modal-header justify-content-center text-center" style="height: 35px;">
+					<button type="button" class="close no-padding" data-dismiss="modal" aria-hidden="true">
+						<i class="now-ui-icons ui-1_simple-remove"></i>
+					</button>
+
+				</div>
+				<div class="modal-body">
+					<div class="row justify-content-center" id="phoneValDiv">
+
+						<div class="form-group" style="display: none">
+							<label class="text-capitalize textlabel">Mobile</label> 
+                            <input type="text" id="valPhoneNo" name="valPhoneNo" value="" class="form-control">
+						</div>
+
+						<div class="col-sm-9 col-lg-9 valSendOtpClass text-center">
+							<!-- <a
+								href="javascript:fn_sendOtp('valOtpClass','valIdBtnClass','valSendOtpClass','valPhoneNo');"
+								class="btn btn-primary btn-round mt-4" role="button">Verify By OTP</a> -->
+
+						</div>
+						<div class="col-sm-9 col-lg-9 valOtpClass">
+
+							<div class="form-group">
+								<label class="textlabel">Please Enter OTP Here</label> <input type="text" id="valOtp" name="valOtp" value="" maxlength="6" class="form-control">
+							</div>
+						</div>
+						<input type="hidden" id="txnId" name="txnId" value=""> 
+						<input type="hidden" id="auth_confirm_mode" name="auth_confirm_mode" value=""> 
+
+                        <input type="hidden" id="token" name="token"> 
+                        <input type="hidden" id="authMethod" name="authMethod" value="MOBILE_OTP">
+						<div class="col-sm-9 col-lg-9 text-center valIdBtnClass">
+							<a href="javascript:fn_verifyOtp();" class="btn btn-primary btn-round mt-4" role="button">Verify</a>
+						</div>
+					</div>
+					<div class="row justify-content-center" id="aadharValDiv">
+						<div class="col-sm-12 col-lg-12 text-center">
+						</div>
+					</div>
+
+				</div>
+				<div class="modal-footer">
+
+					<!-- <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button> -->
+				</div>
+			</div>
+        </div>
+      </div>
+
+
+      <div class="modal fade" id="verify_demographic" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel" data-backdrop="static" data-keyboard="true">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+				<div class="modal-header justify-content-center text-center" style="height: 35px;">
+					<button type="button" class="close no-padding" data-dismiss="modal" aria-hidden="true">
+						<i class="now-ui-icons ui-1_simple-remove"></i>
+					</button>
+
+				</div>
+				<div class="modal-body">
+					<div class="row justify-content-center" id="phoneValDiv">
+                        <div class="col-sm-9 col-lg-9 valOtpClass">
+                        <div class="form-group">
+                            <label class="textlabel">Enter Below Details</label> 
+                        </div>
+                        <div class="form-group">
+							<label class="text-capitalize textlabel">Full Name</label> 
+                            <input type="text" id="demographic_full_name" name="demographic_full_name" value="" class="form-control">
+                            <div>
+                                <label class="text-capitalize textlabel">Gender</label> 
+                            </div>
+                            <div>
+                                <label>
+                                    <input type='radio'  name="demographic_gender" value="M" class="form-control">Male
+                                </label>
+                                <label>
+                                    <input type="radio"  name="demographic_gender" value="F" class="form-control">Female
+                                </label>
+                            </div>
+
+                        </div>
+                        <div class="form-group">
+                            <label class="text-capitalize textlabel">Date Of Birth</label> 
+                            <input type='date' id="demographic_date_of_birth" name="demographic_date_of_birth"  class="form-control">
+
+						</div>
+						<div class="form-group">
+							<label class="text-capitalize textlabel">Mobile</label> 
+                            <input type="text" id="demographic_valPhoneNo" name="demographic_valPhoneNo" value="" class="form-control">
+						</div>
+						<input type="hidden" id="auth_confirm_mode_demographic" name="auth_confirm_mode_demographic" value=""> 
+						
+						<input type="hidden" id="txnId_demographic" name="txnId" value=""> 
+						<div class="col-sm-9 col-lg-9 text-center valIdBtnClass">
+							<a href="javascript:fn_verifyDemographic();" class="btn btn-primary btn-round mt-4" role="button">Verify</a>
+						</div>
+					</div>
+					
+
+				</div>
+				<div class="modal-footer">
+
+					<!-- <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button> -->
+				</div>
+			</div>
+        </div>
+      </div>
+</body>
+</html>

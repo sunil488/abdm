@@ -1,0 +1,573 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Paras ABDM</title>
+
+      <link rel="stylesheet" href="./css/bootstrap.min.css" type="text/css">
+      <link rel="stylesheet" href="./css/index.css" type="text/css">
+      <link rel="stylesheet" href=
+      "https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" 
+                integrity=
+      "sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+                crossorigin="anonymous" />
+        
+          <link rel="stylesheet" type="text/css" href=
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+          <link rel="stylesheet" href=
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+     
+   </head>
+	<!-- below we are including the jQuery and jQuery plugin .js files -->
+   
+<script src="./js/ejs.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
+<style>
+    html, body, .container-table {
+    /* height: 95%; */
+    background-color: #f8f9fa !important;
+    font-family: "Source Sans Pro", "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-weight: 600;
+}
+.container-table {
+    display: table;
+}
+.vertical-center-row {
+    display: table-cell;
+    vertical-align: middle;
+}
+.error{
+    color: red;
+}
+.aabha-option {
+    cursor: pointer;
+    padding: 5px;
+    background-color: #2c3e50;
+    color: #fff;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+.aabha-option:hover {
+    background-color: #34495e;
+}
+
+</style>
+  
+</head>
+    <body>
+        <header>
+         <nav class="navbar navbar-light bg-light justify-content-between" style="background-color: #fff !important;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+            <div>
+                <a class="navbar-brand" href="/">
+                    <img src="./images/paras.png" class="img-fluid" alt="..."  style="width:60px; height:60px"/>
+                    <span>&nbsp;&nbsp;PARAS ABDM</span>
+                </a>
+                
+            </div>
+          </nav>  
+        </header>
+        <div style="height: 50px;"></div>
+        <div class="container container-table">
+            <div class="row vertical-center-row">
+                <div class="card" style="
+                background-color: #029688;
+            min-width: 400px;max-width: 500px;margin: auto;border-radius: 10px;border: 0;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+                    <% if (!txnId_aadhar_generate) { %>
+                         <% if (!txnId_aadhar_verify) { %>
+                            <% if (!txnId_enter_mobile) { %>
+                                <% if (!txnId_enter_mobile_verify) { %>
+                                    <% if (!txnid_verify_email) { %>
+
+                                    <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                                        <h4 style="
+                                        padding-top: 10px;
+                                        color: #fff;
+                                        padding-bottom: 10px;font-weight: 800;color: #fff;">Create Abha With Aadhaar</h4>
+                                    </div>
+                                    <form id="form_create_aabha" method="POST" action="/createAbhaId" autocomplete="off" style="background-color: #fff;border-radius: 0px 0px 10px 10px; padding: 0px 10px 20px 10px;">
+                                    <% if (err.loginId) { %>
+                                        <h6 style="color: red;margin-top: .5rem;">
+                                            <%- err.loginId %>
+                                        </h6>
+                                    <% } %>
+
+                                    <div class="form-group" style="margin-top: 1rem;" >
+                                        <label for="enter_aadhaar">Aadhaar Number</label>
+                                        <div class="input-group">
+                                          <input type="password" class="form-control" name="enter_aadhaar" style="background-color:#0000001F;"  id="enter_aadhaar" maxlength="12" pattern="\d{12}" required placeholder="Enter 12-digit Aadhaar">
+                                          <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary" type="button" onclick="toggleAadhaarVisibility()">
+                                              <i class="fa fa-eye" id="aadhaarToggleIcon"></i>
+                                            </button>
+                                          </div>
+                                        </div>
+                                        <small id="aadhaarError" class="text-danger d-none">Invalid Aadhaar format. Must be 12 digits.</small>
+
+                                       
+                                      </div>
+
+                                      <!-- <div style="margin-top: 1rem;" id="Input_type_method" >
+                                        <input class="form-control" autocomplete="on" style="background-color:#0000001F;" placeholder="Enter Aadhaar" type="text" name="enter_aadhaar" id="enter_aadhaar">
+                                        
+                                      </div> -->
+                                      <div class="form-group mt-5">
+                                        <label for="aadhaarConsent">
+                                          <input type="checkbox" id="aadhaarConsent" name="aadhaarConsent" required>
+                                          I hereby consent to the use of my Aadhaar number for identity verification as per applicable laws and regulations.
+                                        </label>
+                                      </div>
+
+                                      <div style="padding-top: 1rem;">
+                                         <button type="submit" class="btn btn-primary">Next</button>
+                                      </div>
+                                    </form>
+                                    <% } %>
+                                <% } %>
+                            <% } %>
+                        <% } %>
+                        
+                    <% } %>
+                    <% if (txnId_aadhar_generate) { %>
+                        <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                            <h4 style="
+                            padding-top: 10px;
+                            color: #fff;
+                            padding-bottom: 10px;font-weight: 800;color: #fff;">Enter Aadhaar OTP</h4>
+                        </div>
+                        <form id="verifyOtpAadhaar" method="POST" action="/createAbhaId" autocomplete="off" style="background-color: #fff;border-radius: 0px 0px 10px 10px; padding: 0px 10px 20px 10px;">
+                            <% if (err.error) { %>
+                                <h6 style="color: red;margin-top: .5rem;">
+                                    <%- err.error.message %>
+                                </h6>
+                            <% } %>
+                            <div style="padding-top: 1rem;" id="Input_type_method">
+                              <input class="form-control" autocomplete="off" maxlength="6" style="background-color:#0000001F;"
+                               placeholder="Enter Aadhaar Otp" type="text" name="enter_otp_aadhaar" id="enter_otp_aadhaar" required>
+
+                               <small id="otpTimer" class="form-text text-muted mt-2">Resend OTP in 60 seconds</small><br>
+                               <button id="resendBtn" class="btn btn-link p-0" onclick="resendAadharotp()" disabled>Resend OTP</button>
+
+                              <% if (txnId_aadhar_generate) { %>
+                                <input class="form-control" type="text" style="display: none;" id="txnId_aadhar_generate" name="txnId" value='<%- txnId_aadhar_generate %>'>
+                                <input class="form-control" autocomplete="on" style="background-color:#0000001F;" placeholder="Please enter mobile for abha communication" type="text" name="mobile_for_abha_communication" id="mobile_for_abha_communication">
+                            <% } %>
+                            </div>
+                            <div style="padding-top: 1rem;">
+                               <button type="submit" class="btn btn-primary" >Validate</button>
+                            </div>
+                          </form>
+                    <% } %>
+                    <% if (txnId_aadhar_verify) { %>
+                        <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                            <h4 style="
+                            padding-top: 10px;
+                            color: #fff;
+                            padding-bottom: 10px;font-weight: 800;color: #fff;">Enter Mobile Number</h4>
+                        </div>
+                        <form id="GenerateMobileOtp" method="POST" action="/createAbhaId" autocomplete="off" style="background-color: #fff;border-radius: 0px 0px 10px 10px; padding: 0px 10px 20px 10px;">
+                            <% if (err) { %>
+                                <h6 style="color: red;margin-top: .5rem;">
+                                    <%- err.loginId %>
+                                </h6>
+                            <% } %>
+                            <div style="padding-top: 1rem;" id="Input_type_method">
+                            <input class="form-control" autocomplete="on" style="background-color:#0000001F;" placeholder="Enter Mobile Number" type="text" name="enter_mobile" id="enter_mobile">
+                            <% if (txnId_aadhar_verify) { %>
+                              <input class="form-control" type="text" style="display: none;"  name="txnId" value='<%- txnId_aadhar_verify %>'>
+                          <% } %>
+                          <% if (xtoken) { %>
+                            <input class="form-control" type="text" style="display: none;"  name="xtoken" value='<%- xtoken %>'>
+                        <% } %>
+                          </div>
+                          <div style="padding-top: 1rem;">
+                             <button type="submit" class="btn btn-primary">Next</button>
+                          </div>
+                        </form>
+                        <% } %>
+                        <% if (txnId_enter_mobile) { %>
+                            <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                                <h4 style="
+                                padding-top: 10px;
+                                color: #fff;
+                                padding-bottom: 10px;font-weight: 800;color: #fff;">Enter Mobile Otp</h4>
+                            </div>
+                            <form id="VerifyMobileOtp" method="POST" action="/createAbhaId" autocomplete="off" style="background-color: #fff;border-radius: 0px 0px 10px 10px; padding: 0px 10px 20px 10px;">
+                                <% if (err.error) { %>
+                                    <h6 style="color: red;margin-top: .5rem;">
+                                        <%- err.error.message %>
+                                    </h6>
+                                <% } %>
+                                <div style="padding-top: 1rem;" id="Input_type_method">
+                                <input class="form-control" autocomplete="on" style="background-color:#0000001F;" placeholder="Enter Mobile Otp" type="text" name="enter_mobile_otp" id="enter_mobile_otp">
+                                <% if (txnId_enter_mobile) { %>
+                                  <input class="form-control" type="text" style="display: none;"  name="txnId" value='<%- txnId_enter_mobile %>'>
+                              <% } %>
+                              <% if (xtoken) { %>
+                                <input class="form-control" type="text" style="display: none;"  name="xtoken" value='<%- xtoken %>'>
+                            <% } %>
+                              
+                              </div>
+                              <div style="padding-top: 1rem;">
+                                 <button type="submit" class="btn btn-primary">Verify</button>
+                              </div>
+                            </form>
+                            <% } %>
+                            <% if (txnId_enter_mobile_verify) { %>
+
+                                <div>
+                                    <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                                        <h4 style="
+                                        padding-top: 10px;
+                                        color: #fff;
+                                        padding-bottom: 10px;font-weight: 800;color: #fff;">Enter Email</h4>
+                                    </div>
+                                    <form id="VerifyMobileOtp" method="POST" action="/createAbhaId" autocomplete="off" style="background-color: #fff;border-radius: 0px 0px 10px 10px; padding: 0px 10px 20px 10px;">
+                                        <div style="padding-top: 30px;" id="Input_type_method">
+                                          <input class="form-control" autocomplete="on" style="background-color:#0000001F;" placeholder="Enter email" type="text" name="email" id="email">
+                                          <% if (xtoken) { %>
+                                            <input class="form-control" type="text" style="display: none;"  name="xtoken" value='<%- xtoken %>'>
+                                        <% } %>
+                                          <% if (txnId_enter_mobile_verify) { %>
+                                            <input class="form-control" type="text" style="display: none;"  name="txnId" value='<%- txnId_enter_mobile_verify %>'>
+                                        <% } %>
+                                        </div>
+                                        <div style="padding-top: 30px;">
+                                           <button type="submit" class="btn btn-primary">Verify</button>
+                                        </div>
+                                      </form>
+                                </div>
+                                <!-- <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                                    <h4 style="
+                                    padding-top: 10px;
+                                    color: #fff;
+                                    padding-bottom: 10px;font-weight: 800;color: #fff;">Enter Details to Create ABHA ID</h4>
+                                </div>
+                                <form id="createHealthIdWithPreVerified" method="POST" action="/createAbhaId" autocomplete="off" style="background-color: #fff;border-radius: 0px 0px 10px 10px; padding: 0px 10px 20px 10px;">
+                                  <div style="padding-top: 30px;" id="Input_type_method">
+                                    <% if (err.fieldvalue.fname) { %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" value="<%- err.fieldvalue.fname %>" autocomplete="on" placeholder="Enter First Name" type="text" name="fname" id="fname">
+                                    <% } else { %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on" placeholder="Enter First Name" type="text" name="fname" id="fname">
+                                    <% } %>
+                                    <% if (err.fieldvalue.lname) { %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on" value="<%- err.fieldvalue.lname %>" placeholder="Enter Last Name" type="text" name="lname" id="lname">
+                                    <% }else{ %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on"  placeholder="Enter Last Name" type="text" name="lname" id="lname">
+                                    <% } %>
+                                    <% if (err.fieldvalue.mname) { %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on" value="<%- err.fieldvalue.mname %>" placeholder="Enter Middle Name" type="text" name="mname" id="mname">
+                                    <% }else{ %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on"  placeholder="Enter Middle Name" type="text" name="mname" id="mname">
+                                    <% } %>
+                                    <% if (err.fieldvalue.healthId) { %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on" value="<%- err.fieldvalue.healthId %>" placeholder="Enter healthId" type="text" name="healthId" id="healthId">
+                                    <% }else{ %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on"  placeholder="Enter healthId" type="text" name="healthId" id="healthId">
+                                    <% } %>
+                                    <% if (err.fieldvalue.email) { %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on" value="<%- err.fieldvalue.email %>" placeholder="Enter email" type='email' name="email" id="email">
+                                    <% }else{ %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on"  placeholder="Enter email" type='email' name="email" id="email">
+                                    <% } %>
+                                    <% if (err.fieldvalue.password) { %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on" value="<%- err.fieldvalue.password %>" placeholder="Enter password" type="text" name="password" id="password">
+                                    <% }else{ %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F;" autocomplete="on" placeholder="Enter password" type="text" name="password" id="password">
+                                    <% } %>
+                                    <input class="form-control mt-2" style="background-color:#0000001F; display: none;" autocomplete="on" type="file" name="profilePhoto" id="profilePhoto">
+                                    <input class="form-control mt-2" style="background-color:#0000001F; display: none;" autocomplete="on"  type="text" value="true" name="Create_Abha_ID">
+          
+                                    <% if (txnId_enter_mobile_verify) { %>
+                                      <input class="form-control mt-2" type="text" style="display: none;"  name="txnId" value='<%- txnId_enter_mobile_verify %>'>
+                                  <% } %>
+                                  </div> -->
+                            <% if (err) { %>
+                                <p style="color: red;"><%- err.message %></p>
+                                <% if (err.details) { %>
+                                    <% err.details.map(function(val, i) { %>
+                                            <p style="color: red;"><%- val.message %></p>
+                                       
+                                      <% }); %>
+                                    <% } %>
+
+                             <% } %>
+                                  
+                                  <!-- <div >
+                                     <button type="submit" class="btn btn-primary mt-4">Create Abha ID</button>
+                                  </div>
+                                </form> -->
+                                <% } %>
+
+                            <% if (txnid_verify_email) { %>
+                                <div>
+                                    <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                                        <h4 style="
+                                        padding-top: 10px;
+                                        color: #fff;
+                                        padding-bottom: 10px;font-weight: 800;color: #fff;">Please Select to create ABHA</h4>
+                                    <form method="POST" action="/createAbhaId" autocomplete="off" style="background-color: #fff;border-radius: 0px 0px 10px 10px; padding: 0px 10px 20px 10px;">
+                                        
+                                        <% if (err.error) { %>
+                                            <h6 style="color: red;margin-top: .5rem;">
+                                                <%- err.error.message %>
+                                            </h6>
+                                        <% } %>
+                                        <input style="padding-top: 1rem;padding-bottom: 1rem;" id="aabhaid_suggetion" class="form-control" type="text" readonly name="aabhaid_suggetion" value='' >
+                                    
+                                        <% aabha_address_list.forEach(function(item, index) { %>
+                                            <p class="aabha-option" onclick="selectaabha('<%= item %>')">
+                                                <strong>Suggestion <%= index + 1 %>:</strong> <%= item %>
+                                            </p>
+                                          <% }) %>
+                                          <input class="form-control" type="text" style="display: none;"  name="aabha_address_list" value='<%- aabha_address_list %>'>
+
+                                          <% if (txnid_verify_email) { %>
+                                            <input class="form-control" type="text" style="display: none;"  name="txnId" value='<%- txnid_verify_email %>'>
+                                        <% } %>
+                                        <% if (xtoken) { %>
+                                            <input class="form-control" type="text" style="display: none;"  name="xtoken" value='<%- xtoken %>'>
+                                        <% } %>
+                                        <input class="form-control mt-2" style="background-color:#0000001F; display: none;" autocomplete="on"  type="text" value="true" name="Create_Abha_ID">
+
+                                        <div style="padding-top: 30px;">
+                                           <button type="submit" class="btn btn-primary">Create Abha Address</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            <% } %>
+
+                                
+                </div>
+                
+            </div>
+        </div>
+        <script>
+            $(document).ready(function(){
+                $("#form_create_aabha").validate({
+                    ignore: [], // Include hidden fields if needed
+                    rules: {
+                    enter_aadhaar: {
+                        required: true,
+                        minlength: 12,
+                        maxlength: 12,
+                        digits: true
+                    },
+                    aadhaarConsent: {
+                        required: true
+                    }
+                    },
+                    messages: {
+                    enter_aadhaar: {
+                        required: '<span style="color:red;">Enter Aadhaar number</span>',
+                        minlength: '<span style="color:red;">Aadhaar must be 12 digits</span>',
+                        maxlength: '<span style="color:red;">Aadhaar must be 12 digits</span>',
+                        digits: '<span style="color:red;">Aadhaar must contain only numbers</span>'
+                    },
+                    aadhaarConsent: {
+                        required: '<span style="color:red;">Please give your consent</span>'
+                    }
+                    },
+                    errorPlacement: function (error, element) {
+                    if (element.attr("name") === "enter_aadhaar") {
+                        // Place error after the full input group (input + button)
+                        element.closest(".input-group").after(error);
+                    } else if (element.attr("id") === "aadhaarConsent") {
+                        // Place checkbox error below label
+                        element.closest("label").after(error);
+                    } else {
+                        error.insertAfter(element);
+                    }
+                    },
+                    submitHandler: function (form) {
+                    form.submit(); // Only submits if valid
+                    }
+                });
+
+                // $("#form_create_aabha").validate({
+                //     rules : {
+                //         enter_aadhaar : {
+                //         required : true,
+                //         minlength: 12,
+                //         maxlength: 12,
+                //     },
+                //     },
+                //     messages : {
+                //         enter_aadhaar:{required:('<span style="color:red;">Enter Valid Aadhaar</span>')},
+                //         }
+                // });
+                $("#verifyOtpAadhaar").validate({
+                    rules: {
+                        enter_otp_aadhaar: {
+                            required: true,
+                            minlength: 6,
+                            maxlength: 6
+                        },
+                        mobile_for_abha_communication: {
+                            required: true,
+                            minlength: 10,
+                            maxlength: 10,
+                            digits: true
+                        }
+                    },
+                    messages: {
+                        enter_otp_aadhaar: {
+                            required: '<span style="color:red;">Enter Valid OTP</span>',
+                            minlength: '<span style="color:red;">OTP must be 6 digits</span>',
+                            maxlength: '<span style="color:red;">OTP must be 6 digits</span>'
+                        },
+                        mobile_for_abha_communication: {
+                            required: '<span style="color:red;">Enter Mobile Number</span>',
+                            minlength: '<span style="color:red;">Mobile number must be 10 digits</span>',
+                            maxlength: '<span style="color:red;">Mobile number must be 10 digits</span>',
+                            digits: '<span style="color:red;">Only numeric values allowed</span>'
+                        }
+                    }
+                });
+
+                $("#GenerateMobileOtp").validate({
+                    rules : {
+                        enter_mobile : {
+                        required : true,
+                        minlength: 10,
+                        maxlength: 10,
+                        digits: true
+
+                    },
+                    },
+                    messages : {
+                        enter_mobile:{
+                            required: '<span style="color:red;">Enter Mobile Number</span>',
+                            minlength: '<span style="color:red;">Mobile number must be 10 digits</span>',
+                            maxlength: '<span style="color:red;">Mobile number must be 10 digits</span>',
+                            digits: '<span style="color:red;">Only numeric values allowed</span>'    
+                        },
+                        }
+                });
+                $("#VerifyMobileOtp").validate({
+                    rules : {
+                        enter_mobile_otp : {
+                        required : true,
+                        minlength: 6,
+                        maxlength: 6,
+                    },
+                    },
+                    messages : {
+                        enter_mobile_otp:{required:('<span style="color:red;">Enter Valid Mobile Otp</span>')},
+                        }
+                });
+                $("#createHealthIdWithPreVerified").validate({
+                    rules : {
+                        fname : {
+                            required : true,
+                            minlength: 3,
+                        },
+                        lname : {
+                            required : true,
+                            minlength: 3,
+                        },
+                        mname : {
+                            required : true,
+                            minlength: 3,
+                        },
+                        healthId : {
+                            required : true,
+                            minlength: 6,
+                        },
+                        email : {
+                            required : true,
+                        },
+                        password : {
+                            required : true,
+                            minlength: 8,
+                        },
+                        profilePhoto : {
+                            required : false,
+                        },
+                    },
+                    messages : {
+                        fname:{required:('<span style="color:red;">Enter Valid First Name</span>')},
+                        lname:{required:('<span style="color:red;">Enter Valid Last Name</span>')},
+                        mname:{required:('<span style="color:red;">Enter Valid Middle Name</span>')},
+                        healthId:{required:('<span style="color:red;">Enter Valid Health ID</span>')},
+                        email:{required:('<span style="color:red;">Enter Valid Email</span>')},
+                        password:{required:('<span style="color:red;">Enter Valid Password</span>')},
+                        profilePhoto:{required:('<span style="color:red;">Please Upload your profile Picture</span>')},
+                    }
+                });
+            });
+        </script>
+        <script>
+            
+
+            let timerInterval;
+            function startOTPTimer() {
+                let timeLeft = 60;
+                const timerDisplay = document.getElementById("otpTimer");
+                const resendBtn = document.getElementById("resendBtn");
+
+                resendBtn.disabled = true;
+                timerDisplay.textContent = `Resend OTP in ${timeLeft} seconds`;
+
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = "You can now resend OTP.";
+                    resendBtn.disabled = false;
+                } else {
+                    timerDisplay.textContent = `Resend OTP in ${timeLeft} seconds`;
+                }
+                }, 1000);
+            }
+
+            // Start the OTP timer initially
+            startOTPTimer();
+
+         function resendAadharotp(){
+            $.ajax({
+                url: "/resendotp",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({ enter_aadhaar: "<%- aadhar_no %>" }),
+                success: function(response) {
+                    startOTPTimer()
+                    // console.log("Response:", response);
+                    document.getElementById('txnId_aadhar_generate').value=response.txnId
+
+                },
+                error: function(xhr) {
+                    console.error("Error:", xhr.responseJSON);
+                }
+            });
+
+         }
+        </script>
+        <script>
+            function toggleAadhaarVisibility() {
+    const input = document.getElementById("enter_aadhaar");
+    const icon = document.getElementById("aadhaarToggleIcon");
+    if (input.type === "password") {
+      input.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      input.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  }
+            function selectaabha(ev){
+                document.getElementById('aabhaid_suggetion').value=ev
+            }
+            
+            if ( window.history.replaceState ) {
+                window.history.replaceState( null, null, window.location.href );
+                }
+                
+        </script>
+    </body>
+</html>
+

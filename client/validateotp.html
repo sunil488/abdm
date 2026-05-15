@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Paras ABDM</title>
+
+      <link rel="stylesheet" href="./css/bootstrap.min.css" type="text/css">
+      <link rel="stylesheet" href="./css/index.css" type="text/css">
+      <link rel="stylesheet" href=
+      "https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" 
+                integrity=
+      "sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+                crossorigin="anonymous" />
+        
+          <link rel="stylesheet" type="text/css" href=
+      "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+          <link rel="stylesheet" href=
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+     
+   </head>
+	<!-- below we are including the jQuery and jQuery plugin .js files -->
+   
+<script src="./js/ejs.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
+<style>
+    html, body, .container-table {
+    height: 90%;
+    background-color: #f8f9fa !important;
+    font-family: "Source Sans Pro", "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-weight: 600;
+}
+.container-table {
+    display: table;
+}
+.vertical-center-row {
+    display: table-cell;
+    vertical-align: middle;
+}
+.error{
+    color: red;
+}
+</style>
+  
+</head>
+    <body>
+        <header>
+         <nav class="navbar navbar-light bg-light justify-content-between"  style="background-color: #fff !important;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+            <div>
+                <a class="navbar-brand" href="#">
+                    <img src="./images/paras.png" class="img-fluid" alt="..."  style="width:60px; height:60px"/>
+                    <span>&nbsp;&nbsp;PARAS ABDM</span>
+                </a>
+                
+            </div>
+          </nav>  
+        </header>
+        <div class="container container-table">
+            <div class="row vertical-center-row">
+                <div class="card" style="
+                background-color: #029688;
+            min-width: 400px;max-width: 500px;margin: auto;border-radius: 10px;border: 0;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+                    <div style="padding-top: 10px;padding-left: 10px;padding-right: 10px;">
+                        <h4 style="
+                        padding-top: 10px;
+                        color: #fff;
+                        padding-bottom: 10px;font-weight: 800;color: #fff;">Enter OTP</h4>
+                    </div>
+                    <form id="otp_validate" method="POST" action="/validateotp" autocomplete="off" style="background-color: #fff;border-radius: 0px 0px 10px 10px;">
+                      <div style="padding-top: 30px;padding-left: 10px;padding-right: 10px;" id="Input_type_method">
+                        <input class="form-control" placeholder="Enter Otp" type="text" name="Enter_Otp" id="Enter_Otp">
+                        <% if (txnId) { %>
+                            <input class="form-control" type="text" style="display: none;" name="txnId" value='<%- txnId %>'>
+                        <% } %>
+                        <% if (login_with) { %>
+                            <input class="form-control" type="text" style="display: none;"  name="login_with" value='<%- login_with %>'>
+                        <% } %>
+                      </div>
+                      <div style="padding-top: 20px;padding-bottom: 20px;padding-left: 10px;padding-right: 10px;">
+                         <button type="submit" class="btn btn-primary">Validate</button>
+                      </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <script>
+            $().ready(function(){
+                $("#otp_validate").validate({
+                // in 'rules' user have to specify all the constraints for respective fields
+                rules : {
+                    Enter_Otp : {
+                    required : true,
+                    minlength: 6,
+                    maxlength: 6 
+                    },
+                },
+
+                    // in 'messages' user have to specify message as per rules
+                messages : {
+                    Enter_Otp:{required:('<span style="color:red;">Enter Valid OTP</span>')},
+                    }
+                });
+                
+            });
+            if(!"<%- txnId %>"){
+                console.log('fjfnj')
+                window.history.back()
+            }
+            if ( window.history.replaceState ) {
+  window.history.replaceState( null, null, window.location.href );
+}
+        </script>
+    </body>
+</html>
+

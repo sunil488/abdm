@@ -1,0 +1,2 @@
+[Thu Jul 18 05:04:13.307541 2024] [authz_core:error] [pid 234914:tid 140377206007552] [client 64.226.65.160:33588] AH01630: client denied by server configuration: /home/srishti/Documents/abdm_paras/server-status
+[Thu Jul 18 05:22:15.612970 2024] [authz_core:error] [pid 234914:tid 140377365403392] [client 46.101.111.185:59290] AH01630: client denied by server configuration: /home/srishti/Documents/abdm_paras/server-status

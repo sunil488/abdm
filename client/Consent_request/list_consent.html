@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <script src="../../js/jquery-3.2.1.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="../../js/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="../../js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="/js/newPatient.js"></script>
+    <style>
+        .pdf-preview {
+    width: 100%;
+    height: 400px;
+    border: 1px solid #ccc;
+}
+        .MuiTableCell-root{
+            display: table-cell;
+    padding: 16px;
+    font-size: 0.875rem;
+    text-align: left;
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    line-height: 1.43;
+    border-bottom: 1px solid rgba(224, 224, 224, 1);
+    vertical-align: inherit;
+
+        }
+        .MuiTableCell-body{
+            color: rgba(0, 0, 0, 0.87);
+        }
+        .MuiTableCell-alignLeft{
+text-align: left
+        }
+        .loader {
+            border: 16px solid #f3f3f3; /* Light grey */
+            border-top: 16px solid #3498db; /* Blue */
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            animation: spin 2s linear infinite;
+            }
+
+            @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+            }
+        .form-check input[type="checkbox"]{
+            opacity: 1;
+            visibility:visible;
+        }
+        input:focus-visible {
+            outline:none
+        }
+       .form_concent_label{
+        display: block;
+        color: rgb(0, 0, 0);
+        font-size: 16px;
+        font-weight: 300;
+        font-family: Roboto, sans-serif;
+        margin-bottom: 12px
+       }
+       
+        .MuiButton-contained {
+            color: rgba(0, 0, 0, 0.87);
+            box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12);
+            background-color: #e0e0e0;
+        }
+        
+        .MuiButtonBase-root {
+            color: inherit;
+            border: 0;
+            cursor: pointer;
+            margin: 0;
+            display: inline-flex;
+            outline: 0;
+            padding: 0;
+            position: relative;
+            align-items: center;
+            user-select: none;
+            border-radius: 0;
+            vertical-align: middle;
+            -moz-appearance: none;
+            justify-content: center;
+            text-decoration: none;
+            background-color: transparent;
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .jss14 {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        .MuiButton-root {
+            color: rgba(0, 0, 0, 0.87);
+            padding: 6px 16px;
+            font-size: 0.875rem;
+            min-width: 64px;
+            box-sizing: border-box;
+            transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,border 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+            font-family: "Roboto", sans-serif;
+            font-weight: 500;
+            line-height: 1.75;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .MuiButton-containedPrimary {
+            color: #fff;
+            background-color: #009688;
+        }
+        
+       .MuiButton-label {
+            width: 100%;
+            display: inherit;
+            align-items: inherit;
+            justify-content: inherit;
+        }
+        .MuiTouchRipple-root {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+            overflow: hidden;
+            position: absolute;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+    </style>
+    <style>
+        .MuiPaper-elevation2 {
+            box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12);
+        }
+        .MuiPaper-rounded {
+            border-radius: 4px;
+        }
+        .MuiPaper-root {
+            color: rgba(0, 0, 0, 0.87);
+            transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <button 
+        class="MuiButtonBase-root MuiButton-root MuiButton-contained jss14 MuiButton-containedPrimary" 
+        type="button"
+        data-toggle="modal" data-target="#exampleModal">
+        <span class="MuiButton-label">New Consent Request</span>
+        <span class="MuiTouchRipple-root"></span>
+    </button>
+    <div style="max-width: 100%;">
+        <div style="box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12);
+        border-radius: 4px;
+        color: rgba(0, 0, 0, 0.87);
+    transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+    background-color: #fff;">
+            <div style="display: flex;
+            position: relative;
+            align-items: center;">
+                <div style="overflow: hidden;">
+                    <h5 style="font-size: 1.5rem;
+                    font-family: Roboto, sans-serif;
+                    font-weight: 400;
+                    line-height: 1.334;
+                    margin: 0;
+                    text-transform: uppercase;">CONSENT LIST</h5>
+                </div>
+                <div style="flex:1 1 10%;"></div>
+                <div style="
+                                min-width: 150px;
+                    padding-left: 16px;border: 0;
+                    margin: 0;
+                    display: inline-flex;
+                    padding: 0;
+                    position: relative;
+                    min-width: 0;
+                    flex-direction: column;
+                    vertical-align: top;">
+                    <div style="position: relative;color: rgba(0, 0, 0, 0.87);
+                    cursor: text;
+                    display: inline-flex;
+                    position: relative;
+                    font-size: 1rem;
+                    box-sizing: border-box;
+                    align-items: center;
+                    font-family: Roboto, sans-serif;
+                    font-weight: 300;
+                    line-height: 1.1876em;">
+                    <input aria-invalid="false" placeholder="Search" type="text" aria-label="Search" class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd" value="">    
+                </div>    
+                </div>
+            </div>
+            <div style="overflow-y: auto;">
+                <div>
+                    <table style="
+                        width: 100%;
+                        display: table;
+                        border-spacing: 0;
+                        border-collapse: collapse;
+                        table-layout: auto;">
+                        <thead>
+                            <tr>
+                                <th class="MuiTableCell-root MuiTableCell-head jss19 MuiTableCell-alignLeft">Name</th>
+                                <th class="MuiTableCell-root MuiTableCell-head jss19 MuiTableCell-alignLeft">Swasth Id</th>
+                                <th class="MuiTableCell-root MuiTableCell-head jss19 MuiTableCell-alignLeft">Request Status</th>
+                                <th class="MuiTableCell-root MuiTableCell-head jss19 MuiTableCell-alignLeft">Consent created on</th>
+                                <th class="MuiTableCell-root MuiTableCell-head jss19 MuiTableCell-alignLeft">Concent granted on</th>
+                                <th class="MuiTableCell-root MuiTableCell-head jss19 MuiTableCell-alignLeft">Consent expity on</th>
+                                <th class="MuiTableCell-root MuiTableCell-head jss19 MuiTableCell-alignLeft" style="cursor: pointer;" onclick="refreshList()">refresh</th>
+                            </tr>
+                        </thead>
+                        <tbody id="add_body_consent_list">
+                            
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+        <div style="margin-top: 30px;">
+            <div id="hiu_data_show">Loading...</div>
+        </div>
+        <!-- <div style="display: none;" id="hiu_data_show"></div> -->
+    </div>
+    <div class="modal fade" tabindex="-1" id="exampleModal" role="dialog">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div>
+                <button id="close_request_modal" type="button" style="padding: 10px;" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+            </div>
+            <div class="modal-header" style="min-width: 100%;">
+              <h2 class="modal-title" style="
+                color: rgb(0, 0, 0);
+    font-size: 24px;
+    line-height: 24px;
+    font-weight: 300;
+    padding: 20px 0px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgb(0, 0, 0);
+    font-family: Roboto, sans-serif;
+    min-width: 100%;
+">Consent request form</h2>
+              
+            </div>
+            <div class="modal-body">
+                <div style="height: calc(100% - 110px);
+                padding-right: 10px;
+                overflow-y: auto;
+            ">
+               <form onchange="validate_form()" >
+                    <span class="form_concent_label">All the fields are mandatory.</span>
+                    <div style="display: flex;align-items: center;"> 
+                        <div>
+                            <label>Patient Identifier</label>
+                        </div>
+                        <div style="width:40px"></div>
+                        <div>
+                            <input class="validate" style="-webkit-appearance: textfield;font: inherit;
+                            color: currentColor;
+                            width: 100%;
+                            border:0;
+                            border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(0, 0, 0, 0.42);
+                            height: 1.1876em;
+                            margin: 0;
+                            display: block;
+                            padding: 6px 0 7px;
+                            min-width: 0;
+                            background: none;
+                            box-sizing: content-box;
+                            animation-name: mui-auto-fill-cancel;
+                            letter-spacing: inherit;
+                            animation-duration: 10ms;
+                            -webkit-tap-highlight-color: transparent;
+                            outline-offset:0" aria-invalid="false" id="search-field" type="search"/>
+                        </div>
+                        <button id="patient_identifier_hiu" type="button">search</button>
+                        <div>
+                            
+                        </div>
+                    </div>
+                    <div style="display: flex;align-items: center;padding-top: 10px;">
+                        <div>
+                            <label>Purpose of request</label>
+                        </div>
+                        <div style="width:40px"></div>
+
+                        <div>
+                            <select class="custom-select validate" id="purpose_of_req">
+                                <option  selected value="CAREMGT">Care Management</option>
+                                <option value="BTG">Break the Glass</option>
+                                <option value="PUBHLTH">Public Health</option>
+                                <option value="DSRCH">Disease Specific Healthcare Research</option>
+                                <option value="PATRQT">Self Requested</option>
+
+                              </select>
+                        </div>
+                    </div>
+                    <div style="display: flex;align-items: center;padding-top: 10px;">
+                        <div>
+                            <label>Health info from</label>
+                        </div>
+                        <div style="width:40px"></div>
+
+                        <div>
+                            <input class="validate" style="-webkit-appearance: textfield;font: inherit;
+                            color: currentColor;
+                            width: 100%;
+                            border:0;
+                            border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(0, 0, 0, 0.42);
+                            height: 1.1876em;
+                            margin: 0;
+                            display: block;
+                            padding: 6px 0 7px;
+                            min-width: 0;
+                            background: none;
+                            box-sizing: content-box;
+                            animation-name: mui-auto-fill-cancel;
+                            letter-spacing: inherit;
+                            animation-duration: 10ms;
+                            -webkit-tap-highlight-color: transparent;
+                            outline-offset:0" aria-invalid="false" aria-invalid="false" id="Health_info_from" type="date">
+                        </div>
+                    </div>
+                    <div style="display: flex;align-items: center;padding-top: 10px;">
+                        <div>
+                            <label>Health info to</label>
+                        </div>
+                        <div style="width:40px"></div>
+
+                        <div>
+                            <input class="validate" style="-webkit-appearance: textfield;font: inherit;
+                            color: currentColor;
+                            width: 100%;
+                            border:0;
+                            border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(0, 0, 0, 0.42);
+                            height: 1.1876em;
+                            margin: 0;
+                            display: block;
+                            padding: 6px 0 7px;
+                            min-width: 0;
+                            background: none;
+                            box-sizing: content-box;
+                            animation-name: mui-auto-fill-cancel;
+                            letter-spacing: inherit;
+                            animation-duration: 10ms;
+                            -webkit-tap-highlight-color: transparent;
+                            outline-offset:0" aria-invalid="false" aria-invalid="false" id="Health_info_to" type="date">
+                        </div>
+                    </div>
+                    <div style="display: flex;padding-top: 10px;">
+                        <div>
+                            <label>Health info type</label>
+                        </div>
+                        <div style="width:40px"></div>
+                        <div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="OPConsultation" id="OPConsultation">
+                                <label class="form-check-label" for="OPConsultation">
+                                    OP Consultation
+                                </label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="DiagnosticReport" id="DiagnosticReports">
+                                <label class="form-check-label" for="DiagnosticReports">
+                                    Diagnostic Reports
+                                </label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="DischargeSummary" id="DischargeSummary">
+                                <label class="form-check-label" for="DischargeSummary">
+                                    Discharge Summary
+                                </label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Prescription" id="Prescription">
+                                <label class="form-check-label" for="Prescription">
+                                    Prescription
+                                </label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="ImmunizationRecord" id="ImmunizationRecord">
+                                <label class="form-check-label" for="ImmunizationRecord">
+                                    Immunization Record
+                                </label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="HealthDocumentRecord" id="HealthDocumentRecord">
+                                <label class="form-check-label" for="HealthDocumentRecord">
+                                    Health Document Record
+                                </label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="WellnessRecord" id="WellnessRecord">
+                                <label class="form-check-label" for="WellnessRecord">
+                                    Wellness Record
+                                </label>
+                              </div>
+                        </div>
+                    </div>
+                    <div style="display: flex;align-items: center;padding-top: 10px;">
+                        <div>
+                            <label>Consent Expiry</label>
+                        </div>
+                        <div style="width:40px"></div>
+
+                        <div>
+                            <input class="validate" style="-webkit-appearance: textfield;font: inherit;
+                            color: currentColor;
+                            width: 100%;
+                            border:0;
+                            border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(0, 0, 0, 0.42);
+                            height: 1.1876em;
+                            margin: 0;
+                            display: block;
+                            padding: 6px 0 7px;
+                            min-width: 0;
+                            background: none;
+                            box-sizing: content-box;
+                            animation-name: mui-auto-fill-cancel;
+                            letter-spacing: inherit;
+                            animation-duration: 10ms;
+                            -webkit-tap-highlight-color: transparent;
+                            outline-offset:0" aria-invalid="false" aria-invalid="false" id="Consent_Expiry" type="date">
+                        </div>
+                    </div>
+               </form>
+            </div>
+            </div>
+            <div class="modal-footer">
+              <button disabled type="button" id="create_consent" class="btn btn-primary">Request Concent</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        
+        $(document).ready(()=>{
+            $('#patient_identifier_hiu').click(()=>{
+                let id=$('#search-field').val()
+                console.log('hello', id)
+                $.ajax({
+                    type: "POST",
+                    url: '/fetch_mode',
+                    data: {id:id},
+                    success: (res)=>{
+                        console.log('res',res)
+                    },
+                    error:(err)=>{
+                        console.log(err)
+                    },
+                    dataType: 'json'
+                    })
+            })
+            $('#create_consent').click(()=>{
+                let patient_identifier=$('#search-field').val()
+                let purpose_of_req=$('#purpose_of_req').val()
+                let Health_info_from=$('#Health_info_from').val()
+                let Health_info_to=$('#Health_info_to').val()
+                let Health_info_type=[]
+                let all_type=$('.form-check-input')
+                for(let i=0;i<all_type.length;i++){
+                    if(all_type[i].checked){
+                        Health_info_type.push(all_type[i].value)
+                    //    console.log(all_type[i].value) 
+                    }
+                }
+                let Consent_Expiry=$('#Consent_Expiry').val()
+                console.log(
+                    patient_identifier,
+                    purpose_of_req, 
+                    Health_info_from, 
+                    Health_info_to, 
+                    Health_info_type, 
+                    Consent_Expiry
+                    )
+                    let data={
+                        patient_identifier:patient_identifier,
+                        purpose_of_req:purpose_of_req, 
+                        Health_info_from:Health_info_from, 
+                        Health_info_to:Health_info_to, 
+                        Health_info_type:Health_info_type, 
+                        Consent_Expiry:Consent_Expiry
+                    }
+                    $.ajax({
+                    type: "POST",
+                    url: '/consent-requests/init',
+                    data: data,
+                    success: (res)=>{
+                        console.log('res',res)
+                        if(res.error===null){
+                            $('#close_request_modal').click()
+                            $('#close_request_modal').click()
+                            $('#close_request_modal').click()
+                            $('#close_request_modal').click()
+                            alert('consent requested sucessfully')
+                        }else{
+                            alert('something went wrong')
+                        }
+                    },
+                    error:(err)=>{
+                        console.log(err)
+                    },
+                    dataType: 'json'
+                    })
+            })
+        })
+        function validate_form(){
+            $(document).ready(()=>{
+                let Health_info_type=[]
+                let subtype=[]
+                let all_type=$('.validate')
+                for(let i=0;i<all_type.length;i++){
+                    if(all_type[i].value){
+                           subtype.push(all_type[i].value)
+                        }
+                }
+                let all_type_1=$('.form-check-input')
+                for(let i=0;i<all_type_1.length;i++){
+                    if(all_type_1[i].checked){
+                        Health_info_type.push(all_type_1[i].value)
+                    }
+                }
+                if(Health_info_type.length!==0&&subtype.length===5){
+                    console.log('hello')
+                    $('#create_consent').attr('disabled', false)
+                }else{
+                    $('#create_consent').attr('disabled', true)
+
+                }
+            })
+        }
+        function getRandomColor() {
+            var letters = '0123456789ABCDEF';
+            var color = '#';
+            for (var i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+            }
+        function getHiuDocument(){
+            $(document).ready(()=>{
+                $('#hiu_data_show').append('<div class="loader"></div>')
+                $.ajax({
+                    type: "GET",
+                    url: '/api_show_hiu_data',
+                    success: (res)=>{
+                $('#hiu_data_show').empty()
+                // console.log(res.length, 'kkkkkk')
+                //             res.forEach((elem, index)=>{
+                //                 try{
+                //                     let nelement=JSON.parse(elem)
+                //                     if(nelement.entry){
+                //                         $('#hiu_data_show').append(
+                //                             '<div id='+nelement.entry[0].resource.title.replace(/\s/g,'')+' style="-webkit-box-shadow: 0px 0px 35px -10px '+getRandomColor()+';-moz-box-shadow: 0px 0px 35px -10px '+getRandomColor()+';box-shadow: 0px 0px 35px -10px '+getRandomColor()+';margin-top: 12px;padding: 20px;">'+'<h1>'
+                //                                 +nelement.entry[0].resource.title+'</h1>'+'</div>'
+
+                //                         )
+                //                         nelement.entry[0].resource.section.forEach(sesction=>{
+                //                             $('#'+nelement.entry[0].resource.title.replace(/\s/g,'')).append(
+                //                                 '<div id='+sesction.title.replace(/\s/g,'')+'>'+
+                //                                 '<h2>'+sesction.title+'</h2>'
+                //                                 +
+                //                                 '</div>'
+                //                             )
+                                            
+                //                             Chief_Complaints(sesction.entry, nelement.entry, sesction.title.replace(/\s/g,''))
+                //                         })
+                //                     }
+                //                     // console.log(elem, 'end')
+                //                     // $('#hiu_data_show').append(elem)
+                //                     // $('#hiu_data_show').append(
+                //                     // '<div style=height:30px;background-color:'+getRandomColor()+'></div>'
+                //                     // )
+                //                 }
+                //                 catch(err){
+                //                     // console.log('title', elem, index)
+
+                //                     console.log(err, 'amit__hiudoc')
+                //                 }
+                //             })
+
+                const allEntries = [];
+
+                        res.forEach(bundleStr => {
+                        try {
+                            const bundle = JSON.parse(bundleStr);
+                            if (Array.isArray(bundle.entry)) {
+                            allEntries.push(...bundle.entry);
+                            }
+                        } catch (err) {
+                            console.warn("Skipping invalid bundle:", err);
+                        }
+                        });
+
+                    renderHIRecords(allEntries);
+
+                    },
+                    error:(err)=>{
+                        document.getElementById("hiu_data_show").innerHTML =
+                        `<div class="alert alert-danger">Error: ${err.message}</div>`;
+                    },
+                    dataType: 'json'
+                    })
+            })
+        }
+
+        function renderHIRecords(entries) {
+  const compositions = entries.filter(e => e.resource?.resourceType === "Composition");
+  const container = document.getElementById("hiu_data_show");
+  container.innerHTML = "";
+
+  compositions.forEach(comp => {
+    const title = comp.resource.title || "Unknown HI Type";
+    const sectionRefs = comp.resource.section?.flatMap(s => s.entry?.map(r => r.reference)) || [];
+    const patientRef = comp.resource.subject?.reference;
+    const practitionerRefs = comp.resource.author?.map(a => a.reference) || [];
+    const encounterRef = comp.resource.encounter?.reference;
+    const allRefs = [...sectionRefs, patientRef, ...practitionerRefs, encounterRef].filter(Boolean);
+
+    const relatedResources = entries.filter(e => allRefs.includes(e.fullUrl));
+
+    const card = document.createElement("div");
+    card.className = "card hi-type-card";
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const header = document.createElement("h4");
+    header.textContent = title;
+    body.appendChild(header);
+
+    const meta = document.createElement("p");
+    meta.innerHTML = `<strong>Date:</strong> ${comp.resource.date || ''}<br><strong>Status:</strong> ${comp.resource.status || ''}`;
+    body.appendChild(meta);
+
+    relatedResources.forEach(entry => {
+      const html = renderResource(entry.resource);
+      if (html) {
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = html;
+        body.appendChild(wrapper);
+      }
+    });
+
+    card.appendChild(body);
+    container.appendChild(card);
+  });
+}
+
+function renderResource(resource) {
+  switch (resource.resourceType) {
+    case "Patient":
+      return `<p><strong>Patient:</strong> ${resource.name?.[0]?.text || "Unknown"} | ${resource.gender}, ${resource.birthDate}</p>`;
+    case "Practitioner":
+      return `<p><strong>Practitioner:</strong> ${resource.name?.[0]?.text || "Unknown"}</p>`;
+    case "Organization":
+      return `<p><strong>Organization:</strong> ${resource.name || "Unknown"}</p>`;
+    case "Encounter":
+      return `<p><strong>Encounter:</strong> ${resource.class?.code || ""} | ${resource.period?.start || ""}</p>`;
+    case "MedicationRequest":
+      return `<p><strong>Medication:</strong> ${resource.medicationCodeableConcept?.text || ""} | ${resource.dosageInstruction?.[0]?.text || ""}</p>`;
+    case "Observation":
+      return `<p><strong>Observation:</strong> ${resource.code?.text || ""} - ${resource.valueQuantity?.value} ${resource.valueQuantity?.unit}</p>`;
+    case "Immunization":
+      return `<p><strong>Immunization:</strong> ${resource.vaccineCode?.text || ""}, Date: ${resource.occurrenceDateTime}</p>`;
+    case "ServiceRequest":
+      return `<p><strong>Service Request:</strong> ${resource.code?.text || ""}</p>`;
+    case "QuestionnaireResponse":
+      return "<p><strong>Wellness:</strong></p>" +
+        (resource.item?.map(i =>
+          `<p>${i.text}: ${i.answer?.[0]?.valueString || ""}</p>`
+        ).join("") || "");
+    case "Binary":
+      return `<p><strong>PDF Document (Binary):</strong></p>
+              <iframe class="pdf-preview" src="data:application/pdf;base64,${resource.data}"></iframe>`;
+    case "DocumentReference":
+      const attachment = resource.content?.[0]?.attachment;
+      if (attachment?.data && attachment?.contentType?.includes("pdf")) {
+        return `<p><strong>PDF Document (DocumentReference):</strong></p>
+                <iframe class="pdf-preview" src="data:${attachment.contentType};base64,${attachment.data}"></iframe>`;
+      }
+      return "<p><strong>DocumentReference:</strong> No displayable PDF data found.</p>";
+    default:
+      return ``;
+  }
+}
+
+//<pre><code>${JSON.stringify(resource, null, 2)}</code></pre>
+
+
+
+
+        function Chief_Complaints(entry, alldata, id){
+            try{
+
+            entry.forEach(elemt=>{
+                alldata.forEach(kdata=>{
+                    if(kdata.fullUrl===elemt.reference){
+                        let Observation_valueQuantity='', Observation_valueString='';
+                        if(kdata.resource.valueQuantity){
+                            Observation_valueQuantity='   - '+kdata.resource.valueQuantity.value+' '+kdata.resource.valueQuantity.unit
+                        }
+                        if(kdata.resource.valueString){
+                            Observation_valueString='   - '+kdata.resource.valueString
+                        }
+                        if(kdata.resource.severity){
+                            if(kdata.resource.severity.text){
+                                    $('#'+id).append(
+                                    '<h4>'+kdata.resource.severity.text+'</h4>'
+                                    )
+                             }
+                        }
+                        if(kdata.resource.onsetPeriod){
+                                if(kdata.resource.onsetPeriod.start){
+                                    $('#'+id).append(
+                                    '<h5>'+kdata.resource.onsetPeriod.start+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.code){
+                                if(kdata.resource.code.text){
+                                    $('#'+id).append(
+                                    '<span>'+kdata.resource.code.text+Observation_valueQuantity+Observation_valueString+'</span><br/>'
+                                    )
+                                }
+                                if(kdata.resource.code.coding){
+                                    $('#'+id).append(
+                                    '<h5>'+kdata.resource.code.coding[0].display+'</h5>'
+                                    )
+                                }
+
+                        }
+                        if(kdata.resource.clinicalStatus){
+                                if(kdata.resource.clinicalStatus.coding){
+                                    $('#'+id).append(
+                                    '<h5> Clinical Status <b>'+kdata.resource.clinicalStatus.coding[0].display+'</b></h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.verificationStatus){
+                                if(kdata.resource.verificationStatus.coding){
+                                    $('#'+id).append(
+                                    '<h5> Verification Status <b>'+kdata.resource.verificationStatus.coding[0].display+'</b></h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.note){
+                                if(kdata.resource.note[0].text){
+                                    $('#'+id).append(
+                                    '<h5> <b> Note: </b>'+kdata.resource.note[0].text+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.medicationReference){
+                               if(kdata.resource.medicationReference.reference){
+                                alldata.forEach(data_ref=>{
+                                    if(data_ref.fullUrl===kdata.resource.medicationReference.reference){
+                                        if(data_ref.resource.code){
+                                            // console.log(data_ref.resource.code.coding, id)
+                                                if(data_ref.resource.code.coding[0].display){
+                                                    $('#'+id).append(
+                                                    '<h5><b>'+data_ref.resource.code.coding[0].display+'</b></h5>'
+                                                    )
+                                                }
+                                        }
+                                    }
+                                })
+                               }
+                        }
+                        if(kdata.resource.dosageInstruction){
+                                if(kdata.resource.dosageInstruction[0].text){
+                                    $('#'+id).append(
+                                    '<h5>'+kdata.resource.dosageInstruction[0].text+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.content){
+                                if(kdata.resource.content[0].attachment){
+                                    let docurl=`data:${kdata.resource.content[0].attachment.contentType};base64,${kdata.resource.content[0].attachment.data}`
+                                    // console.log(docurl)
+                                    $('#'+id).append(
+                                     "<a onclick='openFile(this)' href="+docurl+">"+kdata.resource.content[0].attachment.title+"</a>"
+                                    )
+                                }
+                        }
+                        if(kdata.resource.performedDateTime){
+                                if(kdata.resource.performedDateTime){
+                                    $('#'+id).append(
+                                    '<h5> Performed on  :  '+kdata.resource.performedDateTime+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.complication){
+                                if(kdata.resource.complication[0].coding){
+                                    $('#'+id).append(
+                                    '<h5> <b>Complications</b> <br/> '+kdata.resource.complication[0].coding[0].display+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.intent){
+                                if(kdata.resource.intent){
+                                    $('#'+id).append(
+                                    '<h5> intent  :  '+kdata.resource.intent+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.title){
+                                if(kdata.resource.title){
+                                    $('#'+id).append(
+                                    '<h5>'+kdata.resource.title+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.description){
+                                if(kdata.resource.description){
+                                    $('#'+id).append(
+                                    '<h5> <b>Description</b> :  '+kdata.resource.description+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.start){
+                                if(kdata.resource.start){
+                                    $('#'+id).append(
+                                    '<h5> <b>Start Date</b> :  '+new Date(kdata.resource.start).toGMTString()+'</h5>'
+                                    )
+                                }
+                        }
+                        if(kdata.resource.end){
+                                if(kdata.resource.end){
+                                    $('#'+id).append(
+                                    '<h5> <b>End Date</b> :  '+new Date(kdata.resource.end).toGMTString()+'</h5>'
+                                    )
+                                }
+                        }
+                    }
+                })
+            })
+            }catch(Err){
+                console.log('Chief_Complaints', Err)
+            }
+
+        }
+        $(document).ready(()=>{
+            getHiuDocument()
+        })
+        function openFile(ev){
+            let pdfWindow = window.open("")
+            pdfWindow.document.write(
+                "<iframe width='100%' height='100%' src='" +
+                ev.href+ "'></iframe>"
+            )
+            // window.open(ev.href)
+            // console.log(ev.href, 'file')
+        }
+        function refreshList(){
+            $('#hiu_data_show').empty()
+            getHiuDocument()
+        }
+        $(document).ready(()=>{
+
+            $.ajax({
+                    type: "GET",
+                    url: '/load_on_fetch',
+                    success: (res)=>{
+                        // console.log( res.consent.status)
+                      fetch_details(res.consent.consentDetail.patient.id).then((details_patient)=>{
+                          console.log('details_patient', details_patient)
+                          if(details_patient){
+                              $('#add_body_consent_list').append(
+                                  `
+                                  <tr style="color: inherit;
+    display: table-row;
+    outline: 0;
+    vertical-align: middle;transition: all 300ms ease 0s;">
+                                      <td class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft">${details_patient.name}</td>
+                                      <td class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft">${res.consent.consentDetail.patient.id}</td>
+                                      <td class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft">${res.consent.status}</td>
+                                      <td class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft">${res.consent.consentDetail.createdAt}</td>
+                                      <td class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft">${res.timestamp}</td>
+                                      <td class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft">${res.consent.consentDetail.permission.dataEraseAt}</td>
+                                      <td class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft"><button id='view_hide_button' onclick='load_document_view(this)' type='button'>View</button></td>
+                                  </tr>
+                                  `
+                              )
+                          }
+                      })
+                    },
+                    error:(err)=>{
+                        console.log(err)
+                        
+                    },
+                    dataType: 'json'
+                    })
+        })
+        function fetch_details(id){
+            return new Promise((resolve, reject)=>{
+                $.ajax({
+                    type: "POST",
+                    url: '/fetch_mode',
+                    data: {id:id},
+                    success: (res)=>{
+                        resolve(res)
+                    },
+                    error:(err)=>{
+                        reject(err)
+                    },
+                    dataType: 'json'
+                    })
+            })
+        }
+        function load_document_view(ev){
+            let display=$('#hiu_data_show').css('display')
+            let title=display==='none'?'Hide':'View'
+            $('#view_hide_button').text(title)
+            $('#hiu_data_show').css('display', display==='none'?'block':'none')
+        }
+      </script>
+</body>
+</html>

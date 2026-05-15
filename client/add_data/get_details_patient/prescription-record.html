@@ -1,0 +1,328 @@
+<head>
+  <style>
+    .remove-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+    .prescription-item {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+<div class="container my-4">
+  <form id="prescriptionForm" novalidate>
+    <ul class="nav nav-tabs" id="recordTab" role="tablist">
+      <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#patient">Patient</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#practitioner">Practitioner</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#organisation">Organisation</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#prescriptions">Prescriptions</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#documents">Document</a></li>
+    </ul>
+
+    <div class="tab-content mt-3">
+      <!-- Patient -->
+      <div class="tab-pane fade show active" id="patient">
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input type="text" class="form-control" id="patientName" required>
+        </div>
+        <div class="form-group">
+          <label>Patient Reference</label>
+          <input type="text" class="form-control" id="patientReference" required>
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select class="form-control" id="gender" required>
+            <option>male</option>
+            <option>female</option>
+            <option>other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Birth Date</label>
+          <input type="date" class="form-control" id="birthDate" required>
+        </div>
+      </div>
+
+      <!-- Practitioner -->
+      <div class="tab-pane fade" id="practitioner">
+        <div class="form-group">
+          <label>Practitioner Name</label>
+          <input type="text" class="form-control" id="practitionerName" required>
+        </div>
+        <div class="form-group">
+          <label>Practitioner ID</label>
+          <input type="text" class="form-control" id="practitionerId" required>
+        </div>
+      </div>
+
+      <!-- Organisation -->
+      <div class="tab-pane fade" id="organisation">
+        <div class="form-group">
+          <label>Facility Name</label>
+          <input type="text" class="form-control" id="facilityName" required>
+        </div>
+        <div class="form-group">
+          <label>Facility ID</label>
+          <input type="text" class="form-control" id="facilityId" required>
+        </div>
+      </div>
+
+      <!-- Prescriptions -->
+      <div class="tab-pane fade" id="prescriptions">
+        <div id="prescription-list">
+          <div class="prescription-item border p-3 mb-3">
+            <button type="button" class="btn btn-danger btn-sm remove-btn" onclick="removePrescription(this)">X</button>
+            <div class="form-group">
+              <label>Medicine</label>
+              <input type="text" class="form-control medicine" required>
+            </div>
+            <div class="form-group">
+              <label>Dosage</label>
+              <input type="text" class="form-control dosage" required>
+            </div>
+            <div class="form-group">
+              <label>Timing</label>
+              <input type="text" class="form-control timing" required>
+            </div>
+            <div class="form-group">
+              <label>Route</label>
+              <input type="text" class="form-control route" required>
+            </div>
+            <div class="form-group">
+              <label>Method</label>
+              <input type="text" class="form-control method" required>
+            </div>
+            <div class="form-group">
+              <label>Additional Instructions</label>
+              <input type="text" class="form-control instructions" required>
+            </div>
+            <div class="form-group">
+              <label>Reason</label>
+              <input type="text" class="form-control reason" required>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary" onclick="addPrescription()">+ Add Prescription</button>
+      </div>
+
+      <!-- Document -->
+      <div class="tab-pane fade" id="documents">
+        <div class="form-group">
+          <label>Upload PDF</label>
+          <input type="file" class="form-control" id="pdfUpload" accept="application/pdf" style="position: relative;opacity: unset;" required>
+        </div>
+        <button type="submit" class="btn btn-success mt-4">Submit</button>
+      </div>
+    </div>
+
+  </form>
+  <div id="formLoader" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  z-index: 9999;
+  text-align: center;
+  padding-top: 20%;
+">
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="sr-only">Loading...</span>
+  </div>
+  <div class="mt-3 font-weight-bold">Submitting your report...</div>
+</div>
+<div id="formMessage" class="alert d-none" role="alert"></div>
+  <!-- <pre class="mt-4"><code id="jsonOutput"></code></pre> -->
+</div>
+
+<script>
+  function addPrescription() {
+    const container = document.getElementById("prescription-list");
+    const firstItem = container.querySelector(".prescription-item");
+    const clone = firstItem.cloneNode(true);
+    clone.querySelectorAll("input").forEach(input => input.value = "");
+    container.appendChild(clone);
+  }
+
+  function removePrescription(btn) {
+    const item = btn.closest(".prescription-item");
+    const container = document.getElementById("prescription-list");
+    if (container.children.length > 1) {
+      container.removeChild(item);
+    } else {
+      alert("At least one prescription is required.");
+    }
+  }
+
+  function getBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = error => reject(error);
+      reader.readAsDataURL(file);
+    });
+  }
+  function showFieldError(input, message) {
+      input.classList.add('is-invalid');
+
+      let feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.className = 'invalid-feedback';
+        input.parentElement.appendChild(feedback);
+      }
+      feedback.textContent = message;
+    }
+
+    function clearFieldError(input) {
+      input.classList.remove('is-invalid');
+      const feedback = input.parentElement.querySelector('.invalid-feedback');
+      if (feedback) feedback.remove();
+    }
+    function validateForm() {
+  const form = document.getElementById('opForm');
+  let valid = true;
+
+  form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+  const requiredInputs = form.querySelectorAll('[required]');
+  requiredInputs.forEach(input => {
+    if (!input.value.trim()) {
+      showFieldError(input, 'This field is required');
+      valid = false;
+    }
+  });
+
+  return valid;
+}
+
+function showMessage(type, message) {
+  const alertDiv = document.getElementById('formMessage');
+  alertDiv.className = `alert alert-${type}`;
+  alertDiv.textContent = message;
+  alertDiv.classList.remove('d-none');
+
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    alertDiv.classList.add('d-none');
+  }, 5000);
+}
+  document.getElementById("prescriptionForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const form = e.target;
+    let valid = true;
+    form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+
+    const requiredFields = form.querySelectorAll('[required]');
+  requiredFields.forEach(field => {
+    if (!field.value.trim()) {
+      showFieldError(field, 'This field is required');
+      valid = false;
+    }
+  });
+  // documentsContainer
+  const documentFileInputs = document.querySelectorAll('#documentsContainer input[type="file"]');
+  documentFileInputs.forEach(input => {
+    clearFieldError(input); // Your custom error-clearing function
+    if (!input.files || input.files.length === 0) {
+      console.log('file', input)
+      showFieldError(input, 'PDF file is required');
+      valid = false;
+    }
+  });
+  if (!valid) {
+    const firstInvalid = form.querySelector('.is-invalid');
+    if (firstInvalid) {
+      const tabPane = firstInvalid.closest('.tab-pane');
+      if (tabPane && tabPane.id) {
+        goToTab(`#${tabPane.id}`);
+      }
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return; // 🛑 Stop submission
+  }
+
+
+
+    const file = document.getElementById("pdfUpload").files[0];
+    if (!file) return alert("Please upload a PDF.");
+
+    const base64PDF = await getBase64(file);
+
+    const prescriptions = [...document.querySelectorAll("#prescription-list .prescription-item")].map(item => ({
+      medicine: item.querySelector(".medicine").value,
+      dosage: item.querySelector(".dosage").value,
+      timing: item.querySelector(".timing").value,
+      route: item.querySelector(".route").value,
+      method: item.querySelector(".method").value,
+      additionalInstructions: item.querySelector(".instructions").value,
+      reason: item.querySelector(".reason").value
+    }));
+
+    const jsonData = {
+      bundleType: "PrescriptionRecord",
+      careContextReference: '<%= visit %>',
+      authoredOn: new Date().toISOString().split("T")[0],
+      encounter: "",
+      patient: {
+        name: document.getElementById("patientName").value,
+        patientReference: document.getElementById("patientReference").value,
+        gender: document.getElementById("gender").value,
+        birthDate: document.getElementById("birthDate").value
+      },
+      practitioners: [{
+        name: document.getElementById("practitionerName").value,
+        practitionerId: document.getElementById("practitionerId").value
+      }],
+      organisation: {
+        facilityName: document.getElementById("facilityName").value,
+        facilityId: document.getElementById("facilityId").value
+      },
+      prescriptions,
+      documents: [{
+        type: "Prescription",
+        contentType: "application/pdf",
+        data: base64PDF
+      }]
+    };
+    const loader = document.getElementById('formLoader');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        loader.style.display = 'block';
+        if (submitBtn) submitBtn.disabled = true;
+    $.ajax({
+          url: '/save-prescription-record',
+          type: 'POST',
+          dataType: "json",
+          contentType: 'application/json',
+          data: JSON.stringify({
+              "health_id": '<%= ABHANumber %>',
+              "abha_id": '<%= hid %>',
+              "diagnosticData": jsonData,
+          }), 
+          success: function(sucessResp){
+              if(sucessResp){
+                // alert(sucessResp.message)
+                showMessage('success', sucessResp.message || 'Submitted successfully');
+                document.getElementById('prescriptionForm').reset();
+              }
+              console.log(sucessResp, 'filteredRecords')
+          },
+          error: function(err){
+              console.log(err)
+              // alert(err.responseText)
+              showMessage('danger', 'Something went wrong. Please try again.');
+          }, 
+          complete: function() {
+            loader.style.display = 'none';
+            if (submitBtn) submitBtn.disabled = false;
+          }
+      });
+    // document.getElementById("jsonOutput").textContent = JSON.stringify(jsonData, null, 2);
+  });
+</script>
+</body>

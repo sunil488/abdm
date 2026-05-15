@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../js/jquery-3.2.1.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="../js/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="../js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</head>
+<style>
+    .nav-link {
+        border: 0;
+    }
+    .nav-pills .nav-item .nav-link.active, .nav-pills .nav-item .nav-link.active:focus, .nav-pills .nav-item .nav-link.active:hover{
+        background-color: blue;
+        border: 0;
+    }
+    button:focus{
+        outline: 0;
+    }
+    
+</style>
+<body>
+        <div id="rightDiv">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="apple-touch-icon" sizes="76x76" href="/img/apple-icon.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<title>
+EMR
+</title>
+<meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport">
+
+<style>
+textarea.form-control
+{
+max-height: 250px !important;
+}
+
+
+.cardHeaderStyle{
+
+border-bottom: 2px solid #ececec !important;
+color:#004d99;
+font-size: large;
+}
+</style>
+
+
+<div class="row">
+<div class="card">
+
+<div class="card-body">
+<div class="row">
+<div class="col-md-3 col-lg-3">
+        <h6 class="text-capitalize textlabel">Patient Name</h6>
+        <p><%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %> </p>
+</div>
+<div class="col-md-3 col-lg-3">
+        <h6 class="text-capitalize textlabel">Age</h6>
+        <p id="age_with_dob">
+        </p>
+</div>
+<div class="col-md-3 col-lg-3">
+        <h6 class="text-capitalize textlabel">Gender</h6>
+        <p><%= patientDetails.data.ABHAProfile.gender %></p>
+</div>
+<div class="col-md-3 col-lg-3">
+        <h6 class=" textlabel" style="text-transform:none !important;">Registration Date and Time</h6>
+        <p>&nbsp;</p>
+</div>
+<div class="col-md-3 col-lg-3">
+        <h6 class="text-capitalize textlabel">Visit Type</h6>
+        <p>Out Patient</p>
+</div>
+<div class="col-md-3 col-lg-3">
+        <h6 class="text-capitalize textlabel">Mobile</h6>
+    <p class="phone">
+        <%= patientDetails.data.ABHAProfile.mobile %>
+    
+    </p> 
+</div>
+<div class="col-md-3 col-lg-3">
+        <h6 class="text-capitalize textlabel">Health ID</h6>
+        <p>
+           <%= patientDetails.data.ABHAProfile.phrAddress[0] %> 
+        </p>
+</div>
+<div class="col-md-3 col-lg-3">
+        <h6 class="text-capitalize textlabel">Visit ID</h6>
+    <p><%= patientDetails.visit %></p> 
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div id="bottomDiv" style="width:100%">
+<div class="card">
+<div class="card-body">
+    <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" onclick="clickTabs(this)" id="pills-DiagnosticReportRecord-tab" data-bs-toggle="pill" data-bs-target="#pills-DiagnosticReportRecord" type="button" role="tab" aria-controls="pills-DiagnosticReportRecord" aria-selected="true">DiagnosticReportRecord</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" onclick="clickTabs(this)" id="pills-DischargeSummaryRecord-tab" data-bs-toggle="pill" data-bs-target="#pills-DischargeSummaryRecord" type="button" role="tab" aria-controls="pills-DischargeSummaryRecord" aria-selected="true">DischargeSummaryRecord</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" onclick="clickTabs(this)" id="pills-HealthDocumentRecord-tab" data-bs-toggle="pill" data-bs-target="#pills-HealthDocumentRecord" type="button" role="tab" aria-controls="pills-test-result-tab" aria-selected="true">HealthDocumentRecord</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="pills-ImmunizationRecord-tab" onclick="clickTabs(this)" data-bs-toggle="pill" data-bs-target="#pills-ImmunizationRecord" type="button" role="tab" aria-controls="pills-ImmunizationRecord" aria-selected="false">ImmunizationRecord</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="pills-OPConsultRecord-tab" onclick="clickTabs(this)" data-bs-toggle="pill" data-bs-target="#pills-OPConsultRecord" type="button" role="tab" aria-controls="pills-OPConsultRecord" aria-selected="false">OPConsultRecord</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-PrescriptionRecord-tab" onclick="clickTabs(this)" data-bs-toggle="pill" data-bs-target="#pills-PrescriptionRecord" type="button" role="tab" aria-controls="pills-PrescriptionRecord" aria-selected="false">PrescriptionRecord</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-WellnessRecord-tab" onclick="clickTabs(this)" data-bs-toggle="pill" data-bs-target="#pills-WellnessRecord" type="button" role="tab" aria-controls="pills-WellnessRecord" aria-selected="false">WellnessRecord</button>
+          </li>
+
+      </ul>
+      <div class="tab-content" id="pills-tabContent" style="background-color: #fff;">
+        <div class="tab-pane fade show active" id="pills-DiagnosticReportRecord" role="tabpanel" aria-labelledby="pills-DiagnosticReportRecord-tab"></div>
+        <div class="tab-pane fade" id="pills-DischargeSummaryRecord" role="tabpanel" aria-labelledby="pills-DischargeSummaryRecord-tab"></div>
+        <div class="tab-pane fade" id="pills-HealthDocumentRecord" role="tabpanel" aria-labelledby="pills-HealthDocumentRecord-tab"></div>
+        <div class="tab-pane fade" id="pills-ImmunizationRecord" role="tabpanel" aria-labelledby="pills-ImmunizationRecord-tab"></div>
+        <div class="tab-pane fade" id="pills-OPConsultRecord" role="tabpanel" aria-labelledby="pills-OPConsultRecord-tab"></div>
+        <div class="tab-pane fade" id="pills-PrescriptionRecord" role="tabpanel" aria-labelledby="pills-PrescriptionRecord-tab"></div>
+        <div class="tab-pane fade" id="pills-WellnessRecord" role="tabpanel" aria-labelledby="pills-WellnessRecord-tab"></div>
+
+      </div>
+    
+</div>
+
+</div>
+<div class="row">
+<div id="bottomDiv1" style="width:100%">
+
+
+</div>
+
+</div> 
+<div class="modal fade" id="imageView"> 
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+
+<h3 class="modal-title" id="titlea"></h3>
+
+</div>
+<div class="modal-body" style="overflow-y:scroll;align:center;height:330px!important;">
+
+
+
+
+
+</div>
+<div class="modal-footer">
+
+
+<button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+</div>
+</div>
+</div>
+</div> 
+<!-- <script src="./assets/js/bootstrap-multiselect.js" type="text/javascript"></script> -->
+
+
+</div>
+</div>  
+<script>
+    function fn_validate(){
+        return true
+    }
+    function saveDiagDtls(arg)
+    {	
+    fn_validate();
+    
+    if(fn_validate()==true)
+    {
+    // parent.fn_load();
+    $("#submitFlag").val(arg);
+    $("#activeYn").val("Y");
+    var patId=$("#patientId").val();
+    var id=$("#id").val();
+    var formData = new FormData(document.getElementById('diagnosticForm'));
+    console.log(formData.get('reportingDoctor'))
+    $.ajax({
+    type: "POST",
+    url: "saveDiagnosticDetails",
+    data: formData,
+    enctype: 'multipart/form-data',
+    processData: false,
+    contentType: false,
+    cache: false,
+    success: function (response) {
+    
+    if(response !=null && response !="")
+    {
+    setTimeout(function() {
+    // parent.fn_removeLoad();
+    }, 1000);
+    //    bootbox.alert(response);
+    //    loadBottomDiv('diagnostic',patId);
+    //    parent.resizeContentActionFrame();
+       /* if(response=="Diagnostic details submitted successfully")
+        {
+        $('#addButton').show();
+        } */
+    
+    }
+    },
+    error: function (result) {
+         
+    }
+    });
+    }
+    
+    }
+    </script>
+<script>
+    function ageCalculator(dob) {
+        //collect input from HTML form and convert into date format
+        var userinput = dob
+        var dob = new Date(userinput);
+        
+        //check user provide input or not
+        if(userinput==null || userinput==''){
+            document.getElementById("message").innerHTML = "**Choose a date please!";  
+            return false; 
+        } 
+        
+        //execute if user entered a date 
+        else {
+        //extract and collect only date from date-time string
+        var mdate = userinput.toString();
+        var dobYear = parseInt(mdate.substring(0,4), 10);
+        var dobMonth = parseInt(mdate.substring(5,7), 10);
+        var dobDate = parseInt(mdate.substring(8,10), 10);
+        
+        //get the current date from system
+        var today = new Date();
+        //date string after broking
+        var birthday = new Date(dobYear, dobMonth-1, dobDate);
+        
+        //calculate the difference of dates
+        var diffInMillisecond = today.valueOf() - birthday.valueOf();
+    
+        //convert the difference in milliseconds and store in day and year variable        
+        var year_age = Math.floor(diffInMillisecond / 31536000000);
+        var day_age = Math.floor((diffInMillisecond % 31536000000) / 86400000);
+    
+        //when birth date and month is same as today's date      
+        if ((today.getMonth() == birthday.getMonth()) && (today.getDate() == birthday.getDate())) {
+                alert("Happy Birthday!");
+            }
+            
+            var month_age = Math.floor(day_age/30);        
+            day_age = day_age % 30;
+            
+            var tMnt= (month_age + (year_age*12));
+            var tDays =(tMnt*30) + day_age;
+            
+        //DOB is greater than today?s date, generate an error: Invalid date  
+            if (dob>today) {
+            document.getElementById("result").innerHTML = ("Invalid date input - Please try again!");
+            }
+            else {
+            document.getElementById('age_with_dob').innerHTML= year_age + " years " + month_age + " months " + day_age + " days"
+            }
+        }
+    }
+    if('<%= patientDetails %>'){
+        // let monthOfBirth='<%= patientDetails.monthOfBirth %>', dayOfBirth='<%= patientDetails.dayOfBirth %>';
+        // monthOfBirth=monthOfBirth.length===1?'0'+monthOfBirth:monthOfBirth
+        // dayOfBirth=dayOfBirth.length===1?'0'+dayOfBirth:dayOfBirth
+        // let yearOfBirth='<%= patientDetails.yearOfBirth %>'
+        let dob='<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-")//yearOfBirth+'-'+monthOfBirth+'-'+dayOfBirth
+        ageCalculator(dob)
+    }
+    function clickTabs(ev){
+        let clickid='';
+        let cl_all_id=ev.id.split('-')
+        cl_all_id.splice(-1)
+        clickid=cl_all_id.join('-')
+        let pillstabContent=document.getElementById('pills-tabContent').children
+        let pillstab=document.getElementById('pills-tab').children
+        for(let i=0;i<pillstabContent.length;i++){
+            if(pillstabContent[i].id===clickid){
+                $('#'+clickid).addClass('show')
+                $('#'+clickid).addClass('active')
+
+            }else{
+                $('#'+pillstabContent[i].id).removeClass('active')
+                $('#'+pillstabContent[i].id).removeClass('show')
+            }
+        }
+        for(let i=0;i<pillstab.length;i++){
+            if(ev.id===pillstab[i].children[0].id){
+                $('#'+ev.id).addClass('active')
+
+            }else{
+                $('#'+pillstab[i].children[0].id).removeClass('active')
+
+            }
+        }
+        // pills-test-result-tab
+        $('#pills-DiagnosticReportRecord, #pills-DischargeSummaryRecord, #pills-HealthDocumentRecord, #pills-ImmunizationRecord, #pills-OPConsultRecord, #pills-PrescriptionRecord, #pills-WellnessRecord').empty();
+        console.log(ev.id)
+        if(ev.id==='pills-DiagnosticReportRecord-tab'){
+            $('#pills-DiagnosticReportRecord').empty().load('diagnostic_report.html', {hid:'<%= patientDetails.data.ABHAProfile.phrAddress[0] %>', visit:'<%= patientDetails.visit %>', ABHANumber:'<%= patientDetails.data.ABHAProfile.ABHANumber %>',
+            fullname:'<%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %>',
+            dob:'<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-"),
+            gender:'<%= patientDetails.data.ABHAProfile.gender %>'
+        })
+        }
+        if(ev.id==="pills-DischargeSummaryRecord-tab"){
+            $('#pills-DischargeSummaryRecord').empty().load('discharge_summary.html', {hid:'<%= patientDetails.data.ABHAProfile.phrAddress[0] %>',visit:'<%= patientDetails.visit %>', ABHANumber:'<%= patientDetails.data.ABHAProfile.ABHANumber %>',
+            fullname:'<%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %>',
+            dob:'<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-"),
+            gender:'<%= patientDetails.data.ABHAProfile.gender %>'
+        })
+        }
+        if(ev.id==='pills-HealthDocumentRecord-tab'){
+            $('#pills-HealthDocumentRecord').empty().load('health-document.html', {hid:'<%= patientDetails.data.ABHAProfile.phrAddress[0] %>',visit:'<%= patientDetails.visit %>',ABHANumber:'<%= patientDetails.data.ABHAProfile.ABHANumber %>',
+            fullname:'<%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %>',
+            dob:'<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-"),
+            gender:'<%= patientDetails.data.ABHAProfile.gender %>'
+        })
+        }
+        // pills-precription-tab
+        if(ev.id==='pills-ImmunizationRecord-tab'){
+            $('#pills-ImmunizationRecord').empty().load('Immunization.html', {hid:'<%= patientDetails.data.ABHAProfile.phrAddress[0] %>',visit:'<%= patientDetails.visit %>',ABHANumber:'<%= patientDetails.data.ABHAProfile.ABHANumber %>',
+            fullname:'<%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %>',
+            dob:'<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-"),
+            gender:'<%= patientDetails.data.ABHAProfile.gender %>'
+        })
+        }
+        if(ev.id==='pills-OPConsultRecord-tab'){
+            $('#pills-OPConsultRecord').empty().load('op-consultation.html', {hid:'<%= patientDetails.data.ABHAProfile.phrAddress[0] %>',visit:'<%= patientDetails.visit %>',ABHANumber:'<%= patientDetails.data.ABHAProfile.ABHANumber %>',
+            fullname:'<%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %>',
+            dob:'<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-"),
+            gender:'<%= patientDetails.data.ABHAProfile.gender %>'
+        })
+        }
+        if(ev.id==='pills-PrescriptionRecord-tab'){
+            $('#pills-PrescriptionRecord').empty().load('prescription-record.html', {hid:'<%= patientDetails.data.ABHAProfile.phrAddress[0] %>',visit:'<%= patientDetails.visit %>',ABHANumber:'<%= patientDetails.data.ABHAProfile.ABHANumber %>',
+            fullname:'<%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %>',
+            dob:'<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-"),
+            gender:'<%= patientDetails.data.ABHAProfile.gender %>'
+        })
+        }
+        if(ev.id==='pills-WellnessRecord-tab'){
+            $('#pills-WellnessRecord').empty().load('wellness-record.html', {hid:'<%= patientDetails.data.ABHAProfile.phrAddress[0] %>',visit:'<%= patientDetails.visit %>',ABHANumber:'<%= patientDetails.data.ABHAProfile.ABHANumber %>',
+            fullname:'<%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %>',
+            dob:'<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-"),
+            gender:'<%= patientDetails.data.ABHAProfile.gender %>'
+    })
+        }
+       
+
+    }
+    $(document).ready(()=>{
+        $('#pills-DiagnosticReportRecord').empty().load('/diagnostic_report.html', {hid:'<%= patientDetails.data.ABHAProfile.phrAddress[0] %>',visit:'<%= patientDetails.visit %>',ABHANumber:'<%= patientDetails.data.ABHAProfile.ABHANumber %>',
+        fullname:'<%= patientDetails.data.ABHAProfile.firstName %> <%= patientDetails.data.ABHAProfile.middleName %> <%= patientDetails.data.ABHAProfile.lastName %>',
+        dob:'<%= patientDetails.data.ABHAProfile.dob %>'.split("-").reverse().join("-"),
+        gender:'<%= patientDetails.data.ABHAProfile.gender %>'
+    })
+    })                     // let dob=patientList.yearOfBirth+'-'+patientList.monthOfBirth+'-'+patientList.dayOfBirth
+</script>
+
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[Wed Jul 17 00:00:31.758831 2024] [core:error] [pid 25935:tid 140377910667008] [client 94.156.79.39:57020] End of script output before headers: 
+[Wed Jul 17 05:00:04.083596 2024] [core:error] [pid 125740:tid 140377776449280] [client 117.34.107.232:49942] AH00126: Invalid URI in request POST /cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh HTTP/1.1
+[Wed Jul 17 06:08:13.209893 2024] [core:error] [pid 125694:tid 140377684162304] [client 39.109.126.254:51846] AH00126: Invalid URI in request POST /cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh HTTP/1.1
+[Wed Jul 17 09:17:40.322412 2024] [authz_core:error] [pid 125694:tid 140378007586560] [client 139.162.155.225:38516] AH01630: client denied by server configuration: /home/srishti/Documents/abdm_paras/server-status
+[Wed Jul 17 13:03:57.492526 2024] [core:error] [pid 125740:tid 140377902274304] [client 203.34.56.254:51342] AH00126: Invalid URI in request POST /cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh HTTP/1.1
+[Wed Jul 17 17:47:00.349120 2024] [core:error] [pid 125740:tid 140377776449280] [client 120.195.30.140:43418] AH00126: Invalid URI in request POST /cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh HTTP/1.1
